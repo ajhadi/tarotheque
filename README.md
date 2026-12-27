@@ -44,6 +44,21 @@ The site is plain files with relative paths, so GitHub Pages can serve it withou
 
 GitHub Pages treats upper and lower case as different, so keep file names in lower case, exactly as the page asks for them.
 
+## Logo, icons and share preview
+
+| File | Used for |
+|---|---|
+| `brand/logo.svg`, `brand/logo-dark.svg` | The title lettering, for dark and for light backgrounds |
+| `brand/icon.svg`, `favicon.ico` | Browser tab |
+| `brand/apple-touch-icon.png` | Home screen on iPhone and iPad |
+| `brand/icon-192.png`, `brand/icon-512.png`, `brand/icon-maskable-512.png` | Home screen on Android, through `site.webmanifest` |
+| `brand/share.jpg` | The picture shown when the link is shared, 1200 × 630 |
+
+- **Rebuild them** with `python tools/brand/build.py`. It needs Python and Chrome, and takes the lettering and font from `index.html`.
+- **Title and description** of the shared link are in the `<head>` of `index.html`.
+- **If the site moves to another address,** replace `https://ajhadi.github.io/tarotheque/` everywhere in that `<head>`. Shared links need complete addresses.
+- **Apps remember a preview.** After a change, Facebook's [Sharing Debugger](https://developers.facebook.com/tools/debug/) can fetch the page again.
+
 ## Decks
 
 ### Available
@@ -148,5 +163,6 @@ node npm/node_modules/svgo/bin/svgo.js --multipass -f out -o ../../assets/rider-
 ## Copyright
 
 - The Rider-Waite-Smith artwork was published in 1909, and Commons marks every scan used here as public domain.
+- The page fonts, IM Fell English and Pixelify Sans, are free to use under the SIL Open Font License. Keep [licenses/OFL.txt](licenses/OFL.txt) with the project.
 - **Do not use "Rider-Waite" as the name of an app or product.** It is a registered trademark of U.S. Games Systems.
 - For the next decks, use scans of the historical originals. Modern editions and recoloured versions can carry their own copyright.

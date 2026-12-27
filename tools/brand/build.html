@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Draws the icons and the share image; opened by build.py</title>
+<script>
+const INK = '#1f161d', LABEL = '#d3c4bc', YELLOW = '#e6d165';
+const image = async src => { const i = new Image(); i.src = src; await i.decode(); return i; };
+function canvas(w, h, fill) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.imageSmoothingQuality = 'high';
+  if (fill) { g.fillStyle = fill; g.fillRect(0, 0, w, h); }
+  return [c, g];
+}
+
+/* zoom < 1 leaves room around the mark, for systems that cut the icon into their own shape */
+function icon(picture, size, { fill, zoom = 1 } = {}) {
+  const [c, g] = canvas(size, size, fill), s = size * zoom;
+  g.drawImage(picture, (size - s) / 2, (size - s) / 2, s, s);
+  return c.toDataURL('image/png');
+}
+
+/* 1200 x 630. Everything that matters is inside the middle 630 px, because some apps cut the picture to a square */
+async function share() {
+  const [c, g] = canvas(1200, 630, INK);
+  const page = await (await fetch('/index.html')).text();
+  const font = new FontFace('Fell', page.match(/url\(data:font\/woff2;base64,[^)]+\)/)[0]);
+  document.fonts.add(await font.load());
+
+  const W = 584;
+  g.drawImage(await image('/brand/logo.svg'), 600 - W / 2, 58, W, W * 258 / 2231);
+  g.font = '39px Fell';
+  g.textAlign = 'center';
+  g.fillStyle = YELLOW;
+  g.fillText('A library of classic tarot cards', 600, 189);
+
+  // Only clothed figures: automatic filters of social media can block a preview that shows nudity
+  const names = ['card-back', 'card-back', 'the-magician', 'the-moon', 'the-empress', 'card-back', 'card-back'];
+  const w = 196, h = w * 12 / 7, gap = 18;
+  g.shadowColor = '#000a';
+  g.shadowBlur = 16;
+  g.shadowOffsetY = 7;
+  for (const [i, name] of names.entries())
+    g.drawImage(await image(`/assets/rider-waite-smith/${name}.svg`), 600 - w / 2 + (i - 3) * (w + gap), 240, w, h);
+  return c.toDataURL('image/jpeg', .88);
+}
+
+(async () => {
+  const picture = await image('/brand/icon.svg');
+  return {
+    16: icon(picture, 16), 32: icon(picture, 32), 48: icon(picture, 48),
+    'apple-touch-icon.png': icon(picture, 180, { fill: INK }),
+    'icon-192.png': icon(picture, 192),
+    'icon-512.png': icon(picture, 512),
+    'icon-maskable-512.png': icon(picture, 512, { fill: INK, zoom: .8 }),
+    'share.jpg': await share(),
+  };
+})().catch(e => ({ error: String(e) })).then(r => fetch('/done', { method: 'POST', body: JSON.stringify(r) }));
+</script>

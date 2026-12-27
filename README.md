@@ -14,6 +14,7 @@ A tarot card project. The current focus is the **card artwork**; the app comes l
 - **Everything in this project is written in English:** page text, documentation, plans, code comments and file names.
 - **Every page is responsive.** It must work well on both desktop and mobile, with mouse, touch and keyboard.
 - **One art style, one folder** inside `assets/`.
+- **Check the licence before adding any art,** illustration, font or icon. See [Before adding new art](#before-adding-new-art). If it is not clear that we may use it, it does not go in.
 - **Plans** live in `plans/` and are named `yyyyMMddHHmmss_plan-name.md`, using the time the plan was made.
 
 ## Library page
@@ -166,3 +167,46 @@ node npm/node_modules/svgo/bin/svgo.js --multipass -f out -o ../../assets/rider-
 - The page fonts, IM Fell English and Pixelify Sans, are free to use under the SIL Open Font License. Keep [licenses/OFL.txt](licenses/OFL.txt) with the project.
 - **Do not use "Rider-Waite" as the name of an app or product.** It is a registered trademark of U.S. Games Systems.
 - For the next decks, use scans of the historical originals. Modern editions and recoloured versions can carry their own copyright.
+
+### Before adding new art
+
+Answer these before downloading, tracing or drawing anything. This is a working checklist, not legal advice.
+
+1. **Is the original artwork free?** In many countries copyright ends 70 years after the artist's death. In the United States, works published more than 95 years ago are free. Check both, because the site can be opened anywhere.
+2. **Is the scan or photo free too?** Look at the licence on the page of that exact file, not only at the age of the artwork.
+3. **Is it the original?** A restored, recoloured or redrawn modern edition can have its own copyright, even when the old deck is free.
+4. **Does the owner have rules of its own?** Some museums limit the use of their photos. Italy can ask for permission and a fee for commercial use of pictures of state-owned works.
+5. **Is a name protected?** A deck can be free to show while its name is a trademark. Never use such a name for the app or a product.
+6. **Is it new art?** Drawing in an old style is fine; copying a protected picture is not, even when redrawn by hand or made with AI. For commissioned art, get written permission to publish and change it. For AI images, check the terms of the tool.
+
+| Licence on the file | May we use it? |
+|---|---|
+| Public domain, CC0 | Yes |
+| CC BY | Yes, with the maker's name and a link to the licence |
+| CC BY-SA | Yes, with the same credit, and our version has to carry the same licence |
+| Anything with NC (non-commercial) | No, it would block ever earning money with the app |
+| Anything with ND (no derivatives) | No, converting to SVG changes the work |
+| "All rights reserved", or no licence stated | No, unless the owner gives written permission |
+
+Then add a line to the [register](#licence-register) in the same change as the art.
+
+### Planned decks
+
+| Deck | May we make it? | What to watch |
+|---|---|---|
+| Tarot de Marseille | Yes, from an 18th-century original | Many decks on sale are modern restorations with their own copyright |
+| Visconti-Sforza | Probably, check each photo | The cards are free, but the museums that hold them have rules for their photos. The four missing cards need our own design, not a copy of a modern replacement |
+| Sola Busca | Probably, check each photo | The complete deck belongs to the Italian state, so see point 4 |
+| Thoth Tarot | **No, not without permission** | Lady Frieda Harris died in 1962, so in countries with the 70-year rule it is protected until the end of 2032 |
+
+### Licence register
+
+Everything in the project that came from somewhere else, or was made from it.
+
+| Item | Source | Licence | Checked |
+|---|---|---|---|
+| Rider-Waite-Smith, 78 cards | [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(Geldard)), Pamela Colman Smith (died 1951), published 1909 | Public domain, stated on all 78 files | 28 December 2026 |
+| Rider-Waite-Smith, card back | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Waite%E2%80%93Smith_Tarot_Roses_and_Lilies_cropped.jpg) | Public domain | 28 December 2026 |
+| Title lettering, logo, icons, share picture | Made from the Rider-Waite-Smith cards above | Public domain source | 28 December 2026 |
+| IM Fell English | Igino Marini | SIL Open Font License 1.1 | 28 December 2026 |
+| Pixelify Sans, only in `backups/` | The Pixelify Sans Project Authors | SIL Open Font License 1.1 | 28 December 2026 |

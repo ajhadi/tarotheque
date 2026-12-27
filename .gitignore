@@ -1,0 +1,12 @@
+# Card conversion (tools/tarot-svg): downloaded scans, build output and packages, all of which can be recreated
+/tools/tarot-svg/src/
+/tools/tarot-svg/out/
+node_modules/
+__pycache__/
+.venv/
+
+# Editor and system files
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db

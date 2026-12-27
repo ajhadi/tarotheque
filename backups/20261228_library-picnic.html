@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarot Library</title>
+<style>
+/* Font: Pixelify Sans, (c) 2021 The Pixelify Sans Project Authors, SIL Open Font License 1.1
+   https://github.com/eifetx/Pixelify-Sans */
+@font-face { font-family: "Pixelify Sans"; src: url(data:font/woff2;base64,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) format("woff2"); }
+
+/* Colours measured from the 78 cards and their back */
+:root {
+  --k: 16px;                      /* base unit for every size, recalculated in layout() */
+  --ink: #241c21;
+  --cream: #f1e8da;
+  --hole: #d9c9b0;
+  --yellow: #e6d26b;
+  --red: #b94736;
+  --blue: #3571a3;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: #b4d6d7; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 500 clamp(16px, calc(var(--k) * 1.1), 28px)/1.35 "Pixelify Sans", system-ui, sans-serif;
+}
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Header: a cloth label sewn onto the tablecloth ---------- */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--k);
+  padding: var(--k) calc(var(--k) * 1.5) calc(var(--k) * 3.4);
+}
+.patch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--c) * 2) calc(var(--c) * 4);
+  padding: calc(var(--c) * 3);
+  background: radial-gradient(circle, var(--hole) 0 14%, #0000 18%) 0 0 / var(--c) var(--c) var(--cream);
+  outline: 3px dashed var(--red);
+  outline-offset: -9px;
+  box-shadow: 0 5px 0 #24505a40;
+}
+h1 { margin: 0; line-height: 0; }
+.patch p { margin: 0; padding: 0 .4em; background: var(--cream); }
+.touch { display: none; }
+@media (hover: none) { .touch { display: inline; } .mouse { display: none; } }
+
+.sew { flex: none; width: calc(var(--k) * 4.5); min-width: 58px; line-height: 0; border-radius: 50%; }
+.sew svg { width: 100%; overflow: visible; }
+.sew:active { translate: 0 3px; }
+.sew .run, .sew.off .stop { display: none; }
+.sew.off .run { display: inline; }
+
+/* ---------- Card rows: moving fabric ribbons ---------- */
+.belt {
+  position: relative;
+  height: calc(var(--k) * 14);
+  margin-bottom: calc(var(--k) * 3);
+  overflow-x: clip;
+  user-select: none;
+  cursor: pointer;
+}
+.right { --cloth: var(--yellow); --thread: var(--red); --slant: -60deg; }
+.left  { --cloth: var(--red); --thread: var(--yellow); --slant: 60deg; }
+
+.felt { position: absolute; inset: 0 calc(var(--k) * -1); will-change: transform; }
+.felt::before, .felt::after {                 /* zigzag edge + stitches slanted along the direction of travel */
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 54%;
+  background:
+    linear-gradient(var(--slant), #0000 34%, var(--thread) 35% 65%, #0000 66%) 0 calc(var(--k) * .56) / calc(var(--k) / 2) calc(var(--k) * .24) repeat-x,
+    var(--cloth);
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 1' preserveAspectRatio='none'%3E%3Cpath d='M0 1 1 0 2 1z'/%3E%3C/svg%3E") 0 0 / var(--k) calc(var(--k) * .5) repeat-x,
+    linear-gradient(#000 0 0) 0 calc(var(--k) * .48) / 100% 100% no-repeat;
+}
+.felt::before { top: 0; }
+.felt::after { bottom: 0; transform: scaleY(-1); }
+
+.strip { position: absolute; top: var(--k); left: calc(var(--k) / 2); will-change: transform; }
+.cell { position: absolute; width: calc(var(--k) * 7); height: calc(var(--k) * 12); }
+.card { display: block; position: relative; width: 100%; height: 100%; border-radius: 4% / 2.333%; background: #fff; box-shadow: 0 calc(var(--k) * .22) 0 #241c2133; will-change: transform; }
+.card img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.card .front, .card.up .back { visibility: hidden; }
+.card.up .front { visibility: visible; }
+
+/* Passengers: each animal rides right above the card it comes from */
+.critter { position: absolute; left: 50%; bottom: calc(100% + var(--k) * .62); translate: -50% 0; pointer-events: none; animation: bob 1.4s steps(1) infinite; }
+.off .critter { animation-play-state: paused; }
+@keyframes bob { 50% { transform: translateY(calc(var(--s) * -1)); } }
+
+.note { width: fit-content; max-width: calc(100% - 3rem); margin: 0 1.5rem calc(var(--k) * 2); padding: .35em .8em; background: var(--cream); box-shadow: 0 4px 0 #24505a40; }
+
+/* ---------- Enlarged card ---------- */
+dialog { margin: auto; padding: 0; border: 0; background: none; color: inherit; max-width: none; max-height: none; overflow: visible; }
+dialog::backdrop { background: #1b2f3dd0; }
+dialog img { display: block; width: min(86vw, calc((100dvh - 130px) * 7 / 12)); aspect-ratio: 7 / 12; }
+.name { display: flex; align-items: center; justify-content: space-between; gap: 1em; margin-top: 18px; padding: .5em .6em .5em 1em; font-size: clamp(18px, 2.6vmin, 26px); background: var(--cream); outline: 2px dashed var(--red); outline-offset: -5px; }
+.name button { padding: .3em .8em; color: #fff; background: var(--blue); }
+
+@media (prefers-reduced-motion: reduce) { .critter { animation: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="patch">
+    <h1><canvas id="title" role="img" aria-label="Library"></canvas></h1>
+    <p>Rider-Waite-Smith, 78 cards<br><span class="mouse">Hover to flip the cards, click one to enlarge it</span><span class="touch">Tap to flip the cards, tap again to enlarge</span></p>
+  </div>
+  <button class="sew" id="toggle" type="button">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="36" r="30" fill="#24505a" opacity=".3"/>
+      <circle cx="32" cy="32" r="30" fill="#245479"/>
+      <circle cx="32" cy="31" r="29" fill="#3571a3"/>
+      <circle cx="32" cy="32" r="21" fill="#2b608c"/>
+      <circle cx="32" cy="33" r="20" fill="#3571a3"/>
+      <g fill="#241c21" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+        <g class="stop"><circle cx="25" cy="24" r="4"/><circle cx="25" cy="42" r="4"/><circle cx="39" cy="24" r="4"/><circle cx="39" cy="42" r="4"/><path d="M25 24v18M39 24v18" stroke="#f1e8da"/></g>
+        <g class="run"><circle cx="25" cy="22" r="4"/><circle cx="25" cy="44" r="4"/><circle cx="43" cy="33" r="4"/><path d="M25 22v22l18-11z" fill="none" stroke="#f1e8da"/></g>
+      </g>
+    </svg>
+  </button>
+</header>
+
+<main></main>
+
+<p class="note" hidden></p>
+
+<dialog aria-labelledby="name">
+  <img id="big" alt="">
+  <div class="name"><span id="name"></span><button id="close" type="button">Close</button></div>
+</dialog>
+
+<script>
+/* ===== Easy to change ===== */
+const DECK = '../assets/rider-waite-smith/';   // point this at another folder for another deck
+const PER_ROW = 13;                         // 78 cards = 6 rows x 13
+const SECONDS_PER_CARD = 12;                // higher is slower
+const REACH = 1;                            // 1 = hovered card + above, below, left, right (5 cards); 2 = 13 cards
+const RANDOM_OPEN = 4;                      // random cards open at the same time, 0 = off
+const RANDOM_SECONDS = 6;                   // how long a random card stays open
+
+const MAJOR = ['The Fool', 'The Magician', 'The High Priestess', 'The Empress', 'The Emperor', 'The Hierophant',
+  'The Lovers', 'The Chariot', 'Strength', 'The Hermit', 'Wheel of Fortune', 'Justice', 'The Hanged Man', 'Death',
+  'Temperance', 'The Devil', 'The Tower', 'The Star', 'The Moon', 'The Sun', 'Judgement', 'The World'];
+const RANKS = ['Ace', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Page', 'Knight', 'Queen', 'King'];
+const SUITS = ['Wands', 'Cups', 'Swords', 'Pentacles'];
+const CARDS = [...MAJOR, ...SUITS.flatMap(s => RANKS.map(r => `${r} of ${s}`))];
+const fileOf = name => DECK + name.toLowerCase().replaceAll(' ', '-') + '.svg';
+
+/* ===== Embroidery: one letter = one cross-stitch ===== */
+const THREAD = { k: '#241c21', w: '#fff8ea', s: '#c8beb5', r: '#b94736', d: '#7d2a2b', o: '#d9803f', y: '#e6d26b',
+  Y: '#b8923c', b: '#6fb1c0', B: '#3571a3', n: '#3571a3', g: '#8a9a45', p: '#e79a94' };
+
+const TITLE = `
+rr......nn.rr..............................
+rr......nn.rr..............................
+rr.........rr..............................
+rr......nn.rrrrr..nn.nn..rrrr..nn.nn.rr..rr
+rr......nn.rr..rr.nnnnn.....rr.nnnnn.rr..rr
+rr......nn.rr..rr.nnn....rrrrr.nnn...rr..rr
+rr......nn.rr..rr.nn....rr..rr.nn....rr..rr
+rrrrrrr.nn.rr..rr.nn....rr..rr.nn....rr..rr
+rrrrrrr.nn.rrrrr..nn.....rrrrr.nn.....rrrrr
+.........................................rr
+.........................................rr
+......................................rrrr.`;
+
+const CRITTERS = {
+  'The Fool': `
+...........kk...
+..........kwwk..
+.kk.......kwwwk.
+kwwk.....kwwkwwk
+kwwk....kkwwwwkk
+.kwwk.kkwwwwwk..
+.kwwwkwwwwwwwk..
+..kwwwwwwwwwwk..
+..kwwwwwwwwwk...
+..kwwkkkkkwwk...
+..kwk....kwk....
+..kwk....kwk....
+..kkk....kkk....`,
+  'The Moon': `
+..kk.......kk..
+.krrk.....krrk.
+krrkk.....kkrrk
+krrkrk...krkrrk
+krrrrkkkkkrrrrk
+.krrkkrrrkkrrk.
+..krrrrrrrrrk..
+.krkkrdrdrkkrk.
+..krrrrrrrrrk..
+.krkkrdrdrkkrk.
+..kkrrrrrrrkk..
+....krdrdrk....
+....kkrrrkk....
+...krrkrkrrk...
+....kk.k.kk....`,
+  'Queen of Wands': `
+.k.....k....
+.kk...kk....
+.kkkkkkk....
+kkykkkykk...
+kkkkpkkkk...
+.kkkkkkk..kk
+..kkkkk..k.k
+..kkkkk....k
+.kkkkkkk...k
+.kkkkkkk..kk
+.kkkkkkkkkk.
+.kkkkkkkkk..
+.kk.kkk.k...`,
+  'Page of Cups': `
+....kkkk....
+...kbbbbk...
+..kbbbbbbk..
+.kbwkbbbbbk.
+.kbwwbbbBbk.
+kbbbbbbbBbk.
+.kbbbbbbbkk.
+kyyyyyyyyyyk
+.kyyyyyyYyk.
+.kyyyyyyYyk.
+..kyyyyYyk..
+...kkyYkk...
+...kkyYkk...
+..kyyyyYYk..
+...kkkkkk...`,
+  'Queen of Swords': `
+...k.......k...
+..kkk.....kkk..
+.kyyykk.kkyyyk.
+kywwyykkkyywwyk
+kywwwyykyywwwyk
+.kyywyykyywyyk.
+..kkyyykyyykk..
+..kyooykyooyk..
+..kyookkkooyk..
+...kyyk.kyyk...
+....kk...kk....`,
+  'Nine of Pentacles': `
+.k.k....kkkk.....
+..kkk..kooook....
+.kbbbkkoyyyyok...
+kbkbbkoyyooyyok..
+kbbbbkoyoyyoyok..
+.kbbbkoyoYoyyok..
+.kbbbboyyoooyok..
+..kbbbbooyyyook..
+..kbbbbbbbbbbbbk.
+...kbbbbbbbbbbbbk
+....kkkkkkkkkkkk.`,
+};
+
+const mix = (hex, to, part) => 'rgb(' + [1, 3, 5].map(i =>
+  Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - part) + parseInt(to.slice(i, i + 2), 16) * part)) + ')';
+
+/* Draws a pattern on a canvas. size = width of one stitch in device pixels */
+function stitch(art, size, canvas = document.createElement('canvas')) {
+  const lines = art.trim().split('\n'), g = canvas.getContext('2d');
+  canvas.width = Math.max(...lines.map(l => l.length)) * size;
+  canvas.height = lines.length * size;
+  g.lineCap = 'round';
+  g.lineWidth = Math.max(1, size * .34);
+  lines.forEach((line, y) => [...line].forEach((ch, x) => {
+    const color = THREAD[ch], left = x * size, top = y * size, a = size * .24, b = size - a;
+    if (!color) return;
+    g.fillStyle = color;
+    g.fillRect(left, top, size, size);
+    for (const [to, y1, y2] of [['#241c21', b, a], ['#ffffff', a, b]]) {
+      g.strokeStyle = mix(color, to, .2);
+      g.beginPath(); g.moveTo(left + a, top + y1); g.lineTo(left + b, top + y2); g.stroke();
+    }
+  }));
+  return canvas;
+}
+
+/* Gingham tablecloth, woven thread by thread (warp x weft, twill) */
+function weave() {
+  const px = Math.max(2, Math.round(2 * devicePixelRatio)), n = 12, cloth = document.createElement('canvas');
+  cloth.width = cloth.height = n * 2 * px;
+  const g = cloth.getContext('2d');
+  for (let y = 0; y < n * 2; y++) for (let x = 0; x < n * 2; x++) {
+    g.fillStyle = ((x + y) % 4 < 2 ? x : y) < n ? '#99c7cb' : '#cfe4e2';
+    g.fillRect(x * px, y * px, px, px);
+  }
+  const size = cloth.width / devicePixelRatio;
+  document.body.style.background = `url(${cloth.toDataURL()}) 0 0 / ${size}px ${size}px`;
+}
+
+/* ===== Card rows ===== */
+const main = document.querySelector('main'), viewer = document.querySelector('dialog'), toggle = document.querySelector('#toggle');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mod = (a, n) => ((a % n) + n) % n;
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+let k, pitch, width, top0;
+
+const rows = Array.from({ length: Math.ceil(CARDS.length / PER_ROW) }, (_, r) => {
+  const dir = r % 2 ? -1 : 1;                 // row 1 goes right, 2 left, 3 right, ...
+  const belt = document.createElement('section');
+  belt.className = `belt ${dir > 0 ? 'right' : 'left'}`;
+  belt.ariaLabel = `Row ${r + 1}`;
+  belt.innerHTML = '<div class="felt"></div><div class="strip">' + CARDS.slice(r * PER_ROW, (r + 1) * PER_ROW).map(name => `
+    <div class="cell"><button class="card" type="button" aria-label="${name}">
+      <img class="front" alt="" draggable="false"><img class="back" src="${DECK}card-back.svg" alt="" draggable="false">
+    </button>${CRITTERS[name] ? `<img class="critter" data-art="${name}" alt="">` : ''}</div>`).join('') + '</div>';
+  main.append(belt);
+  const row = { r, belt, felt: belt.firstChild, strip: belt.lastChild, dir, pos: 0, speed: 1 };
+  row.cells = [...belt.querySelectorAll('.cell')].map((el, j) => ({
+    el, row, j, card: el.firstElementChild, front: el.querySelector('.front'), name: CARDS[r * PER_ROW + j],
+    x: 0, slot: null, angle: 0, spin: 0, wait: 0, side: 1, open: false, random: 0, shown: 0,
+  }));
+  return row;
+});
+const cells = rows.flatMap(row => row.cells);
+
+function layout() {
+  width = document.documentElement.clientWidth;
+  k = Math.max(11, Math.ceil(width / ((PER_ROW - 1) * 8)));   // 12 cards visible, the 13th is passing off screen
+  pitch = k * 8;
+  const dpr = devicePixelRatio, small = Math.max(2, Math.floor(k * dpr / 5)), large = Math.max(4, Math.round(k * dpr * .45));
+  const root = document.documentElement.style;
+  root.setProperty('--k', k + 'px');
+  root.setProperty('--s', small / dpr + 'px');
+  root.setProperty('--c', large / dpr + 'px');
+  const title = stitch(TITLE, large, document.querySelector('#title'));
+  title.style.width = title.width / dpr + 'px';
+  for (const img of document.querySelectorAll('.critter')) {
+    const art = stitch(CRITTERS[img.dataset.art], small);
+    img.src = art.toDataURL();
+    img.width = art.width / dpr;
+  }
+  weave();
+  top0 = main.offsetTop;
+}
+
+/* Where a row sits on screen, and whether a card is fully visible */
+const rowTop = r => top0 + r * 17 * k - scrollY;
+const inView = cell => cell.x > 0 && cell.x + pitch < width && rowTop(cell.row.r) > -k && rowTop(cell.row.r) + 13 * k < innerHeight;
+
+/* Fronts load one by one, visible rows first; a card under the cursor jumps the queue */
+function loadFront(cell) {
+  if (!cell.front.src) cell.front.src = fileOf(cell.name);
+  return cell.front.decode().catch(() => {});
+}
+async function loadAll() {
+  const queue = new Set(cells);
+  while (queue.size) {
+    const next = [...queue].find(inView) ?? queue.values().next().value;
+    queue.delete(next);
+    await loadFront(next);
+    await new Promise(requestAnimationFrame);
+  }
+}
+
+/* ===== Which cards are open ===== */
+let spot = null;                              // the point of attention: cursor, tap or keyboard focus
+const turning = new Set();                    // cards that are open or still turning
+const cellAt = (row, x) => row.cells[mod(Math.floor(x / pitch - row.dir * row.pos), PER_ROW)];
+
+/* The card at that point and its neighbours, with their distance */
+function nearSpot() {
+  const near = new Map();
+  if (!spot) return near;
+  const r = spot.row ?? Math.floor((spot.y - rowTop(0) + 1.5 * k) / (17 * k));
+  if (!rows[r]) return near;
+  near.row = rows[r];
+  for (let dr = -REACH; dr <= REACH; dr++) {
+    const row = rows[r + dr], span = REACH - Math.abs(dr);
+    if (row) for (let dc = -span; dc <= span; dc++) {
+      const cell = row.cells[mod(cellAt(row, spot.x).j + dc, PER_ROW)];
+      near.set(cell, Math.abs(dr) + Math.abs(dc));
+      if (!turning.has(cell)) cell.side = dc < 0 ? -1 : 1;
+    }
+  }
+  return near;
+}
+
+/* Random cards: open one every RANDOM_SECONDS / RANDOM_OPEN seconds, favouring those not shown for longest */
+let nextRandom = 1, turn = 0;
+function shuffleOpen(dt) {
+  for (const cell of cells) if (cell.random > 0) cell.random = cell.x < -pitch * .9 || cell.x > width ? 0 : cell.random - dt;
+  if (!RANDOM_OPEN || (nextRandom -= dt) > 0) return;
+  nextRandom = RANDOM_SECONDS / RANDOM_OPEN;
+  if (cells.filter(c => c.random > 0).length >= RANDOM_OPEN) return;
+  const free = cells.filter(c => !turning.has(c) && c.front.complete && c.front.src && inView(c) &&
+    ![...turning].some(o => Math.abs(o.row.r - c.row.r) <= 1 && Math.abs(o.x - c.x) < pitch * 2));
+  free.sort((a, b) => a.shown - b.shown);
+  const pick = free[Math.floor(Math.random() * Math.ceil(free.length / 3))];
+  if (pick) { pick.random = RANDOM_SECONDS; pick.shown = ++turn; pick.side = Math.random() < .5 ? -1 : 1; }
+}
+
+/* Flips on a spring: overshoots a little and settles back */
+function flip(cell, dt) {
+  if ((cell.wait -= dt) > 0) return;
+  const goal = cell.open ? 180 : 0;
+  if (cell.angle === goal && !cell.spin) { if (!cell.open) turning.delete(cell); return; }
+  cell.spin += ((goal - cell.angle) * 170 - cell.spin * 17) * dt;
+  cell.angle += cell.spin * dt;
+  if (calm || Math.abs(goal - cell.angle) < .3 && Math.abs(cell.spin) < 3) { cell.angle = goal; cell.spin = 0; }
+  const up = cell.angle > 90, tilt = cell.side * (up ? cell.angle - 180 : cell.angle);
+  cell.card.classList.toggle('up', up);
+  cell.card.style.transform = tilt && `perspective(${k * 45}px) rotateY(${tilt.toFixed(1)}deg) scale(${(1 + .1 * Math.sin(cell.angle * Math.PI / 180)).toFixed(3)})`;
+}
+
+/* ===== Motion: one clock drives every row, so the columns line up again every half card ===== */
+let playing = !calm, clock = 0, last = performance.now();
+
+function frame(now) {
+  const dt = clamp((now - last) / 1000, 0, .05), live = playing && !viewer.open, step = live ? dt / SECONDS_PER_CARD : 0;
+  last = now;
+  clock += step;
+  const near = viewer.open ? null : nearSpot();
+
+  for (const row of rows) {
+    row.speed += ((near?.row === row ? 0 : 1) - row.speed) * (1 - Math.exp(-dt * 9));
+    const late = mod(clock - row.pos + .5, 1) - .5;            // after a stop, the row catches up until it is aligned again
+    row.pos += row.speed * (step + clamp(late * dt * 1.5, -step * .8, step * 2));
+    const shift = row.dir * row.pos;
+    const lap = mod(shift, PER_ROW), top = rowTop(row.r), seen = top < innerHeight + 3 * k && top > -14 * k;
+    if (seen) {                                                // rows off screen are not redrawn, which saves CPU
+      row.felt.style.transform = `translate3d(${(mod(shift * 8, 1) * k).toFixed(2)}px,0,0)`;
+      row.strip.style.transform = `translate3d(${(lap * pitch).toFixed(2)}px,0,0)`;
+    }
+    for (const cell of row.cells) {
+      const place = mod(cell.j + lap + 1, PER_ROW) - 1, slot = Math.round(place - lap) * pitch;
+      cell.x = place * pitch;
+      if (seen && slot !== cell.slot) cell.el.style.transform = `translate3d(${cell.slot = slot}px,0,0)`;   // only when a card wraps round
+    }
+  }
+
+  if (near) {
+    if (live) shuffleOpen(dt);
+    for (const cell of cells) {
+      const open = near.has(cell) || cell.random > 0;
+      if (open === cell.open) continue;
+      cell.open = open;
+      cell.wait = open ? (near.get(cell) ?? 0) * .07 : .3;
+      turning.add(cell);
+      if (open) loadFront(cell);
+    }
+  }
+  for (const cell of turning) flip(cell, dt);
+  requestAnimationFrame(frame);
+}
+
+function setPlaying(on) {
+  playing = on;
+  toggle.classList.toggle('off', !on);
+  main.classList.toggle('off', !on);
+  toggle.ariaLabel = toggle.title = on ? 'Pause' : 'Play';
+}
+toggle.onclick = () => setPlaying(!playing);
+
+/* ===== Cursor, touch, keyboard ===== */
+let touch = false, wasOpen = false;
+addEventListener('pointermove', e => { if (e.pointerType !== 'touch') spot = { x: e.clientX, y: e.clientY }; });
+document.documentElement.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') spot = null; });
+addEventListener('pointerdown', e => {
+  touch = e.pointerType === 'touch';
+  const row = rows.find(row => row.belt.contains(e.target));
+  wasOpen = !!row && cellAt(row, e.clientX).open;
+});
+addEventListener('scroll', () => { if (spot?.tap) spot = null; }, { passive: true });
+addEventListener('click', e => {
+  const row = rows.find(row => row.belt.contains(e.target)), byKey = !e.detail;
+  if (!row) { if (spot?.tap) spot = null; return; }
+  if (byKey) return show(row.cells.find(c => c.card === e.target), false);
+  if (touch && !wasOpen) spot = { x: e.clientX, y: e.clientY, tap: true };
+  else show(cellAt(row, e.clientX), true);
+});
+for (const row of rows) {
+  row.belt.addEventListener('focusin', e => {                 // a card reached with Tab slides to the centre and opens
+    if (!e.target.matches(':focus-visible')) return;
+    row.pos = row.dir * ((width / pitch - 1) / 2 - row.cells.findIndex(c => c.card === e.target));
+    spot = { x: width / 2, row: row.r };
+  });
+  row.belt.addEventListener('focusout', () => { if (spot?.row === row.r) spot = null; });
+}
+
+/* ===== Enlarged card ===== */
+const big = document.querySelector('#big');
+function show(cell, byPointer) {
+  document.querySelector('#name').textContent = big.alt = cell.name;
+  big.src = fileOf(cell.name);
+  viewer.onclose = () => { if (byPointer) document.activeElement.blur(); };
+  viewer.showModal();
+}
+document.querySelector('#close').onclick = () => viewer.close();
+viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+
+document.querySelector('.back').addEventListener('error', () => {
+  const note = document.querySelector('.note');
+  note.hidden = false;
+  note.textContent = `Card images not found. Keep library.html next to the assets folder (looking for ${DECK}).`;
+  main.hidden = true;
+});
+
+layout();
+setPlaying(playing);
+addEventListener('resize', layout);
+requestAnimationFrame(frame);
+loadAll();
+</script>
+</body>
+</html>

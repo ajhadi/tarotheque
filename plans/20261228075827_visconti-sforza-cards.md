@@ -89,7 +89,7 @@ The original cards are narrower than ours (about 1:2, ours are 7:12), so the sce
 - **Armour:** the silver has turned black. It is drawn as steel, with the plates and rivets that can still be seen.
 - **Hats of the Knave and Knight of Swords:** the dark shapes are green feathers, now almost black.
 - **Shields:** the one of the King of Swords shows a lion with a halo and a book. The signs on the horse of the Knight of Swords cannot be read any more, so its shields are plain wine red.
-- **Cloths:** Cupid on The Lovers and the children on The Sun and The World are naked on the originals. Here they wear a cloth.
+- **Nothing is covered or left out:** Cupid on The Lovers and the children on The Sun and The World are naked, as on the originals. The first version gave them a cloth; it was taken off again, because the deck should show the original art.
 - **Worn faces:** the green underpaint shows through on many cards. Skin is brought back to a warm colour, the drawing of the faces is not changed.
 
 ### The lost cards and the back

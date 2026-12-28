@@ -223,7 +223,7 @@ The cards follow the most complete of the tarot decks painted for the dukes of M
 
 **Our own designs.** The Devil, The Tower, Three of Swords and Knight of Coins are lost. These four and the card back are built from the figures and patterns of the surviving cards. No modern replacement was used or looked at.
 
-**Changed on purpose.** Silver armour that has turned black is steel again. Cupid on The Lovers and the children on The Sun and The World wear a cloth.
+**Shown as new.** The figures are those of the originals, with nothing covered or left out. Only the ageing is undone: worn paint is closed, and silver armour that has turned black is steel again.
 
 What was learned about the art and the licence is in [plans/20261228075827_visconti-sforza-cards.md](plans/20261228075827_visconti-sforza-cards.md). The scripts are in [tools/tarot-visconti/](tools/tarot-visconti/), with [notes](tools/tarot-visconti/NOTES.md) on what each one does. They use the converter in `tools/tarot-svg/` and download about 15 MB of scans:
 

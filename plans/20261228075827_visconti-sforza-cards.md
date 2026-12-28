@@ -40,7 +40,7 @@ There are three kinds of cards:
 | **David Madore's scans of the 74 cards** | **Yes, chosen** | He [states](http://www.madore.org/~david/weblog/d.2003-09-17.0234.html) that they are in the public domain and free to copy "for any purpose". [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Pierpont_Morgan-Bergamo_Visconti-Sforza_Tarot) marks them the same way |
 | Photos on the Morgan Library's site | No | Its [terms](https://themorgan.org/node/7) allow personal and non-commercial use only |
 | Photos of the Accademia Carrara | No | Publishing or selling them needs the museum's [permission](https://lacarrara.it/en/collections/request-for-photographic-documentation/) |
-| Modern replacements of the four lost cards | No | New artwork with its own copyright, also those in shop editions and the 2026 ones by Alessandro Pessoli. We never opened them as a reference |
+| Modern replacements of the four lost cards | No | New artwork with its own copyright, also those in shop editions and the 2026 ones by Alessandro Pessoli. A few were looked at for ideas: four Devils (big horns, bat wings, a direct stare) and one Tower (falling men with their heads seen from the side). Nothing was traced or copied |
 
 **One caution:** Italy can ask for permission and a fee when pictures of works in its museums are used commercially, even when the works are old. Before selling anything made with this deck, ask the Accademia Carrara about its 26 cards.
 
@@ -79,6 +79,8 @@ The original cards are narrower than ours (about 1:2, ours are 7:12), so the sce
 - [x] Convert the 35 figure cards
 - [x] Draw the 39 number cards
 - [x] Design the four lost cards and the card back
+- [x] Draw The Devil again after a fresco of the period, and the two falling men of The Tower
+- [ ] Give the Page and the King of Coins the hats of the paintings, and look for other gold objects on the gold ground of the trumps
 - [x] Compare the cards with the scans and correct them
 - [x] Check all files against the specification and in the browser
 - [x] Switch the deck on in the library page
@@ -96,24 +98,24 @@ The original cards are narrower than ours (about 1:2, ours are 7:12), so the sce
 
 ### The lost cards and the back
 
-No old picture of them exists. They are our own designs, and none of the modern replacements was opened or copied.
+No old picture of them exists, so they are our own designs. Nothing was copied from the modern replacements.
 
 | Card | Made from |
 |---|---|
-| The Devil | A horned figure on a pedestal of the deck, with two small chained people from other cards |
-| The Tower | A tower in the brick and stone of The World, struck by fire from the sun, with two falling figures from other cards |
+| The Devil | A seated giant with blue-black hair, yellow eyes and horny plates on his belly, after the [Lucifer of Giovanni da Modena](https://commons.wikimedia.org/wiki/File:Giovanni_da_Modena_-_The_Inferno,_cropped.jpg) in Bologna. The trident follows the [Rosenwald sheet](https://commons.wikimedia.org/wiki/File:Italian_15th_Century,_Playing_Cards,_15th_century,_NGA_41321.jpg). The two chained souls in the fire are people from Judgement |
+| The Tower | A tower in the brick and stone of The World, struck by fire from the sun. The two men fall head first, away from the wall. One wears the shirt of The Hanged Man, the other is the man from Strength. Their heads are the Knight of Cups and the Page of Wands, whose faces are painted from the side and stay clear at this small size |
 | Three of Swords | The swords, ribbon and plants of the other Swords cards |
 | Knight of Coins | The rider of the Knight of Cups turned round, with the ribbon cloth and the coin of his own suit |
 | Card back | Blue with gold suns, three linked rings, and a crown with palm and laurel, the signs of the family. It looks the same both ways |
 
 ## Result
 
-296 KB on average, 605 KB at most, 23.9 MB in total (about 8.3 MB gzipped).
+301 KB on average, 661 KB at most, 24.4 MB in total (about 8.4 MB gzipped).
 
 | Check | Result |
 |---|---|
 | 79 files with the standard names, pure vectors, correct canvas and titles, transparent corners | Pass |
-| All 74 surviving cards next to their scans: figures, objects, number of signs, flowers, ribbons | Pass |
+| All 74 surviving cards next to their scans: figures, objects, number of signs, flowers, ribbons | Pass, except two hats. The Page and the King of Coins wear wide gold hats, which hardly show against the gold ground. Our Page has no hat, our King has a crown |
 | All 79 cards look the same before and after compression | Pass, after two repairs: SVGO had dropped a line width of 1 and dots of length 0 |
 
 **Archive picture:** [originals.jpg](../assets/visconti-sforza/originals.jpg) shows the 74 original cards, 7780 × 6468 px, 19.4 MB. The places of the four lost cards are empty.
@@ -146,6 +148,11 @@ Checked on 28 December 2026. The pages of the Morgan Library, the Metropolitan M
 - **Who painted the deck:** the [Lombardy heritage record](https://lombardiabeniculturali.it/opere-arte/schede-complete/C0120-00044) sums up the debate. Most follow Roberto Longhi and name Bonifacio Bembo; since 1981 Francesco Zavattari has been proposed too.
 - **Who painted the six later trumps:** Michael Dummett, ["Six XV-Century Tarot Cards: Who Painted Them?"](https://artibusethistoriae.org/chapter586.html) (*Artibus et Historiae* 56, 2007). The usual name is Antonio Cicognara. According to [World of Playing Cards](https://www.wopc.co.uk/italy/visconti), Dummett names Benedetto Bembo, Bonifacio's younger brother.
 - **How the cards were made:** University of Delaware, [Solving the mysteries of tarot cards](https://www.udel.edu/udaily/2026/september/tarot-cards-roxanne-radpour-art-conservation/), and Morgan Library, [How Scientists Read the Cards](https://www.themorgan.org/blog/how-scientists-read-cards-analysis-visconti-sforza-tarot-decks), both 2026. They found mosaic gold, lead-tin yellow, and a purple plant dye in the stockings of the King of Staves. The Morgan also has a film, [How a Renaissance Tarot Card Was Made](https://www.themorgan.org/videos/how-renaissance-tarot-card-was-made).
+
+- **Model for The Devil:** [The Inferno](https://commons.wikimedia.org/wiki/File:Giovanni_da_Modena_-_The_Inferno,_cropped.jpg) by Giovanni da Modena, a fresco in the Bolognini Chapel of San Petronio, Bologna, about 1410. Bolognini's will of 1408 asked for a hell "as horrible as possible": [life of the painter](https://legaantidiffamazionecristiana.blogspot.com/2007/07/biografia-di-giovanni-da-modena.html) (in Italian). More on the chapel: [San Petronio](https://en.wikipedia.org/wiki/San_Petronio,_Bologna).
+- **Early printed Devils on tarot cards,** both about 1500: the [Rosenwald sheet](https://commons.wikimedia.org/wiki/File:Italian_15th_Century,_Playing_Cards,_15th_century,_NGA_41321.jpg) in the National Gallery of Art, Washington, and the [Cary Sheet](https://collections.library.yale.edu/catalog/11032228) at Yale.
+- **What happened to the missing Devil:** Mary K. Greer, [What Happened to the Visconti Devil Cards?](https://marykgreer.com/2018/01/27/what-happened-to-the-visconti-devil-cards/)
+- **How shop editions replace the lost cards:** Tarot Heritage, [Comparing Visconti-Sforza replacement cards](https://tarot-heritage.com/2017/08/27/comparing-visconti-sforza-replacement-cards-the-devils-in-the-details/) and [Gold foil deck by Lo Scarabeo](https://tarot-heritage.com/2022/04/07/gold-foil-visconti-sforza-deck-by-lo-scarabeo/). Only the text was used.
 
 ### Licence
 

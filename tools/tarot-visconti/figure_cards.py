@@ -1,7 +1,7 @@
 """Draws the 38 figure cards and the back: python figure_cards.py preview|final [card ...]. preview: a quick picture in pre/, final: the SVG in out/"""
 import sys, time, functools, multiprocessing as mp, importlib, os, cv2
 from common import CARDS, title
-for n in ("trumps", "second", "courts", "lost"):
+for n in ("trumps", "second", "courts", "lost", "lucifer"):
     if os.path.exists(n + ".py"): importlib.import_module(n)
 def run(n, final=False):
     t = time.time(); c, o = CARDS[n]()

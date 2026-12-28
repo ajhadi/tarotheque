@@ -181,7 +181,7 @@ In older decks, such as Tarot de Marseille, Justice is 8 and Strength is 11. The
 | Card name and number | Part of the artwork. The Visconti-Sforza cards have none, like the originals |
 | Size (Rider-Waite-Smith) | 197 KB on average, 419 KB at most, 15.2 MB in total (about 5.8 MB gzipped) |
 | Size (Tarot de Marseille) | 79 KB on average, 126 KB at most, 6.1 MB in total (about 2.5 MB gzipped) |
-| Size (Visconti-Sforza) | 296 KB on average, 605 KB at most, 23.9 MB in total (about 8.3 MB gzipped) |
+| Size (Visconti-Sforza) | 301 KB on average, 661 KB at most, 24.4 MB in total (about 8.4 MB gzipped) |
 
 ## Using the cards
 
@@ -250,9 +250,9 @@ The cards follow the most complete of the tarot decks painted for the dukes of M
 4. **Grass, hedges, platforms and frames** are drawn new. The scene is a little wider than on the original, the people are not.
 5. Everything is converted to vectors and compressed with SVGO.
 
-**Our own designs.** The Devil, The Tower, Three of Swords and Knight of Coins are lost. These four and the card back are built from the figures and patterns of the surviving cards. No modern replacement was used or looked at.
+**Our own designs.** The Devil, The Tower, Three of Swords and Knight of Coins are lost. These four and the card back are built from the figures and patterns of the surviving cards. The Devil also follows a fresco of the same period, the [Lucifer of Giovanni da Modena](https://commons.wikimedia.org/wiki/File:Giovanni_da_Modena_-_The_Inferno,_cropped.jpg) in Bologna, about 1410. Modern replacements are protected by copyright. Four modern Devils and one modern Tower were looked at for ideas, such as heads seen from the side; nothing was traced or copied from them.
 
-**Shown as new.** The figures are those of the originals, with nothing covered or left out. Only the ageing is undone: worn paint is closed, and silver armour that has turned black is steel again.
+**Shown as new.** The figures are those of the originals, with nothing covered. Two hats are still wrong: the Page and the King of Coins wear wide gold hats in the paintings. Otherwise only the ageing is undone: worn paint is closed, and silver armour that has turned black is steel again.
 
 What was learned about the art and the licence is in [plans/20261228075827_visconti-sforza-cards.md](plans/20261228075827_visconti-sforza-cards.md). The scripts are in [tools/tarot-visconti/](tools/tarot-visconti/), with [notes](tools/tarot-visconti/NOTES.md) on what each one does. They use the converter in `tools/tarot-svg/` and download about 15 MB of scans:
 
@@ -316,6 +316,7 @@ Everything in the project that came from somewhere else, or was made from it.
 | Tarot de Marseille, 78 cards and card back | [Yale University Library](https://collections.library.yale.edu/catalog/32296393), Beinecke, Cary Collection FRA166, Jean-Pierre Payen, Avignon 1713 | Artwork about 300 years old; photos free "for any purpose" under Yale's [open access policy](https://guides.library.yale.edu/openaccess) | 28 December 2026 |
 | Visconti-Sforza, the 74 surviving cards | [David Madore's scans](http://www.madore.org/~david/weblog/d.2003-09-17.0234.html), Bonifacio Bembo and workshop, Milan, about 1450 to 1480 | Artwork more than 500 years old; scans stated to be in the public domain, free "for any purpose" | 28 December 2026 |
 | Visconti-Sforza, the four lost cards and the card back | Our own designs, made from forms and figures of the surviving cards | Our own, on a public domain source | 28 December 2026 |
+| Visconti-Sforza, models for The Devil | [The Inferno](https://commons.wikimedia.org/wiki/File:Giovanni_da_Modena_-_The_Inferno,_cropped.jpg), Giovanni da Modena (died about 1455), San Petronio, Bologna, about 1410. Trident after the [Rosenwald sheet](https://commons.wikimedia.org/wiki/File:Italian_15th_Century,_Playing_Cards,_15th_century,_NGA_41321.jpg), Italy, about 1500 | Public domain, both. Drawn new after them, no photo is used | 28 December 2026 |
 | Archive pictures, `originals.jpg` in the three deck folders | The scans and photos of the three decks above, made smaller | Same as those scans and photos. The caution about [selling](#copyright) Visconti-Sforza pictures applies here too | 28 December 2026 |
 | Title lettering, logo, icons, share picture | Made from the Rider-Waite-Smith cards above | Public domain source | 28 December 2026 |
 | Marseille page: title lettering, lines and drops | Made from the Tarot de Marseille cards above | Same as those cards | 28 December 2026 |

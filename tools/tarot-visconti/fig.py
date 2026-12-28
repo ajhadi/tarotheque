@@ -1,12 +1,14 @@
 """Puts one painted card together: gold ground and frame as vectors, everything else composed as a colour map and traced.
 All positions in cards.py are picture coordinates of the straightened scan (446 x 946)."""
-import cv2, numpy as np, math, os, re, sys, time, random
+import cv2, numpy as np, math, os, re, sys, time, random, functools
 SHARED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tarot-svg"); sys.path.insert(1, SHARED); import card2svg
 import pen, ground
 W, H, M = 446, 946, 12; S = 2.5; CW, CH = int(700 * S), int(1200 * S); KY = 1134 / 946; X0, X1, Y0, Y1 = 33, 667, 33, 1167
 G = lambda x, s: cv2.GaussianBlur(x, (0, 0), s); u8 = lambda x: x.astype(np.uint8); disk = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
 hx = lambda s: tuple(int(s[i:i + 2], 16) for i in (1, 3, 5)); nums = lambda s: [float(t) for t in s.replace(",", " ").split()]
 INK = "#2a1a10"; GOLD = dict(dark="#7a4d17", shade="#ab7d30", mid="#c99c47", light="#dcb663", lite="#f0d793")
+@functools.lru_cache(4)
+def picture(kind, slug): return cv2.resize(cv2.imread(f"{kind}/{slug}.png"), None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)
 class Card:
     def __init__(self, slug, xmap=None, fold=3):
         """xmap: pairs (picture u -> card x). Default: centred, 3 % wider than high."""
@@ -24,7 +26,7 @@ class Card:
         """The same outline, given in card units."""
         q = np.array(s.split(), float).reshape(-1, 2); return " ".join(f"{u:.1f} {v:.1f}" for u, v in zip(self.u(q[:, 0]), (q[:, 1] - Y0) / KY))
     def load(self, slug, kind="big"):
-        b = cv2.imread(f"{kind}/{slug}.png"); b = cv2.resize(b, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); xs, ys = (np.arange(CW) + .5) / S, (np.arange(CH) + .5) / S
+        b = picture(kind, slug); xs, ys = (np.arange(CW) + .5) / S, (np.arange(CH) + .5) / S
         e = self.edge; fold = lambda t, hi: np.where(t < e, 2 * e - t, np.where(t > hi - e, 2 * (hi - e) - t, t)); mu = ((fold(self.u(xs), W) + M) * 2 - .5).astype(np.float32); mv = (fold((ys - Y0) / KY, H) + M) * 2 - .5; mx, my = np.meshgrid(mu, mv.astype(np.float32)); self.mx, self.my = mx, my
         return cv2.remap(b, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     def auto(self):
@@ -149,7 +151,7 @@ class Card:
         t = Card.__new__(Card); t.ku = t.kx = np.array([0., 446.]); q = [t.pts(o, smooth) / S for o in ([s] if isinstance(s, str) else s)]; an = math.radians(rot); f = -1 if flip else 1; R = np.array([[math.cos(an), -math.sin(an)], [math.sin(an), math.cos(an)]]) @ np.diag([f * 1.03 * KY * k, KY * k]); D = np.array([float(self.x(dst[0])), float(self.y(dst[1]))]); m = np.zeros((CH, CW), np.uint8)
         for o in q: o = np.stack([o[:, 0], (o[:, 1] - Y0) / KY], 1); cv2.fillPoly(m, [np.int32(np.round(((o - src) @ R.T + D) * S * 16))], 1, shift=4)
         m = m > 0; old = self.paint & (self.fixed < 0); d = (cv2.dilate(u8(m), disk(9)) > 0) & (~old | m); ys, xs = np.nonzero(d); uv = (np.stack([(xs + .5) / S, (ys + .5) / S], 1) - D) @ np.linalg.inv(R).T + src
-        for nm, kind in (("img", "big"), ("sharp", "fine")): b = cv2.imread(f"{kind}/{slug}.png"); b = cv2.resize(b, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); getattr(self, nm)[ys, xs] = np.vstack([cv2.remap(b, ((q[:, 0] + M) * 2 - .5).astype(np.float32)[None], ((q[:, 1] + M) * 2 - .5).astype(np.float32)[None], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)[0] for q in np.array_split(uv, len(uv) // 30000 + 1)])
+        for nm, kind in (("img", "big"), ("sharp", "fine")): b = picture(kind, slug); getattr(self, nm)[ys, xs] = np.vstack([cv2.remap(b, ((q[:, 0] + M) * 2 - .5).astype(np.float32)[None], ((q[:, 1] + M) * 2 - .5).astype(np.float32)[None], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)[0] for q in np.array_split(uv, len(uv) // 30000 + 1)])
         self.zones[m] = bool(fine)
         if show is not None: self.show(m, show)
         return m

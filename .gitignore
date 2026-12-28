@@ -6,6 +6,16 @@
 /tools/tarot-marseille/flat/
 /tools/tarot-marseille/stage/
 /tools/tarot-marseille/out/
+/tools/tarot-visconti/scan/
+/tools/tarot-visconti/big/
+/tools/tarot-visconti/fine/
+/tools/tarot-visconti/mask/
+/tools/tarot-visconti/field/
+/tools/tarot-visconti/lab/
+/tools/tarot-visconti/pre/
+/tools/tarot-visconti/out/
+/tools/tarot-visconti/corners.json
+/tools/tarot-visconti/page-*.svg
 node_modules/
 __pycache__/
 .venv/

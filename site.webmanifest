@@ -1,7 +1,7 @@
 {
   "name": "Tarotheque",
   "short_name": "Tarotheque",
-  "description": "Browse two classic tarot decks: Rider-Waite-Smith (1909) and Tarot de Marseille (1713). Turn the cards over, slide the rows and open any card up close.",
+  "description": "Browse three classic tarot decks: Visconti-Sforza (about 1450), Tarot de Marseille (1713) and Rider-Waite-Smith (1909). Turn the cards and open any of them up close.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

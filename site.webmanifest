@@ -1,7 +1,7 @@
 {
   "name": "Tarotheque",
   "short_name": "Tarotheque",
-  "description": "Browse all 78 cards of the 1909 Rider-Waite-Smith tarot deck. Turn them over, slide the rows and open any card up close.",
+  "description": "Browse two classic tarot decks: Rider-Waite-Smith (1909) and Tarot de Marseille (1713). Turn the cards over, slide the rows and open any card up close.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

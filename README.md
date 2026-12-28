@@ -19,9 +19,14 @@ A tarot card project. The current focus is the **card artwork**; the app comes l
 
 ## Library page
 
-Open [index.html](index.html) in a browser to see the whole deck. The background is kept plain. Its lettering comes from the cards, and its colours change with the deck. It needs no server and no internet connection.
+Open [index.html](index.html) in a browser to see the decks. It needs no server and no internet connection. Every deck has its own page with the same features, in a look made from its own cards:
 
-- The list on the left switches between decks. On phones and tablets it is a strip above the cards. Decks without cards yet are disabled and marked "Coming soon".
+| Deck | Look | Address | Design |
+|---|---|---|---|
+| Rider-Waite-Smith | Night: the black sky of The Tower, with the yellow drops of The Moon | `index.html` | [Plan](plans/20261228015904_library-tarot.md) |
+| Tarot de Marseille | A printed sheet: built like one of its cards, with paper strips, black cut lines and the green of The Moon | `index.html#tarot-de-marseille` | [Plan](plans/20261228092132_tarot-de-marseille-page.md) |
+
+- The list on the left switches between decks. On phones and tablets it is a strip above the cards. Decks without cards yet are marked "Coming soon".
 - The 78 cards lie face down in 6 rows of 13. The rows drift slowly in alternating directions and loop.
 - Hovering flips 5 cards: the one under the cursor and its neighbours above, below, left and right.
 - A few random cards also flip open and closed on their own, taking turns.
@@ -33,7 +38,7 @@ Open [index.html](index.html) in a browser to see the whole deck. The background
 
 Keep `index.html` next to the `assets` folder, because it loads the card images from there. Speed, flip range and the number of random cards are constants at the top of its script.
 
-Earlier versions of the page are kept in `backups/`. The design is described in [plans/20261228015904_library-tarot.md](plans/20261228015904_library-tarot.md).
+Earlier versions of the page are kept in `backups/`.
 
 ## Publishing on GitHub Pages
 
@@ -71,13 +76,13 @@ GitHub Pages treats upper and lower case as different, so keep file names in low
 
 ### Classic styles planned
 
-The library page lists all four. Those marked "Done" can be opened. Each style has background colours that match its cards.
+The library page lists all four. Those marked "Done" can be opened.
 
-To switch a style on, put its cards in its folder under `assets/`, then add to its line in `DECKS`, at the top of the script in `index.html`:
+To switch a style on:
 
-- `about`: the small text under its name
-- `colors`: background, text and accent colour, taken from the cards
-- `older: true` for decks where Justice is 8 and Strength is 11
+1. Put its cards in its folder under `assets/`.
+2. In `index.html`, find its line in `DECKS` at the top of the script. Add `about`, the small text under its name, and `older: true` if Justice is 8 and Strength is 11 in that deck.
+3. Give it a look of its own: a block of styles that starts with `[data-deck="<folder>"]`, and lettering and icons drawn for it. The Marseille block is the example to follow. Until then the deck borrows the Rider-Waite-Smith look.
 
 | Style | What defines it | Folder | Status |
 |---|---|---|---|
@@ -253,5 +258,7 @@ Everything in the project that came from somewhere else, or was made from it.
 | Rider-Waite-Smith, card back | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Waite%E2%80%93Smith_Tarot_Roses_and_Lilies_cropped.jpg) | Public domain | 28 December 2026 |
 | Tarot de Marseille, 78 cards and card back | [Yale University Library](https://collections.library.yale.edu/catalog/32296393), Beinecke, Cary Collection FRA166, Jean-Pierre Payen, Avignon 1713 | Artwork about 300 years old; photos free "for any purpose" under Yale's [open access policy](https://guides.library.yale.edu/openaccess) | 28 December 2026 |
 | Title lettering, logo, icons, share picture | Made from the Rider-Waite-Smith cards above | Public domain source | 28 December 2026 |
+| Marseille page: title lettering, lines and drops | Made from the Tarot de Marseille cards above | Same as those cards | 28 December 2026 |
+| Buttons on both pages | Drawn for this project | Our own | 28 December 2026 |
 | IM Fell English | Igino Marini | SIL Open Font License 1.1 | 28 December 2026 |
 | Pixelify Sans, only in `backups/` | The Pixelify Sans Project Authors | SIL Open Font License 1.1 | 28 December 2026 |

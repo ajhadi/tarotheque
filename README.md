@@ -36,6 +36,7 @@ Open [index.html](index.html) in a browser to see the decks. It needs no server 
 - Any row can be slid left or right by hand: drag it with the mouse, swipe it, or scroll sideways on a trackpad.
 - **Open all** turns every card face up and keeps it that way, until **Close all**. The page always starts with the cards face down.
 - Clicking a card makes it fly to the front, turning on the way. Closing it sends it back to its place.
+- Four cards of the Visconti-Sforza deck are modern replacements, because the originals are lost. When one is enlarged, a note below its name says so.
 - **Pause** stops the rows, **Play** starts them again.
 - On a touch screen, tap to turn the cards and tap again to enlarge one.
 
@@ -112,7 +113,7 @@ The library page lists all four. Those marked "Done" can be opened.
 To switch a style on:
 
 1. Put its cards in its folder under `assets/`.
-2. In `index.html`, find its line in `DECKS` at the top of the script. Add `about`, the small text under its name, and `older: true` if Justice is 8 and Strength is 11 in that deck.
+2. In `index.html`, find its line in `DECKS` at the top of the script. Add `about`, the small text under its name, and `older: true` if Justice is 8 and Strength is 11 in that deck. If some originals are lost, name our replacements in `lost`: the page then shows a note when one of them is enlarged.
 3. Give it a look of its own: a block of styles that starts with `[data-deck="<folder>"]`, and lettering and icons drawn for it. The blocks of the two older decks are the examples to follow. Until then the deck borrows the Rider-Waite-Smith look.
 4. Add the deck to `DECKS` in `tools/originals.py` and run it, so that the deck has its archive picture too.
 

@@ -56,6 +56,7 @@ The text font stays IM Fell English, like on the other pages.
 - **All text sits on blue, never on the gold.**
 - **Order of the trumps:** the cards have no numbers and the original order is not known. The page uses the order of the Tarot de Marseille, with Justice as 8 and Strength as 11.
 - **A card enlarged:** its name stands below it, because the cards themselves have no names.
+- **Replacements are marked.** The Devil, The Tower, Three of Swords and Knight of Pentacles are our own designs, because the originals are lost. When one of them is enlarged, a small line below its name says: "Modern replacement. The original card is lost." The rule comes from the restoration of monuments: a replaced part should fit the whole, but people must be able to tell it from the original ([Venice Charter, Article 12](https://www.icomos.org/images/DOCUMENTS/Charters/venice_e.pdf), 1964).
 
 ## Licence
 
@@ -76,3 +77,6 @@ Checked in Chrome on 28 December 2026. The two other decks were tested again as 
 | Open all and Close all, Pause and Play | Pass |
 | Starts paused when animations are turned off, and the hourglass lies on its side | Pass |
 | No sideways scrolling from 320 to 2560 px wide | Pass |
+| The note appears on the four replacements and on none of the other 230 cards of the three decks | Pass |
+| The note is easy to read and nothing is cut off, on 13 screen sizes from phones to 2560 × 1440 | Pass |
+| Screen readers get the note together with the name (read from Chrome's accessibility data) | Pass |

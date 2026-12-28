@@ -158,6 +158,9 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
 .name button { flex: none; width: 44px; height: 44px; padding: 10px; margin-right: -10px; }
 .name svg { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 .name button:hover { color: var(--text); }
+/* The note below a card whose original is lost. On narrow screens it breaks between its two sentences */
+.name div { flex: auto; }
+.name small:not(:empty) { display: block; width: min-content; min-width: 100%; font-size: max(16px, .58em); line-height: 1.25; color: var(--text); }
 
 /* ---------- Tarot de Marseille: the page is built like one of its cards ----------
    A paper edge, a black frame, strips for the lettering and one flat field for the picture: the green bank of The Moon.
@@ -286,22 +289,24 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
 
 <p class="note" hidden></p>
 
-<dialog aria-labelledby="name">
+<dialog aria-labelledby="name" aria-describedby="origin">
   <div class="stage"><div class="flyer"><img id="big" alt=""><img class="reverse" alt=""></div></div>
-  <div class="name"><span id="name"></span><button id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg></button></div>
+  <div class="name"><div><span id="name"></span><small id="origin"></small></div><button id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg></button></div>
 </dialog>
 
 <script>
 /* ===== Easy to change ===== */
 const ASSETS = 'assets/';                   // every deck is a folder in here, with the same file names
 /* To add a deck: put its cards in the folder, then add "about". Without a look of its own (see the styles) it borrows the first one.
-   older: Justice is 8 and Strength 11, as in every deck before 1909. */
+   older: Justice is 8 and Strength 11, as in every deck before 1909.
+   lost: cards whose original no longer exists. When one is enlarged, LOST_NOTE stands below its name. */
 const DECKS = [
   { name: 'Rider-Waite-Smith', folder: 'rider-waite-smith', about: '1909, 78 cards' },
   { name: 'Tarot de Marseille', folder: 'tarot-de-marseille', about: '1713, 78 cards', older: true },
-  { name: 'Visconti-Sforza', folder: 'visconti-sforza', about: 'Around 1450, 78 cards', older: true },
+  { name: 'Visconti-Sforza', folder: 'visconti-sforza', about: 'Around 1450, 78 cards', older: true, lost: ['The Devil', 'The Tower', 'Three of Swords', 'Knight of Pentacles'] },
   { name: 'Sola Busca', folder: 'sola-busca' },
 ];
+const LOST_NOTE = 'Modern\xa0replacement. The\xa0original\xa0card\xa0is\xa0lost.';   // \xa0 is a space where the line does not break
 const PER_ROW = 13;                         // 78 cards = 6 rows x 13
 const SECONDS_PER_CARD = 12;                // higher is slower
 const REACH = 1;                            // 1 = hovered card + above, below, left, right (5 cards); 2 = 13 cards
@@ -578,6 +583,7 @@ async function show(cell, byPointer) {
   if (source) return;
   source = cell;
   document.querySelector('#name').textContent = big.alt = cell.name;
+  document.querySelector('#origin').textContent = deck.lost?.includes(cell.name) ? LOST_NOTE : '';
   big.src = fileOf(cell.name);
   flyer.lastElementChild.src = cell.back.src;
   await big.decode().catch(() => {});

@@ -189,7 +189,7 @@ In older decks, such as Tarot de Marseille, Justice is 8 and Strength is 11. The
 | Card name and number | Part of the artwork. The Visconti-Sforza cards have none, like the originals |
 | Size (Rider-Waite-Smith) | 197 KB on average, 419 KB at most, 15.9 MB in total (about 6.2 MB gzipped) |
 | Size (Tarot de Marseille) | 79 KB on average, 126 KB at most, 6.4 MB in total (about 2.6 MB gzipped) |
-| Size (Visconti-Sforza) | 301 KB on average, 661 KB at most, 24.4 MB in total (about 8.4 MB gzipped) |
+| Size (Visconti-Sforza) | 302 KB on average, 661 KB at most, 24.5 MB in total (about 8.5 MB gzipped) |
 | Size (Sola Busca) | 303 KB on average, 429 KB at most, 24.5 MB in total (about 9.8 MB gzipped) |
 
 `python tools/check_cards.py <folder>` tests a deck against these rules. It also finds missing and extra files.
@@ -256,14 +256,14 @@ node ../tarot-svg/npm/node_modules/svgo/bin/svgo.js --multipass -f out -o ../../
 The cards follow the most complete of the tarot decks painted for the dukes of Milan, about 1450 to 1480. 74 of its 78 cards survive, divided between the Morgan Library in New York, the Accademia Carrara in Bergamo and the Colleoni family.
 
 1. **Figures:** the painted parts are converted from [David Madore's scans](http://www.madore.org/~david/weblog/d.2003-09-17.0234.html). The grain of the paint is smoothed along the brush strokes and reduced to clean colours.
-2. **Gold:** gold leaf looks almost black in the scans. The ground, crowns, cups and gold clothes are drawn again with their pressed patterns.
+2. **Gold:** gold leaf looks almost black in the scans. The ground, crowns, hats, cups and gold clothes are drawn again with their pressed patterns.
 3. **Number cards:** signs, ribbons and letters are drawn new. Leaves and flowers follow the scan.
 4. **Grass, hedges, platforms and frames** are drawn new. The scene is a little wider than on the original, the people are not.
 5. Everything is converted to vectors and compressed with SVGO.
 
 **Our own designs.** The Devil, The Tower, Three of Swords and Knight of Coins are lost. These four and the card back are built from the figures and patterns of the surviving cards. The Devil also follows a fresco of the same period, the [Lucifer of Giovanni da Modena](https://commons.wikimedia.org/wiki/File:Giovanni_da_Modena_-_The_Inferno,_cropped.jpg) in Bologna, about 1410. Modern replacements are protected by copyright. Four modern Devils and one modern Tower were looked at for ideas, such as heads seen from the side; nothing was traced or copied from them.
 
-**Shown as new.** The figures are those of the originals, with nothing covered. Two hats are still wrong: the Page and the King of Coins wear wide gold hats in the paintings. Otherwise only the ageing is undone: worn paint is closed, and silver armour that has turned black is steel again.
+**Shown as new.** The figures are those of the originals, with nothing covered. Only the ageing is undone: worn paint is closed, and silver armour that has turned black is steel again.
 
 What was learned about the art and the licence is in [plans/20261228075827_visconti-sforza-cards.md](plans/20261228075827_visconti-sforza-cards.md). The scripts are in [tools/tarot-visconti/](tools/tarot-visconti/), with [notes](tools/tarot-visconti/NOTES.md) on what each one does. They use the converter in `tools/tarot-svg/` and download about 15 MB of scans:
 

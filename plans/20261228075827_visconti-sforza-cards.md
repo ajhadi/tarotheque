@@ -11,10 +11,10 @@ A complete Visconti-Sforza Tarot, 78 cards and a card back, as SVG files. It has
 
 Noted on 29 December 2026.
 
-- [ ] **The heads of two court cards.** In the paintings both wear a wide gold hat with pressed flowers. Gold on gold hardly shows in the scans, so our versions missed it, and the heads look flat and cut off. Only the heads change, the rest of the cards stays.
-  - [Page of Coins](../assets/visconti-sforza/page-of-pentacles.svg): has no hat in our version. In the painting the brim slants down behind the head.
-  - [King of Coins](../assets/visconti-sforza/king-of-pentacles.svg): wears a crown in our version.
-- [ ] **The same mistake elsewhere?** Look for gold objects on the gold ground of the 20 trumps that survive.
+- [x] **The heads of two court cards.** In the paintings both wear a wide gold hat with pressed flowers. Gold on gold hardly shows in the scans, so our versions missed it, and the heads looked flat and cut off. Hat, hair, face and collar are now drawn again after the paintings. The rest of the cards is as before.
+  - [Page of Coins](../assets/visconti-sforza/page-of-pentacles.svg): had no hat. The brim slants down behind the head and carries a row of whirl flowers. The collar is dark cloth, not gold.
+  - [King of Coins](../assets/visconti-sforza/king-of-pentacles.svg): wore a crown. The hat has a turned-up brim with a flower and a feathery trim. The staff lost its gold knob, which is not in the painting and stood where the hat is.
+- [ ] **The same mistake elsewhere?** Look for gold objects on the gold ground of the 20 trumps that survive. `tools/tarot-visconti/relief.py` brings out the pressed lines.
 
 ## What we learned
 
@@ -118,12 +118,12 @@ No old picture of them exists, so they are our own designs. Nothing was copied f
 
 ## Result
 
-301 KB on average, 661 KB at most, 24.4 MB in total (about 8.4 MB gzipped).
+302 KB on average, 661 KB at most, 24.5 MB in total (about 8.5 MB gzipped).
 
 | Check | Result |
 |---|---|
 | 79 files with the standard names, pure vectors, correct canvas and titles, transparent corners | Pass |
-| All 74 surviving cards next to their scans: figures, objects, number of signs, flowers, ribbons | Pass, except the hats of the Page and the King of Coins, see [Open points](#open-points) |
+| All 74 surviving cards next to their scans: figures, objects, number of signs, flowers, ribbons | Pass. The heads of the Page and the King of Coins were corrected on 29 December 2026. Gold objects on the gold ground of the trumps are still to be checked, see [Open points](#open-points) |
 | All 79 cards look the same before and after compression | Pass, after two repairs: SVGO had dropped a line width of 1 and dots of length 0 |
 
 **Archive picture:** [originals.jpg](../assets/visconti-sforza/originals.jpg) shows the 74 original cards, 7780 × 6468 px, 19.4 MB. The places of the four lost cards are empty.
@@ -155,6 +155,7 @@ Checked on 28 December 2026. The pages of the Morgan Library, the Metropolitan M
 
 - **Who painted the deck:** the [Lombardy heritage record](https://lombardiabeniculturali.it/opere-arte/schede-complete/C0120-00044) sums up the debate. Most follow Roberto Longhi and name Bonifacio Bembo; since 1981 Francesco Zavattari has been proposed too.
 - **Who painted the six later trumps:** Michael Dummett, ["Six XV-Century Tarot Cards: Who Painted Them?"](https://artibusethistoriae.org/chapter586.html) (*Artibus et Historiae* 56, 2007). The usual name is Antonio Cicognara. According to [World of Playing Cards](https://www.wopc.co.uk/italy/visconti), Dummett names Benedetto Bembo, Bonifacio's younger brother.
+- **The hat of the King of Coins:** Morgan Library, [photo of the card, MS M.630.20](https://ica.themorgan.org/manuscript/page/20/158525). It shows the shape better than our scan. The catalogue text calls it a crown.
 - **How the cards were made:** University of Delaware, [Solving the mysteries of tarot cards](https://www.udel.edu/udaily/2026/september/tarot-cards-roxanne-radpour-art-conservation/), and Morgan Library, [How Scientists Read the Cards](https://www.themorgan.org/blog/how-scientists-read-cards-analysis-visconti-sforza-tarot-decks), both 2026. They found mosaic gold, lead-tin yellow, and a purple plant dye in the stockings of the King of Staves. The Morgan also has a film, [How a Renaissance Tarot Card Was Made](https://www.themorgan.org/videos/how-renaissance-tarot-card-was-made).
 
 - **Model for The Devil:** [The Inferno](https://commons.wikimedia.org/wiki/File:Giovanni_da_Modena_-_The_Inferno,_cropped.jpg) by Giovanni da Modena, a fresco in the Bolognini Chapel of San Petronio, Bologna, about 1410. Bolognini's will of 1408 asked for a hell "as horrible as possible": [life of the painter](https://legaantidiffamazionecristiana.blogspot.com/2007/07/biografia-di-giovanni-da-modena.html) (in Italian). More on the chapel: [San Petronio](https://en.wikipedia.org/wiki/San_Petronio,_Bologna).

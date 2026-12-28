@@ -15,7 +15,7 @@ A complete Visconti-Sforza Tarot, 78 cards and a card back, as SVG files. It has
 - **Who painted it:** Bonifacio Bembo and his workshop. Six trumps are by a later, second painter: Strength, Temperance, The Star, The Moon, The Sun and The World. Sources disagree on how many of these are replacements and who made them; Antonio Cicognara is named most often.
 - **Where it is:** 35 cards in the [Morgan Library, New York](https://www.themorgan.org/manuscript/158525), 26 in the [Accademia Carrara, Bergamo](https://lacarrara.it/en/mostra/tarot-2026/) and 13 with the Colleoni family.
 - **74 of 78 cards survive.** The Devil, The Tower, Three of Swords and Knight of Coins are lost. Every deck in the shops has modern replacements for them.
-- **The cards have no names and no numbers.** They are about 175 × 87 mm, tall and narrow.
+- **The cards have no names and no numbers.** They are 173 × 87 mm, tall and narrow.
 
 ### The art
 
@@ -83,6 +83,8 @@ The original cards are narrower than ours (about 1:2, ours are 7:12), so the sce
 - [x] Check all files against the specification and in the browser
 - [x] Switch the deck on in the library page
 - [x] Save the scripts in `tools/`
+- [x] Put all surviving original cards into one archive picture
+- [x] Collect the references on meaning, history, form, art and licence
 
 ## Decisions made while drawing
 
@@ -113,3 +115,40 @@ No old picture of them exists. They are our own designs, and none of the modern 
 | 79 files with the standard names, pure vectors, correct canvas and titles, transparent corners | Pass |
 | All 74 surviving cards next to their scans: figures, objects, number of signs, flowers, ribbons | Pass |
 | All 79 cards look the same before and after compression | Pass, after two repairs: SVGO had dropped a line width of 1 and dots of length 0 |
+
+**Archive picture:** [originals.jpg](../assets/visconti-sforza/originals.jpg) shows the 74 original cards, 7780 × 6468 px, 19.4 MB. The places of the four lost cards are empty.
+
+## References
+
+Checked on 28 December 2026. The pages of the Morgan Library, the Metropolitan Museum, the National Gallery of Art, World of Playing Cards, the Lombardy record and *Artibus et Historiae* could not be opened automatically, so what is said about them comes from search results.
+
+### Meaning
+
+- **Made for a game, not for fortune-telling:** Metropolitan Museum of Art, [Before Fortune-Telling: The History and Structure of Tarot Cards](https://www.metmuseum.org/perspectives/tarot-2). The link with the occult came centuries later.
+- **The oldest list of the trumps** is in a sermon against gambling, written between about 1450 and 1500: [Vanderbilt-Steele manuscript](https://collections.library.vanderbilt.edu/repositories/2/archival_objects/261035). Robert Steele published it in 1900 in [A Notice of the Ludus Triumphorum](https://zenodo.org/records/1573246).
+- **The trumps as a triumphal procession,** after Petrarch's poem *Trionfi*: Gertrude Moakley, *The Tarot Cards Painted by Bonifacio Bembo for the Visconti-Sforza Family* (New York Public Library, 1966). Her general idea found support, her explanations of single cards less so: [summary](https://en.wikipedia.org/wiki/Gertrude_Moakley). Paolo Plebani, who led the 2026 exhibition in Bergamo, also [points to Petrarch](https://www.nga.gov/about/annual-reports/center-46/paolo-plebani).
+- **The family signs:** three linked diamond rings for the Sforza, the crown of Milan with palm and laurel for the Visconti: [Morgan Library, record of the deck](https://www.themorgan.org/manuscript/158525).
+
+### History
+
+- **Morgan Library & Museum, New York:** the [record of its 35 cards](https://www.themorgan.org/manuscript/158525), MS M.630, bought in 1911. Its 2026 exhibition, [Tarot! Renaissance Symbols, Modern Visions](https://www.themorgan.org/exhibitions/online/tarot), dates the deck to about 1456 to 1458.
+- **Accademia Carrara, Bergamo:** its 2026 exhibition, [Tarocchi. Le origini, le carte, la fortuna](https://lacarrara.it/en/mostra/tarot-2026/), about seven centuries of tarot.
+- **Michael Dummett, *The Visconti-Sforza Tarot Cards*** (George Braziller, New York, 1986): the main book about this deck.
+- **Wikipedia:** [Visconti-Sforza Tarot](https://en.wikipedia.org/wiki/Visconti-Sforza_Tarot) and [Bonifacio Bembo](https://en.wikipedia.org/wiki/Bonifacio_Bembo).
+
+### Form
+
+- **Size and material:** heavy cardboard, 173 × 87 mm, in the Morgan Library's record above.
+- **The other two decks of the group:** Yale University Library, [In the cards](https://library.yale.edu/news/cards-library-partners-work-together-solve-mysteries-rare-tarot-deck), about its own older Visconti deck and how the three compare.
+
+### Art
+
+- **Who painted the deck:** the [Lombardy heritage record](https://lombardiabeniculturali.it/opere-arte/schede-complete/C0120-00044) sums up the debate. Most follow Roberto Longhi and name Bonifacio Bembo; since 1981 Francesco Zavattari has been proposed too.
+- **Who painted the six later trumps:** Michael Dummett, ["Six XV-Century Tarot Cards: Who Painted Them?"](https://artibusethistoriae.org/chapter586.html) (*Artibus et Historiae* 56, 2007). The usual name is Antonio Cicognara. According to [World of Playing Cards](https://www.wopc.co.uk/italy/visconti), Dummett names Benedetto Bembo, Bonifacio's younger brother.
+- **How the cards were made:** University of Delaware, [Solving the mysteries of tarot cards](https://www.udel.edu/udaily/2026/september/tarot-cards-roxanne-radpour-art-conservation/), and Morgan Library, [How Scientists Read the Cards](https://www.themorgan.org/blog/how-scientists-read-cards-analysis-visconti-sforza-tarot-decks), both 2026. They found mosaic gold, lead-tin yellow, and a purple plant dye in the stockings of the King of Staves. The Morgan also has a film, [How a Renaissance Tarot Card Was Made](https://www.themorgan.org/videos/how-renaissance-tarot-card-was-made).
+
+### Licence
+
+- **What we may use and why** is in [The licence](#the-licence) above.
+- **Italy:** [Article 108 of the cultural heritage code](https://www.brocardi.it/codice-dei-beni-culturali-e-del-paesaggio/parte-seconda/titolo-ii/capo-i/sezione-ii/art108.html) (in Italian). The museum sets the fee for commercial use. Sharing pictures without profit, for study, creative work or to spread knowledge, is free.
+- **Scans of free artwork** are not protected by copyright in the European Union: [Directive 2019/790, Article 14](https://www.legislation.gov.uk/eudr/2019/790/article/14).

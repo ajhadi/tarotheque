@@ -78,6 +78,33 @@ GitHub Pages treats upper and lower case as different, so keep file names in low
 | Tarot de Marseille (Jean-Pierre Payen, Avignon 1713) | [assets/tarot-de-marseille/](assets/tarot-de-marseille/) | 78 cards + card back |
 | Visconti-Sforza (Milan, about 1450) | [assets/visconti-sforza/](assets/visconti-sforza/) | 78 cards + card back |
 
+### Archive of the original cards
+
+Each deck folder also holds `originals.jpg`: the original cards that the SVG files were made from, all in one picture.
+
+| Deck | Contents | Size |
+|---|---|---|
+| [Rider-Waite-Smith](assets/rider-waite-smith/originals.jpg) | 78 cards + card back | 8970 × 6468 px, 24.4 MB |
+| [Tarot de Marseille](assets/tarot-de-marseille/originals.jpg) | 78 cards + card back | 8144 × 6468 px, 18.1 MB |
+| [Visconti-Sforza](assets/visconti-sforza/originals.jpg) | The 74 surviving cards | 7780 × 6468 px, 19.4 MB |
+
+- **The order is the same in every picture:** two rows of trumps from The Fool to The World, then wands, cups, swords and pentacles, each from ace to ten, page, knight, queen and king. All three use the Rider-Waite-Smith numbers, so Strength comes before Justice in the older decks too.
+- **Nothing is corrected.** The scans are only made smaller, to a height of 1024 px, which is the full size of the Visconti-Sforza scans.
+- **Four places are empty:** The Devil, The Tower, Three of Swords and Knight of Coins of the Visconti-Sforza deck are lost. Our own designs for them exist only as SVG.
+- **The library page does not load these pictures,** so they do not slow it down.
+
+To build one again, get the scans of the deck as described under "How the … deck was made", then run `python tools/originals.py <folder>`. It needs Python and Pillow.
+
+### References
+
+Each card plan ends with the sources on meaning, history, form, art and licence:
+
+| Deck | Main official source | All references |
+|---|---|---|
+| Rider-Waite-Smith | [*The Pictorial Key to the Tarot*](https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot) (1910) by A. E. Waite, who planned the deck. It gives the meanings of all 78 cards and is in the public domain | [Plan](plans/20261227224530_rider-waite-smith-cards.md#references) |
+| Tarot de Marseille | [Yale University Library](https://collections.library.yale.edu/catalog/32296393), which owns the deck | [Plan](plans/20261228074042_tarot-de-marseille-cards.md#references) |
+| Visconti-Sforza | [Morgan Library](https://www.themorgan.org/manuscript/158525) and [Accademia Carrara](https://lacarrara.it/en/mostra/tarot-2026/), which own most of the surviving cards | [Plan](plans/20261228075827_visconti-sforza-cards.md#references) |
+
 ### Classic styles planned
 
 The library page lists all four. Those marked "Done" can be opened.
@@ -87,6 +114,7 @@ To switch a style on:
 1. Put its cards in its folder under `assets/`.
 2. In `index.html`, find its line in `DECKS` at the top of the script. Add `about`, the small text under its name, and `older: true` if Justice is 8 and Strength is 11 in that deck.
 3. Give it a look of its own: a block of styles that starts with `[data-deck="<folder>"]`, and lettering and icons drawn for it. The blocks of the two older decks are the examples to follow. Until then the deck borrows the Rider-Waite-Smith look.
+4. Add the deck to `DECKS` in `tools/originals.py` and run it, so that the deck has its archive picture too.
 
 | Style | What defines it | Folder | Status |
 |---|---|---|---|
@@ -120,6 +148,7 @@ A file is named after its card: lower case, with hyphens instead of spaces. Ever
 | 22 Major Arcana | `<card-name>.svg` | `the-fool.svg`, `wheel-of-fortune.svg` |
 | 56 Minor Arcana | `<rank>-of-<suit>.svg` | `ace-of-cups.svg`, `queen-of-swords.svg` |
 | Card back | `card-back.svg` | |
+| Archive picture | `originals.jpg` | All [original cards](#archive-of-the-original-cards) in one picture |
 
 - **Ranks:** `ace`, `two`, `three`, `four`, `five`, `six`, `seven`, `eight`, `nine`, `ten`, `page`, `knight`, `queen`, `king`
 - **Suits:** `wands`, `cups`, `swords`, `pentacles`
@@ -266,7 +295,7 @@ Answer these before downloading, tracing or drawing anything. This is a working 
 | Anything with ND (no derivatives) | No, converting to SVG changes the work |
 | "All rights reserved", or no licence stated | No, unless the owner gives written permission |
 
-Then add a line to the [register](#licence-register) in the same change as the art.
+Then add a line to the [register](#licence-register) in the same change as the art, and list the sources under References in the plan of the deck.
 
 ### Planned decks
 
@@ -287,9 +316,11 @@ Everything in the project that came from somewhere else, or was made from it.
 | Tarot de Marseille, 78 cards and card back | [Yale University Library](https://collections.library.yale.edu/catalog/32296393), Beinecke, Cary Collection FRA166, Jean-Pierre Payen, Avignon 1713 | Artwork about 300 years old; photos free "for any purpose" under Yale's [open access policy](https://guides.library.yale.edu/openaccess) | 28 December 2026 |
 | Visconti-Sforza, the 74 surviving cards | [David Madore's scans](http://www.madore.org/~david/weblog/d.2003-09-17.0234.html), Bonifacio Bembo and workshop, Milan, about 1450 to 1480 | Artwork more than 500 years old; scans stated to be in the public domain, free "for any purpose" | 28 December 2026 |
 | Visconti-Sforza, the four lost cards and the card back | Our own designs, made from forms and figures of the surviving cards | Our own, on a public domain source | 28 December 2026 |
+| Archive pictures, `originals.jpg` in the three deck folders | The scans and photos of the three decks above, made smaller | Same as those scans and photos. The caution about [selling](#copyright) Visconti-Sforza pictures applies here too | 28 December 2026 |
 | Title lettering, logo, icons, share picture | Made from the Rider-Waite-Smith cards above | Public domain source | 28 December 2026 |
 | Marseille page: title lettering, lines and drops | Made from the Tarot de Marseille cards above | Same as those cards | 28 December 2026 |
 | Visconti-Sforza page: title lettering and gold pattern | Drawn after the Visconti-Sforza cards above | Same as those cards | 28 December 2026 |
 | Buttons on all pages | Drawn for this project | Our own | 28 December 2026 |
 | IM Fell English | Igino Marini | SIL Open Font License 1.1 | 28 December 2026 |
+| Aileron, the lettering beside the cards on the archive pictures | [Dot Colon](https://dotcolon.net/fonts/aileron), built into Pillow | CC0 | 28 December 2026 |
 | Pixelify Sans, only in `backups/` | The Pixelify Sans Project Authors | SIL Open Font License 1.1 | 28 December 2026 |

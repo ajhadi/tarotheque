@@ -77,6 +77,8 @@ The cards are converted from the photos, not redrawn, so the lines stay those of
 - [x] Check all files against the specification and in the browser
 - [x] Switch the deck on in the library page
 - [x] Save the scripts in `tools/tarot-marseille/`
+- [x] Put all original cards into one archive picture
+- [x] Collect the references on meaning, history, form, art and licence
 
 ## Repairs
 
@@ -111,5 +113,38 @@ Two misprints were kept because they belong to the deck: Justice is numbered "II
 | File specification | All 79 files pass: names, canvas, corners, no embedded images or filters |
 | Library page | 78 of 78 cards load, no errors, Justice and Strength in the right places |
 | Rebuilding from the scripts | Five files tested (The Fool, Two of Cups, Eight of Wands, Queen of Wands, card back), all identical |
+| Archive picture | [originals.jpg](../assets/tarot-de-marseille/originals.jpg): the 78 original cards and a back, 8144 × 6468 px, 18.1 MB |
 
 How to rebuild the deck is described in the [README](../README.md#how-the-tarot-de-marseille-deck-was-made).
+
+## References
+
+Checked on 28 December 2026. Sacred Texts and World of Playing Cards do not allow automated reading, so what is said about their pages comes from search results.
+
+### Meaning
+
+- **The maker gave no meanings.** The deck was made for a card game. Fortune-telling with tarot began in the late 18th century: Victoria and Albert Museum, [A history of tarot cards](https://www.vam.ac.uk/articles/tarot-cards).
+- **The first interpretation:** Antoine Court de Gébelin, *Le Monde primitif*, volume 8 (Paris, 1781), with a second essay on fortune-telling, probably by the Count of Mellet. He reads the suits as four classes: swords for rulers and nobles, cups for the clergy, batons for farming, coins for trade. His Egyptian origin of the cards is a legend. Study by Frank Greiner, University of Lille: [Court de Gébelin : du tarot au livre de Thot](https://publis-shs.univ-rouen.fr/ceredi/1946-1.pdf) (in French).
+- **A system of numbers and suits:** Papus, [The Tarot of the Bohemians](https://sacred-texts.com/tarot/tob/) (1889, English 1896), shown with Marseille cards.
+- **Reading number cards without scenes:** Mary K. Greer, [Reading the Marseilles Tarot](https://marykgreer.com/2013/12/25/reading-the-marseilles-tarot/). She compares the usual ways: borrowed Waite-Smith meanings, learned lists, number plus suit, or looking closely at the picture, as Yoav Ben-Dov does.
+
+### History
+
+- **National Library of France, [Un tarot qui rebat les cartes](https://www.bnf.fr/fr/un-tarot-qui-rebat-les-cartes-collections)** (2026, in French): the oldest known Tarot de Marseille made in that city is by Philippe Vachier, 1639. Its woodblocks were used again in 1743 by our maker, Jean-Pierre Payen, who was born in Marseille in 1683 and worked in Avignon. The name "tarot de Marseille" is known only since the 1830s.
+- **Thierry Depaulis, [Tarot, jeu et magie](https://archive.org/details/bnf-bpt6k6532698n)** (1984, in French): the catalogue of the National Library's tarot exhibition, free to read.
+- **Thierry Depaulis, "The Tarot de Marseille: Facts and Fallacies"** (*The Playing-Card*, volume 42, 2013, two parts): the study behind the names Type I and Type II.
+- **Tarot Heritage, [J-P Payen and the Tarot de Marseille Type I](https://tarot-heritage.com/2018/03/06/j-p-payen-and-the-tarot-de-marseille-type-i/):** about this very deck, which is nearly identical to the Dodal deck of about 1710.
+
+### Form
+
+- **International Playing-Card Society:** pattern sheets for [Type I](https://i-p-c-s.org/pattern/PS001.pdf) and [Type II](https://i-p-c-s.org/pattern/PS002.pdf), with the names, numbers and details of the trumps.
+- **Yale University Library, [Cary Collection FRA166](https://collections.library.yale.edu/catalog/32296393):** the deck itself, with its catalogue record and all photos.
+
+### Art
+
+- **Cut in wood, coloured through stencils:** described by the National Library of France in the article above. World of Playing Cards shows [the craft step by step](https://wopc.co.uk/playing-cards/woodblock/woodblock-and-stencil-playing-cards).
+
+### Licence
+
+- **What we may use and why** is in [The licence](#the-licence) above.
+- **Photos of free artwork** are free as well in the European Union: [Directive 2019/790, Article 14](https://www.legislation.gov.uk/eudr/2019/790/article/14).

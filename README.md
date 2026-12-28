@@ -3,12 +3,14 @@
 A tarot card project. The current focus is the **card artwork**; the app comes later.
 
 <p>
-  <img src="assets/rider-waite-smith/the-moon.svg" alt="The Moon" width="130">
-  <img src="assets/rider-waite-smith/the-empress.svg" alt="The Empress" width="130">
-  <img src="assets/tarot-de-marseille/the-sun.svg" alt="The Sun, Tarot de Marseille" width="130">
-  <img src="assets/tarot-de-marseille/king-of-cups.svg" alt="King of Cups, Tarot de Marseille" width="130">
-  <img src="assets/visconti-sforza/the-chariot.svg" alt="The Chariot, Visconti-Sforza" width="130">
-  <img src="assets/visconti-sforza/queen-of-swords.svg" alt="Queen of Swords, Visconti-Sforza" width="130">
+  <img src="assets/rider-waite-smith/the-moon.svg" alt="The Moon" width="98">
+  <img src="assets/rider-waite-smith/the-empress.svg" alt="The Empress" width="98">
+  <img src="assets/tarot-de-marseille/the-sun.svg" alt="The Sun, Tarot de Marseille" width="98">
+  <img src="assets/tarot-de-marseille/king-of-cups.svg" alt="King of Cups, Tarot de Marseille" width="98">
+  <img src="assets/visconti-sforza/the-chariot.svg" alt="The Chariot, Visconti-Sforza" width="98">
+  <img src="assets/visconti-sforza/queen-of-swords.svg" alt="Queen of Swords, Visconti-Sforza" width="98">
+  <img src="assets/sola-busca/the-magician.svg" alt="Panfilio, Sola Busca" width="98">
+  <img src="assets/sola-busca/three-of-swords.svg" alt="Three of Swords, Sola Busca" width="98">
 </p>
 
 ## Project rules
@@ -28,6 +30,7 @@ Open [index.html](index.html) in a browser to see the decks. It needs no server 
 | Rider-Waite-Smith | Night: the black sky of The Tower, with the yellow drops of The Moon | `index.html` | [Plan](plans/20261228015904_library-tarot.md) |
 | Tarot de Marseille | A printed sheet: built like one of its cards, with paper strips, black cut lines and the green of The Moon | `index.html#tarot-de-marseille` | [Plan](plans/20261228092132_tarot-de-marseille-page.md) |
 | Visconti-Sforza | Gold and blue: the blue frame of its figure cards, around the pressed gold leaf that lies behind the figures | `index.html#visconti-sforza` | [Plan](plans/20261228123521_visconti-sforza-page.md) |
+| Sola Busca | The open air behind its figures: blue sky, ochre ground, and the marble column of trump XV | `index.html#sola-busca` | [Plan](plans/20261228203853_sola-busca-page.md) |
 
 - The list on the left switches between decks. On phones and tablets it is a strip above the cards. Decks without cards yet are marked "Coming soon".
 - The 78 cards lie face down in 6 rows of 13. The rows drift slowly in alternating directions and loop.
@@ -37,6 +40,7 @@ Open [index.html](index.html) in a browser to see the decks. It needs no server 
 - **Open all** turns every card face up and keeps it that way, until **Close all**. The page always starts with the cards face down.
 - Clicking a card makes it fly to the front, turning on the way. Closing it sends it back to its place.
 - Four cards of the Visconti-Sforza deck are modern replacements, because the originals are lost. When one is enlarged, a note below its name says so.
+- The trumps, knights, queens and kings of the Sola Busca have names of their own. When one is enlarged, the page shows the name written on the card, with "Trump 1" or "Queen of Wands" below it.
 - **Pause** stops the rows, **Play** starts them again.
 - On a touch screen, tap to turn the cards and tap again to enlarge one.
 
@@ -78,6 +82,7 @@ GitHub Pages treats upper and lower case as different, so keep file names in low
 | Rider-Waite-Smith (1909) | [assets/rider-waite-smith/](assets/rider-waite-smith/) | 78 cards + card back |
 | Tarot de Marseille (Jean-Pierre Payen, Avignon 1713) | [assets/tarot-de-marseille/](assets/tarot-de-marseille/) | 78 cards + card back |
 | Visconti-Sforza (Milan, about 1450) | [assets/visconti-sforza/](assets/visconti-sforza/) | 78 cards + card back |
+| Sola Busca (1491) | [assets/sola-busca/](assets/sola-busca/) | 78 cards + card back |
 
 ### Archive of the original cards
 
@@ -88,9 +93,10 @@ Each deck folder also holds `originals.jpg`: the original cards that the SVG fil
 | [Rider-Waite-Smith](assets/rider-waite-smith/originals.jpg) | 78 cards + card back | 8970 × 6468 px, 24.4 MB |
 | [Tarot de Marseille](assets/tarot-de-marseille/originals.jpg) | 78 cards + card back | 8144 × 6468 px, 18.1 MB |
 | [Visconti-Sforza](assets/visconti-sforza/originals.jpg) | The 74 surviving cards | 7780 × 6468 px, 19.4 MB |
+| [Sola Busca](assets/sola-busca/originals.jpg) | 78 cards | 7248 × 5586 px, 15.0 MB |
 
-- **The order is the same in every picture:** two rows of trumps from The Fool to The World, then wands, cups, swords and pentacles, each from ace to ten, page, knight, queen and king. All three use the Rider-Waite-Smith numbers, so Strength comes before Justice in the older decks too.
-- **Nothing is corrected.** The scans are only made smaller, to a height of 1024 px, which is the full size of the Visconti-Sforza scans.
+- **The order is the same in every picture:** two rows of trumps from The Fool to The World, then wands, cups, swords and pentacles, each from ace to ten, page, knight, queen and king. All four use the Rider-Waite-Smith numbers, so Strength comes before Justice in the older decks too.
+- **Nothing is corrected.** The scans are only made smaller, to a height of 1024 px, which is the full size of the Visconti-Sforza scans. The Sola Busca scans are smaller than that and keep their own height of 877 px.
 - **Four places are empty:** The Devil, The Tower, Three of Swords and Knight of Coins of the Visconti-Sforza deck are lost. Our own designs for them exist only as SVG.
 - **The library page does not load these pictures,** so they do not slow it down.
 
@@ -105,16 +111,17 @@ Each card plan ends with the sources on meaning, history, form, art and licence:
 | Rider-Waite-Smith | [*The Pictorial Key to the Tarot*](https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot) (1910) by A. E. Waite, who planned the deck. It gives the meanings of all 78 cards and is in the public domain | [Plan](plans/20261227224530_rider-waite-smith-cards.md#references) |
 | Tarot de Marseille | [Yale University Library](https://collections.library.yale.edu/catalog/32296393), which owns the deck | [Plan](plans/20261228074042_tarot-de-marseille-cards.md#references) |
 | Visconti-Sforza | [Morgan Library](https://www.themorgan.org/manuscript/158525) and [Accademia Carrara](https://lacarrara.it/en/mostra/tarot-2026/), which own most of the surviving cards | [Plan](plans/20261228075827_visconti-sforza-cards.md#references) |
+| Sola Busca | [Pinacoteca di Brera](https://pinacotecabrera.org/wp-content/uploads/2024/11/Il-Segreto-dei-tarocchi-ita.pdf) in Milan, which keeps the deck. The link is its exhibition booklet, in Italian | [Plan](plans/20261228162043_sola-busca-cards.md#references) |
 
-### Classic styles planned
+### Classic styles
 
-The library page lists all four. Those marked "Done" can be opened.
+All four styles of the first list are done and can be opened on the library page.
 
-To switch a style on:
+To add another deck:
 
 1. Put its cards in its folder under `assets/`.
-2. In `index.html`, find its line in `DECKS` at the top of the script. Add `about`, the small text under its name, and `older: true` if Justice is 8 and Strength is 11 in that deck. If some originals are lost, name our replacements in `lost`: the page then shows a note when one of them is enlarged.
-3. Give it a look of its own: a block of styles that starts with `[data-deck="<folder>"]`, and lettering and icons drawn for it. The blocks of the two older decks are the examples to follow. Until then the deck borrows the Rider-Waite-Smith look.
+2. In `index.html`, add a line for it to `DECKS` at the top of the script: `name`, `folder` and `about`, the small text under its name. Add `older: true` if Justice is 8 and Strength is 11 in that deck. If some originals are lost, name our replacements in `lost`: the page then shows a note when one of them is enlarged. If cards have names of their own, list them in `names`. A deck without `about` is shown as "Coming soon".
+3. Give it a look of its own: a block of styles that starts with `[data-deck="<folder>"]`, and lettering and icons drawn for it. The blocks of the three older decks are the examples to follow. Until then the deck borrows the Rider-Waite-Smith look.
 4. Add the deck to `DECKS` in `tools/originals.py` and run it, so that the deck has its archive picture too.
 
 | Style | What defines it | Folder | Status |
@@ -122,9 +129,9 @@ To switch a style on:
 | **Rider-Waite-Smith** (1909) | Clear ink lines, with a narrative scene on every Minor Arcana card. The most common standard for beginners and the usual reference for readings. | `rider-waite-smith` | Done |
 | **Tarot de Marseille** | Woodcut with bold black lines and classic primary or pastel colours. The number (pip) cards have no story scenes, so reading them relies on numerology and intuition. | `tarot-de-marseille` | Done |
 | **Visconti-Sforza** (mid-15th century) | Hand-painted in an early Renaissance style on gold and silver grounds. Aristocratic in mood, with compositions that are rather flat yet expressive. | `visconti-sforza` | Done |
-| **Sola Busca** (1491) | An early example of copper engraving across a complete deck, with historical and legendary figures. Its symbolism influenced the compositions of later decks. | `sola-busca` | Planned |
+| **Sola Busca** (1491) | An early example of copper engraving across a complete deck, with historical and legendary figures. Its symbolism influenced the compositions of later decks. | `sola-busca` | Done |
 
-Before starting the **Sola Busca:** most of its trumps are named figures rather than the usual Major Arcana, so decide how they map to our file names.
+The trumps of the **Sola Busca** are named warriors and heroes rather than the usual Major Arcana. They get our file names by their number: Mato (0) is `the-fool`, Panfilio (I) is `the-magician`, and so on. The [plan](plans/20261228162043_sola-busca-cards.md#the-cards) has the full list.
 
 ### Not included: Thoth Tarot
 
@@ -180,9 +187,12 @@ In older decks, such as Tarot de Marseille, Justice is 8 and Strength is 11. The
 | Canvas | `viewBox="0 0 700 1200"` (7:12), without `width` and `height` attributes |
 | Corners | Already rounded, transparent outside |
 | Card name and number | Part of the artwork. The Visconti-Sforza cards have none, like the originals |
-| Size (Rider-Waite-Smith) | 197 KB on average, 419 KB at most, 15.2 MB in total (about 5.8 MB gzipped) |
-| Size (Tarot de Marseille) | 79 KB on average, 126 KB at most, 6.1 MB in total (about 2.5 MB gzipped) |
+| Size (Rider-Waite-Smith) | 197 KB on average, 419 KB at most, 15.9 MB in total (about 6.2 MB gzipped) |
+| Size (Tarot de Marseille) | 79 KB on average, 126 KB at most, 6.4 MB in total (about 2.6 MB gzipped) |
 | Size (Visconti-Sforza) | 301 KB on average, 661 KB at most, 24.4 MB in total (about 8.4 MB gzipped) |
+| Size (Sola Busca) | 303 KB on average, 429 KB at most, 24.5 MB in total (about 9.8 MB gzipped) |
+
+`python tools/check_cards.py <folder>` tests a deck against these rules. It also finds missing and extra files.
 
 ## Using the cards
 
@@ -191,7 +201,7 @@ In older decks, such as Tarot de Marseille, Justice is 8 and Strength is 11. The
 ```
 
 - **Reversed cards:** rotate with CSS, `transform: rotate(180deg)`. No second file needed.
-- **Keep the Rider-Waite-Smith back upright.** Its pattern is not symmetrical, so a rotated back would give away a reversed card. The Marseille and Visconti-Sforza backs look the same both ways.
+- **Keep the Rider-Waite-Smith back upright.** Its pattern is not symmetrical, so a rotated back would give away a reversed card. The backs of the other decks look the same both ways.
 - **Turn on gzip or brotli on the server.** Downloads shrink to less than half.
 
 ## How the Rider-Waite-Smith deck was made
@@ -267,11 +277,42 @@ python build.py
 node ../tarot-svg/npm/node_modules/svgo/bin/svgo.js --multipass -f out -o ../../assets/visconti-sforza
 ```
 
+## How the Sola Busca deck was made
+
+The cards follow the oldest tarot deck that is still complete: 78 copper engravings, coloured by hand in Venice in 1491 and kept at the Pinacoteca di Brera in Milan.
+
+1. **Scans:** the [78 scans on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Sola-Busca_tarot_deck) are straightened on their dark frame line and enlarged.
+2. **Lines:** the printed lines are separated from the paint and smoothed along their own direction. Shadows become fine parallel strokes, as in the engraving.
+3. **Paint:** every colour is reduced to a few clean steps, a little stronger than in the pale scans. Folds of cloth and rounded limbs get up to six steps, measured on the scan. Small gaps between the lines take the colour that the scan shows there.
+4. **Drawn new:** the striped border, the frame line, the silver shields, and all names and numbers, in one alphabet made after the letters on the cards.
+5. **Set right by hand:** worn paint, stains, cloth that has yellowed to grey, gold patterns, small details that got lost on the way, and the eyes on about 45 faces where the scan shows them too weakly. Every card was compared with its scan, enlarged and place by place.
+6. Everything is converted to vectors and compressed with SVGO.
+
+**Shown as new, with nothing covered or left out.** The coats of arms on the eight silver shields were scratched off long ago. On five of them traces can still be read, and only those are drawn.
+
+**The card back is our own drawing.** The museum describes the original as painted to look like porphyry, a dark red stone with pale specks. We found no photo of it that we may use.
+
+What was learned about the art and the licence is in [plans/20261228162043_sola-busca-cards.md](plans/20261228162043_sola-busca-cards.md). The scripts are in [tools/tarot-sola-busca/](tools/tarot-sola-busca/), with [notes](tools/tarot-sola-busca/NOTES.md) on what each one does. They use the converter in `tools/tarot-svg/` and download about 11 MB of scans:
+
+```
+cd tools/tarot-svg/npm
+npm install
+cd ../../tarot-sola-busca
+pip install -r requirements.txt
+python download.py
+python build.py
+python card_back.py
+node ../tarot-svg/npm/node_modules/svgo/bin/svgo.js --config svgo.config.mjs -f work/out -o ../../assets/sola-busca
+```
+
+`python page_art.py` then cuts the pictures of the library page out of the cards.
+
 ## Copyright
 
 - The Rider-Waite-Smith artwork was published in 1909, and Commons marks every scan used here as public domain.
 - The Marseille artwork dates from 1713, and Yale lets anyone use its photos of the deck for any purpose.
 - The Visconti-Sforza artwork is more than 500 years old, and David Madore has put his scans in the public domain. **Before selling anything made with this deck,** ask the Accademia Carrara about its 26 cards, because Italy can ask for permission and a fee when works in its museums are used commercially.
+- The Sola Busca artwork is more than 500 years old, and Commons marks every scan used here as public domain. The whole deck belongs to the Italian state, so **before selling anything made with it,** ask the Pinacoteca di Brera.
 - The page fonts, IM Fell English and Pixelify Sans, are free to use under the SIL Open Font License. Keep [licenses/OFL.txt](licenses/OFL.txt) with the project.
 - **Do not use "Rider-Waite" as the name of an app or product.** It is a registered trademark of U.S. Games Systems.
 - For the next decks, use scans of the historical originals. Modern editions and recoloured versions can carry their own copyright.
@@ -300,9 +341,7 @@ Then add a line to the [register](#licence-register) in the same change as the a
 
 ### Planned decks
 
-| Deck | May we make it? | What to watch |
-|---|---|---|
-| Sola Busca | Probably, check each photo | The complete deck belongs to the Italian state, so see point 4 |
+None at the moment. When a new deck is planned, answer the questions above first and write the result here, before any card is made.
 
 The Thoth Tarot is [not included](#not-included-thoth-tarot), because its paintings are still protected.
 
@@ -318,10 +357,13 @@ Everything in the project that came from somewhere else, or was made from it.
 | Visconti-Sforza, the 74 surviving cards | [David Madore's scans](http://www.madore.org/~david/weblog/d.2003-09-17.0234.html), Bonifacio Bembo and workshop, Milan, about 1450 to 1480 | Artwork more than 500 years old; scans stated to be in the public domain, free "for any purpose" | 28 December 2026 |
 | Visconti-Sforza, the four lost cards and the card back | Our own designs, made from forms and figures of the surviving cards | Our own, on a public domain source | 28 December 2026 |
 | Visconti-Sforza, models for The Devil | [The Inferno](https://commons.wikimedia.org/wiki/File:Giovanni_da_Modena_-_The_Inferno,_cropped.jpg), Giovanni da Modena (died about 1455), San Petronio, Bologna, about 1410. Trident after the [Rosenwald sheet](https://commons.wikimedia.org/wiki/File:Italian_15th_Century,_Playing_Cards,_15th_century,_NGA_41321.jpg), Italy, about 1500 | Public domain, both. Drawn new after them, no photo is used | 28 December 2026 |
-| Archive pictures, `originals.jpg` in the three deck folders | The scans and photos of the three decks above, made smaller | Same as those scans and photos. The caution about [selling](#copyright) Visconti-Sforza pictures applies here too | 28 December 2026 |
+| Sola Busca, 78 cards | [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Sola-Busca_tarot_deck), Nicola di maestro Antonio, coloured in Venice in 1491 | Public domain, stated on all 78 files | 28 December 2026 |
+| Sola Busca, card back | Our own drawing, after the museum's words "dipinto a finto porfido" (painted to look like porphyry) | Our own | 28 December 2026 |
+| Archive pictures, `originals.jpg` in the four deck folders | The scans and photos of the four decks above, most of them made smaller | Same as those scans and photos. The caution about [selling](#copyright) Visconti-Sforza and Sola Busca pictures applies here too | 28 December 2026 |
 | Title lettering, logo, icons, share picture | Made from the Rider-Waite-Smith cards above | Public domain source | 28 December 2026 |
 | Marseille page: title lettering, lines and drops | Made from the Tarot de Marseille cards above | Same as those cards | 28 December 2026 |
 | Visconti-Sforza page: title lettering and gold pattern | Drawn after the Visconti-Sforza cards above | Same as those cards | 28 December 2026 |
+| Sola Busca page: title lettering, landscape, column, tree and clouds | Cut out of the Sola Busca cards above, or drawn after them | Same as those cards | 28 December 2026 |
 | Buttons on all pages | Drawn for this project | Our own | 28 December 2026 |
 | IM Fell English | Igino Marini | SIL Open Font License 1.1 | 28 December 2026 |
 | Aileron, the lettering beside the cards on the archive pictures | [Dot Colon](https://dotcolon.net/fonts/aileron), built into Pillow | CC0 | 28 December 2026 |

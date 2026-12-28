@@ -1,7 +1,7 @@
 {
   "name": "Tarotheque",
   "short_name": "Tarotheque",
-  "description": "Browse three classic tarot decks: Visconti-Sforza (about 1450), Tarot de Marseille (1713) and Rider-Waite-Smith (1909). Turn the cards and open any of them up close.",
+  "description": "Browse four classic tarot decks: Visconti-Sforza (about 1450), Sola Busca (1491), Tarot de Marseille (1713) and Rider-Waite-Smith (1909). Turn the cards and open any of them up close.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

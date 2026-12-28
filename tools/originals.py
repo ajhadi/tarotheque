@@ -6,7 +6,8 @@
 
 Needs Python, Pillow and the scans: run the download.py of the deck first, for the Marseille deck also its cut.py.
 Writes assets/<deck>/originals.jpg.
-The cards are only made smaller, to the height of the smallest scans. Nothing is corrected, cleaned or redrawn.
+The cards are only made smaller, to the full height of the Visconti-Sforza scans. The Sola Busca scans are smaller than that
+and keep their own size. Nothing is corrected, cleaned or redrawn.
 Every deck gets the same places: the trumps in the first two rows, then one row for each suit.
 """
 import os
@@ -48,18 +49,24 @@ DECKS = {
         source="Scans: David Madore.",
         licence="Public domain.",
         lost={"the-devil": "The Devil", "the-tower": "The Tower", "three-of-swords": "Three of Swords", "knight-of-pentacles": "Knight of Coins"}),
+    "sola-busca": dict(
+        scans="tools/tarot-sola-busca/scan", back=None, height=877,
+        title="Sola Busca Tarot", made="Venice, 1491",
+        about="The original cards, engraved by Nicola di maestro Antonio and coloured by hand.",
+        source="Scans: Wikimedia Commons, category Sola-Busca tarot deck.",
+        licence="Public domain."),
 }
 
 
-def load(folder, name):
+def load(folder, name, height):
     """One scan at the common height, with its colours and edges as they are."""
     for ending in (".png", ".jpg"):
         path = os.path.join(folder, name + ending)
         if os.path.exists(path):
             with Image.open(path) as scan:
                 card = scan.convert("RGBA")
-            width = round(card.width * HEIGHT / card.height)
-            return card if card.height == HEIGHT else card.resize((width, HEIGHT), Image.LANCZOS)
+            width = round(card.width * height / card.height)
+            return card if abs(card.height - height) <= 1 else card.resize((width, height), Image.LANCZOS)
     sys.exit(f"Missing: {name} in {folder}. Get the scans first, see the top of this file.")
 
 
@@ -77,13 +84,13 @@ def write(draw, x, y, width, text, size, colour):
 
 def build(deck, folder=None):
     d = DECKS[deck]
-    folder, lost = folder or os.path.join(ROOT, d["scans"]), d.get("lost", {})
+    folder, lost, height = folder or os.path.join(ROOT, d["scans"]), d.get("lost", {}), d.get("height", HEIGHT)
     names = [name for row in ROWS for name in row if name not in lost] + ([d["back"]] if d["back"] else [])
     with ThreadPoolExecutor(4) as pool:
-        cards = dict(zip(names, pool.map(lambda name: load(folder, name), names)))
+        cards = dict(zip(names, pool.map(lambda name: load(folder, name, height), names)))
     cell = max(card.width for card in cards.values())
     left = lambda column: MARGIN + column * (cell + GAP)
-    top = lambda row: MARGIN + row * (HEIGHT + GAP)
+    top = lambda row: MARGIN + row * (height + GAP)
     sheet = Image.new("RGB", (left(COLUMNS) - GAP + MARGIN, top(len(ROWS)) - GAP + MARGIN), GROUND)
     draw = ImageDraw.Draw(sheet)
 
@@ -93,8 +100,8 @@ def build(deck, folder=None):
     for name, (row, column) in places.items():
         x, y = left(column), top(row)
         if name in lost:
-            draw.rounded_rectangle((x, y, x + cell - 1, y + HEIGHT - 1), 26, outline=LINE, width=4)
-            draw.multiline_text((x + cell / 2, y + HEIGHT / 2), f"{lost[name]}\nlost", QUIET, ImageFont.load_default(54), "mm", 22, "center")
+            draw.rounded_rectangle((x, y, x + cell - 1, y + height - 1), 26, outline=LINE, width=4)
+            draw.multiline_text((x + cell / 2, y + height / 2), f"{lost[name]}\nlost", QUIET, ImageFont.load_default(54), "mm", 22, "center")
         else:
             card = cards[name]
             sheet.paste(card, (x + (cell - card.width) // 2, y), card)

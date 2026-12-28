@@ -1,6 +1,11 @@
 # Card conversion (tools/tarot-svg): downloaded scans, build output and packages, all of which can be recreated
 /tools/tarot-svg/src/
 /tools/tarot-svg/out/
+/tools/tarot-marseille/sheets/
+/tools/tarot-marseille/cards/
+/tools/tarot-marseille/flat/
+/tools/tarot-marseille/stage/
+/tools/tarot-marseille/out/
 node_modules/
 __pycache__/
 .venv/

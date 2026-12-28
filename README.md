@@ -5,8 +5,8 @@ A tarot card project. The current focus is the **card artwork**; the app comes l
 <p>
   <img src="assets/rider-waite-smith/the-moon.svg" alt="The Moon" width="150">
   <img src="assets/rider-waite-smith/the-empress.svg" alt="The Empress" width="150">
-  <img src="assets/rider-waite-smith/ace-of-cups.svg" alt="Ace of Cups" width="150">
-  <img src="assets/rider-waite-smith/card-back.svg" alt="Card back" width="150">
+  <img src="assets/tarot-de-marseille/the-sun.svg" alt="The Sun, Tarot de Marseille" width="150">
+  <img src="assets/tarot-de-marseille/king-of-cups.svg" alt="King of Cups, Tarot de Marseille" width="150">
 </p>
 
 ## Project rules
@@ -19,7 +19,7 @@ A tarot card project. The current focus is the **card artwork**; the app comes l
 
 ## Library page
 
-Open [index.html](index.html) in a browser to see the whole deck. The background is kept plain and takes its colours and lettering from the cards. It needs no server and no internet connection.
+Open [index.html](index.html) in a browser to see the whole deck. The background is kept plain. Its lettering comes from the cards, and its colours change with the deck. It needs no server and no internet connection.
 
 - The list on the left switches between decks. On phones and tablets it is a strip above the cards. Decks without cards yet are disabled and marked "Coming soon".
 - The 78 cards lie face down in 6 rows of 13. The rows drift slowly in alternating directions and loop.
@@ -67,24 +67,28 @@ GitHub Pages treats upper and lower case as different, so keep file names in low
 | Deck | Folder | Contents |
 |---|---|---|
 | Rider-Waite-Smith (1909) | [assets/rider-waite-smith/](assets/rider-waite-smith/) | 78 cards + card back |
+| Tarot de Marseille (Jean-Pierre Payen, Avignon 1713) | [assets/tarot-de-marseille/](assets/tarot-de-marseille/) | 78 cards + card back |
 
 ### Classic styles planned
 
-The library page lists all five. Only Rider-Waite-Smith can be opened for now. Each style will get a background that matches its cards.
+The library page lists all five. Those marked "Done" can be opened. Each style has background colours that match its cards.
 
-To switch a style on, put its cards in its folder under `assets/`, then add an `about` text to its line in `DECKS` at the top of the script in `index.html`.
+To switch a style on, put its cards in its folder under `assets/`, then add to its line in `DECKS`, at the top of the script in `index.html`:
+
+- `about`: the small text under its name
+- `colors`: background, text and accent colour, taken from the cards
+- `older: true` for decks where Justice is 8 and Strength is 11
 
 | Style | What defines it | Folder | Status |
 |---|---|---|---|
 | **Rider-Waite-Smith** (1909) | Clear ink lines, with a narrative scene on every Minor Arcana card. The most common standard for beginners and the usual reference for readings. | `rider-waite-smith` | Done |
-| **Tarot de Marseille** | Woodcut with bold black lines and classic primary or pastel colours. The number (pip) cards have no story scenes, so reading them relies on numerology and intuition. | `tarot-de-marseille` | Planned |
+| **Tarot de Marseille** | Woodcut with bold black lines and classic primary or pastel colours. The number (pip) cards have no story scenes, so reading them relies on numerology and intuition. | `tarot-de-marseille` | Done |
 | **Visconti-Sforza** (mid-15th century) | Hand-painted in an early Renaissance style on gold and silver grounds. Aristocratic in mood, with compositions that are rather flat yet expressive. | `visconti-sforza` | Planned |
 | **Sola Busca** (1491) | An early example of copper engraving across a complete deck, with historical and legendary figures. Its symbolism influenced the compositions of later decks. | `sola-busca` | Planned |
 | **Thoth Tarot** | Esoteric, full of astrological, alchemical and Kabbalistic symbols, with sharper and more abstract colour work. | `thoth` | Planned, check rights first |
 
 Before starting each one:
 
-- **Tarot de Marseille:** Justice is VIII and Strength is XI, the reverse of Rider-Waite-Smith. File names stay the same; only the numbering differs.
 - **Visconti-Sforza:** no complete deck survives. The best-known one is missing The Devil, The Tower, Three of Swords and Knight of Coins, so those four need a new design.
 - **Sola Busca:** most of its trumps are named figures rather than the usual Major Arcana, so decide how they map to our file names.
 - **Thoth Tarot:** the paintings are by Lady Frieda Harris, who died in 1962, so they are probably still under copyright in many countries. Do not trace them. Get permission, or draw original art in a similar spirit.
@@ -118,6 +122,8 @@ Major Arcana numbers are not part of the file name. In Rider-Waite-Smith the ord
 | 9 | `the-hermit` | 20 | `judgement` |
 | 10 | `wheel-of-fortune` | 21 | `the-world` |
 
+In older decks, such as Tarot de Marseille, Justice is 8 and Strength is 11. The file names stay the same.
+
 ## File specification
 
 | Rule | Value |
@@ -127,6 +133,7 @@ Major Arcana numbers are not part of the file name. In Rider-Waite-Smith the ord
 | Corners | Already rounded, transparent outside |
 | Card name and number | Part of the artwork |
 | Size (Rider-Waite-Smith) | 197 KB on average, 419 KB at most, 15.2 MB in total (about 5.8 MB gzipped) |
+| Size (Tarot de Marseille) | 79 KB on average, 126 KB at most, 6.1 MB in total (about 2.5 MB gzipped) |
 
 ## Using the cards
 
@@ -135,7 +142,7 @@ Major Arcana numbers are not part of the file name. In Rider-Waite-Smith the ord
 ```
 
 - **Reversed cards:** rotate with CSS, `transform: rotate(180deg)`. No second file needed.
-- **Keep the card back upright.** Its pattern is not symmetrical, so a rotated back would give away a reversed card.
+- **Keep the Rider-Waite-Smith back upright.** Its pattern is not symmetrical, so a rotated back would give away a reversed card. The Marseille back looks the same both ways.
 - **Turn on gzip or brotli on the server.** Downloads shrink to less than half.
 
 ## How the Rider-Waite-Smith deck was made
@@ -161,9 +168,34 @@ python build.py
 node npm/node_modules/svgo/bin/svgo.js --multipass -f out -o ../../assets/rider-waite-smith
 ```
 
+## How the Tarot de Marseille deck was made
+
+The cards follow a real woodcut deck by Jean-Pierre Payen of Avignon, dated 1713 on the Two of Coins. It belongs to the older of the two Marseille families, called Type I, so about ten of its trumps differ from the version sold in most shops: The Fool is LE FOL, Cupid is blindfolded, and the Moon has a full face.
+
+1. The cards are cut out of [Yale's photos](https://collections.library.yale.edu/catalog/32296393) and straightened on their printed frames.
+2. The printed black is separated from the paint, and worn lines are smoothed along their own direction.
+3. Every enclosed area gets one of seven flat colours.
+4. Damaged spots and colours that ran out are corrected card by card, with letters and shapes from the same deck.
+5. Everything is converted to vectors and compressed with SVGO.
+
+The original spelling is kept, including two misprinted numbers: Justice has "IIIV" and the number of The Hanged Man reads backwards.
+
+What was learned about the art and the licence, and the list of repairs, are in [plans/20261228074042_tarot-de-marseille-cards.md](plans/20261228074042_tarot-de-marseille-cards.md). The scripts are in [tools/tarot-marseille/](tools/tarot-marseille/), and all corrections are in its `touch.py`. They use the converter in `tools/tarot-svg/` and download about 90 MB of photos:
+
+```
+cd tools/tarot-svg/npm
+npm install
+cd ../../tarot-marseille
+pip install -r requirements.txt
+python download.py
+python build.py
+node ../tarot-svg/npm/node_modules/svgo/bin/svgo.js --multipass -f out -o ../../assets/tarot-de-marseille
+```
+
 ## Copyright
 
 - The Rider-Waite-Smith artwork was published in 1909, and Commons marks every scan used here as public domain.
+- The Marseille artwork dates from 1713, and Yale lets anyone use its photos of the deck for any purpose.
 - The page fonts, IM Fell English and Pixelify Sans, are free to use under the SIL Open Font License. Keep [licenses/OFL.txt](licenses/OFL.txt) with the project.
 - **Do not use "Rider-Waite" as the name of an app or product.** It is a registered trademark of U.S. Games Systems.
 - For the next decks, use scans of the historical originals. Modern editions and recoloured versions can carry their own copyright.
@@ -194,7 +226,6 @@ Then add a line to the [register](#licence-register) in the same change as the a
 
 | Deck | May we make it? | What to watch |
 |---|---|---|
-| Tarot de Marseille | Yes, from an 18th-century original | Many decks on sale are modern restorations with their own copyright |
 | Visconti-Sforza | Probably, check each photo | The cards are free, but the museums that hold them have rules for their photos. The four missing cards need our own design, not a copy of a modern replacement |
 | Sola Busca | Probably, check each photo | The complete deck belongs to the Italian state, so see point 4 |
 | Thoth Tarot | **No, not without permission** | Lady Frieda Harris died in 1962, so in countries with the 70-year rule it is protected until the end of 2032 |
@@ -207,6 +238,7 @@ Everything in the project that came from somewhere else, or was made from it.
 |---|---|---|---|
 | Rider-Waite-Smith, 78 cards | [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(Geldard)), Pamela Colman Smith (died 1951), published 1909 | Public domain, stated on all 78 files | 28 December 2026 |
 | Rider-Waite-Smith, card back | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Waite%E2%80%93Smith_Tarot_Roses_and_Lilies_cropped.jpg) | Public domain | 28 December 2026 |
+| Tarot de Marseille, 78 cards and card back | [Yale University Library](https://collections.library.yale.edu/catalog/32296393), Beinecke, Cary Collection FRA166, Jean-Pierre Payen, Avignon 1713 | Artwork about 300 years old; photos free "for any purpose" under Yale's [open access policy](https://guides.library.yale.edu/openaccess) | 28 December 2026 |
 | Title lettering, logo, icons, share picture | Made from the Rider-Waite-Smith cards above | Public domain source | 28 December 2026 |
 | IM Fell English | Igino Marini | SIL Open Font License 1.1 | 28 December 2026 |
 | Pixelify Sans, only in `backups/` | The Pixelify Sans Project Authors | SIL Open Font License 1.1 | 28 December 2026 |

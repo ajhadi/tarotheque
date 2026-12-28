@@ -71,7 +71,7 @@ GitHub Pages treats upper and lower case as different, so keep file names in low
 
 ### Classic styles planned
 
-The library page lists all five. Those marked "Done" can be opened. Each style has background colours that match its cards.
+The library page lists all four. Those marked "Done" can be opened. Each style has background colours that match its cards.
 
 To switch a style on, put its cards in its folder under `assets/`, then add to its line in `DECKS`, at the top of the script in `index.html`:
 
@@ -85,13 +85,25 @@ To switch a style on, put its cards in its folder under `assets/`, then add to i
 | **Tarot de Marseille** | Woodcut with bold black lines and classic primary or pastel colours. The number (pip) cards have no story scenes, so reading them relies on numerology and intuition. | `tarot-de-marseille` | Done |
 | **Visconti-Sforza** (mid-15th century) | Hand-painted in an early Renaissance style on gold and silver grounds. Aristocratic in mood, with compositions that are rather flat yet expressive. | `visconti-sforza` | Planned |
 | **Sola Busca** (1491) | An early example of copper engraving across a complete deck, with historical and legendary figures. Its symbolism influenced the compositions of later decks. | `sola-busca` | Planned |
-| **Thoth Tarot** | Esoteric, full of astrological, alchemical and Kabbalistic symbols, with sharper and more abstract colour work. | `thoth` | Planned, check rights first |
 
 Before starting each one:
 
 - **Visconti-Sforza:** no complete deck survives. The best-known one is missing The Devil, The Tower, Three of Swords and Knight of Coins, so those four need a new design.
 - **Sola Busca:** most of its trumps are named figures rather than the usual Major Arcana, so decide how they map to our file names.
-- **Thoth Tarot:** the paintings are by Lady Frieda Harris, who died in 1962, so they are probably still under copyright in many countries. Do not trace them. Get permission, or draw original art in a similar spirit.
+
+### Not included: Thoth Tarot
+
+The Thoth Tarot was on the first list of styles. It was taken off on 28 December 2026, because its art is still protected by copyright.
+
+**History.** Aleister Crowley designed the deck and Lady Frieda Harris [painted it](https://en.wikipedia.org/wiki/Thoth_Tarot), between about 1938 and 1943. Crowley published the ideas behind it in 1944 in [*The Book of Thoth*](https://en.wikipedia.org/wiki/The_Book_of_Thoth_(Crowley)), an edition of 200 copies. The cards themselves were only printed around 1970, after both had died. The original paintings are kept at the Warburg Institute in London.
+
+**Why the licence rules it out.**
+
+- **Most countries:** Harris [died in 1962](https://en.wikipedia.org/wiki/Lady_Frieda_Harris). Where copyright lasts until 70 years after the artist's death, as in the [United Kingdom](https://www.gov.uk/copyright/how-long-copyright-lasts) and [Indonesia](https://en.wikipedia.org/wiki/Copyright_law_of_Indonesia), her paintings are protected until the end of 2032.
+- **United States:** works from that time are usually protected for [95 years after publication](https://www.copyright.gov/circs/circ38b.pdf). Counted from the 1944 book that is the end of 2039, and counted from the printed cards about 2065.
+- **Owner:** Ordo Templi Orientis is [named as the holder of the rights](https://richard-kaczynski.com/index.php/home/academia/thoth-sightings/), and the deck is still sold.
+
+**What this means here.** We do not trace, convert or redraw these cards, by hand or with AI. The deck can only come back with written permission from the owner, or after the protection has ended.
 
 ## File names
 
@@ -228,7 +240,8 @@ Then add a line to the [register](#licence-register) in the same change as the a
 |---|---|---|
 | Visconti-Sforza | Probably, check each photo | The cards are free, but the museums that hold them have rules for their photos. The four missing cards need our own design, not a copy of a modern replacement |
 | Sola Busca | Probably, check each photo | The complete deck belongs to the Italian state, so see point 4 |
-| Thoth Tarot | **No, not without permission** | Lady Frieda Harris died in 1962, so in countries with the 70-year rule it is protected until the end of 2032 |
+
+The Thoth Tarot is [not included](#not-included-thoth-tarot), because its paintings are still protected.
 
 ### Licence register
 

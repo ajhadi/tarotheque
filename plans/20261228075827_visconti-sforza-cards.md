@@ -1,11 +1,20 @@
 # Plan: Visconti-Sforza Cards
 
 **Started:** 28 December 2026
-**Status:** Done
+**Status:** Done, with [open points](#open-points)
 
 ## Goal
 
 A complete Visconti-Sforza Tarot, 78 cards and a card back, as SVG files. It has to follow the real 15th-century deck, and we have to be allowed to use it.
+
+## Open points
+
+Noted on 29 December 2026.
+
+- [ ] **The heads of two court cards.** In the paintings both wear a wide gold hat with pressed flowers. Gold on gold hardly shows in the scans, so our versions missed it, and the heads look flat and cut off. Only the heads change, the rest of the cards stays.
+  - [Page of Coins](../assets/visconti-sforza/page-of-pentacles.svg): has no hat in our version. In the painting the brim slants down behind the head.
+  - [King of Coins](../assets/visconti-sforza/king-of-pentacles.svg): wears a crown in our version.
+- [ ] **The same mistake elsewhere?** Look for gold objects on the gold ground of the 20 trumps that survive.
 
 ## What we learned
 
@@ -80,7 +89,6 @@ The original cards are narrower than ours (about 1:2, ours are 7:12), so the sce
 - [x] Draw the 39 number cards
 - [x] Design the four lost cards and the card back
 - [x] Draw The Devil again after a fresco of the period, and the two falling men of The Tower
-- [ ] Give the Page and the King of Coins the hats of the paintings, and look for other gold objects on the gold ground of the trumps
 - [x] Compare the cards with the scans and correct them
 - [x] Check all files against the specification and in the browser
 - [x] Switch the deck on in the library page
@@ -115,7 +123,7 @@ No old picture of them exists, so they are our own designs. Nothing was copied f
 | Check | Result |
 |---|---|
 | 79 files with the standard names, pure vectors, correct canvas and titles, transparent corners | Pass |
-| All 74 surviving cards next to their scans: figures, objects, number of signs, flowers, ribbons | Pass, except two hats. The Page and the King of Coins wear wide gold hats, which hardly show against the gold ground. Our Page has no hat, our King has a crown |
+| All 74 surviving cards next to their scans: figures, objects, number of signs, flowers, ribbons | Pass, except the hats of the Page and the King of Coins, see [Open points](#open-points) |
 | All 79 cards look the same before and after compression | Pass, after two repairs: SVGO had dropped a line width of 1 and dots of length 0 |
 
 **Archive picture:** [originals.jpg](../assets/visconti-sforza/originals.jpg) shows the 74 original cards, 7780 × 6468 px, 19.4 MB. The places of the four lost cards are empty.

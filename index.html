@@ -165,8 +165,8 @@ a.deck:hover, .deck[aria-current] { color: var(--accent); }
 .card .front, .card.up .back { visibility: hidden; }
 .card.up .front { visibility: visible; }
 /* A card whose picture is still on the way: the empty card with a turning ring */
-.card.up.waiting, .hit .waiting { background: linear-gradient(var(--blank), var(--blank)) center / 88% 93% no-repeat var(--paper) !important; }
-.card.up.waiting::before, .hit .waiting::before { content: ""; position: absolute; inset: 0; margin: auto; width: 34%; height: 19.8%; border: max(2px, calc(var(--k) * .2)) solid #0002; border-top-color: #000b; border-radius: 50%; animation: wait .9s linear infinite; }
+.card.up.waiting, #results:not(.landing) .waiting { background: linear-gradient(var(--blank), var(--blank)) center / 88% 93% no-repeat var(--paper) !important; }
+.card.up.waiting::before, #results:not(.landing) .waiting::before { content: ""; position: absolute; inset: 0; margin: auto; width: 34%; height: 19.8%; border: max(2px, calc(var(--k) * .2)) solid #0002; border-top-color: #000b; border-radius: 50%; animation: wait .9s linear infinite; }
 @keyframes wait { to { transform: rotate(1turn); } }
 /* The card that is pointed at comes forward. Its longer shadow lies ready and only fades in, because changing a shadow step by step is slow */
 .card::after, .hit button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--lift); opacity: 0; pointer-events: none; }
@@ -422,6 +422,12 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
 [data-deck="search"] #leave { flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 4px; color: var(--accent); }
 [data-deck="search"] #leave svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 [data-deck="search"] #leave:hover { color: var(--text); }
+/* While the names rise: the page gets no longer, although they come from below the screen */
+#results.landing { overflow: hidden; overflow: clip; pointer-events: none; min-height: calc(100vh - var(--bar)); }
+#results.empty { visibility: hidden; }
+/* The field already has the cursor while the deck is leaving: an iPhone opens its keyboard only within the tap itself */
+.ahead:not([data-deck="search"]) .finder { display: block; position: fixed; top: 0; left: 0; width: 100%; opacity: 0; pointer-events: none; }
+.ahead:not([data-deck="search"]) #field { width: 100%; font-size: 20px; caret-color: transparent; }
 [data-deck="search"] #results { grid-area: found; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 34px 44px; align-content: start; padding: 12px 32px 48px; }
 @media (max-width: 899px) {
   [data-deck="search"] body { grid-template: "title" var(--bar) "bar" var(--bar) "found" auto / minmax(0, 1fr); }
@@ -431,6 +437,7 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
   [data-deck="search"] #field { height: 46px; width: 100%; }
   [data-deck="search"] .count { font-size: 16px; line-height: 1.2; }
   [data-deck="search"] #results { gap: 26px 32px; padding: 10px 22px 40px; }
+  #results.landing { min-height: calc(100vh - var(--bar) * 2); }
 }
 #nothing { grid-column: 1 / -1; margin: 1em 0; overflow-wrap: anywhere; }
 #nothing:empty { display: none; }
@@ -467,7 +474,7 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
 /* Changing decks: one look fades into the other */
 /* Another deck runs down over the page like wet paint. The drips are cut out in pour() */
   ::view-transition { pointer-events: none; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation: stay .75s; mix-blend-mode: normal; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: stay var(--melt, .75s); mix-blend-mode: normal; }
   ::view-transition-new(root) { clip-path: inset(0 0 100%); }
   @keyframes stay { to { opacity: 1; } }
 
@@ -1219,8 +1226,11 @@ function search() {
   telling = setTimeout(() => { toldLine.textContent = line; }, 700);             // read out only after a pause in typing
 }
 field.oninput = () => {
+  if (!searching) return;                      // typed while the deck is still leaving
+  const seen = groupsInView();
   search();
   scrollTo(0, 0);
+  land(seen);
   clearTimeout(writing);
   writing = setTimeout(writeAddress, 300);
 };
@@ -1245,6 +1255,26 @@ const watcher = new IntersectionObserver(seen => {
   }
   loadWanted();
 }, { rootMargin: '500px 0px' });
+async function loadHit(hit) {
+  const { card } = hit;
+  wanted.delete(card);
+  watcher.unobserve(card);
+  if (hit.asked) return;
+  hit.asked = true;
+  const img = Object.assign(new Image(), { alt: '', draggable: false, src: fileOf(hit.name, hit.deck) });
+  if (await img.decode().then(() => true, () => false)) { card.append(img); card.style.backgroundImage = ''; }
+  card.classList.remove('waiting');
+}
+/* On the way to the search: the cards of the first screen load while the deck is still leaving */
+let first = Promise.resolve();
+function readySearch(text) {
+  field.value ||= text;                         // something may have been typed already
+  if (!groups) buildSearch();
+  learnWords();
+  search();
+  const many = Math.ceil(innerHeight / 240) * Math.max(1, Math.floor(innerWidth / 374)), queue = groups.filter(g => !g.el.hidden).slice(0, many).flatMap(g => g.hits);
+  first = ready.then(() => fourAtOnce(async () => { while (queue.length) await loadHit(queue.shift()); }));
+}
 async function loadWanted() {
   if (loading) return;
   loading = true;
@@ -1254,11 +1284,7 @@ async function loadWanted() {
     if (!wanted.size) return;
     const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
     const card = [...wanted.keys()].find(onScreen) ?? wanted.keys().next().value, hit = groups.flatMap(g => g.hits).find(hit => hit.card === card);
-    wanted.delete(card);
-    watcher.unobserve(card);
-    const img = Object.assign(new Image(), { alt: '', draggable: false, src: fileOf(hit.name, hit.deck) });
-    if (await img.decode().then(() => true, () => false)) { card.append(img); card.style.backgroundImage = ''; }
-    card.classList.remove('waiting');
+    await loadHit(hit);
     await new Promise(requestAnimationFrame);
   } });
   loading = false;
@@ -1267,6 +1293,7 @@ async function loadWanted() {
 function openSearch(text) {
   if (!searching) { scrolled = scrollY; spot = null; }
   searching = true;
+  results.classList.toggle('empty', gone);     // they come in later
   if (!groups) buildSearch();
   learnWords();
   if (!INFO.meanings) loadInfo('meanings').then(() => { learnWords(); search(); });
@@ -1281,14 +1308,16 @@ function openSearch(text) {
 }
 function closeSearch() {
   putAway();
+  stopLanding();
   clearTimeout(writing);
   searching = false;
 }
-/* Without a fade: on an iPhone the keyboard opens only if the field gets the cursor within the tap itself */
 document.querySelector('#find').onclick = () => {
   history.pushState({ fromDeck: true }, '', '#search');
-  openSearch('');
-  field.focus();
+  field.value = '';
+  if (calm) openSearch(''); else document.documentElement.classList.add('ahead');
+  field.focus({ preventScroll: true });
+  if (!calm) travel();
 };
 const leaveSearch = () => { if (history.state?.fromDeck) history.back(); else location.hash = deck.folder; };
 document.querySelector('#leave').onclick = leaveSearch;
@@ -1347,9 +1376,9 @@ function shift(el, leave, out, duration, delay) {
   slides.set(el, run);
   return run.finished.then(() => { if (!leave) run.cancel(); }, () => {});      // it lies in its place now, or the next movement has stopped it
 }
-const topParts = document.querySelectorAll('h1, header > p, .tools, .finder');
+const topParts = document.querySelectorAll('h1, header > p, .tools, .finder, #leave');
 function slideBar(leave, time) {
-  const phone = innerWidth < 900, up = phone ? `0px ${-(deckList.offsetTop + deckList.offsetHeight || 170)}px` : '0px calc(var(--bar) * -1)';
+  const phone = innerWidth < 900, up = phone ? `0px ${-(deckList.offsetTop + deckList.offsetHeight || 400)}px` : '0px calc(var(--bar) * -1)';
   return Promise.all([...[...topParts].map(el => shift(el, leave, up, time, 0)), shift(deckList, leave, phone ? up : 'calc(var(--side) * -1) 0px', time, leave || !time ? 0 : 120)]);
 }
 function slideCards(leave, time, delay) {
@@ -1361,20 +1390,72 @@ let gone = false, away = false, left = Promise.resolve();          // away: unti
 function leavePage(time = 320) {
   if (calm || gone) return left;
   gone = away = true;
-  return left = Promise.all([slideBar(true, time), slideCards(true, searching ? 0 : time, 0)]);     // in the search there are no rows to see
+  return left = Promise.all([slideBar(true, time), slideCards(true, searching ? 0 : time, 0), searching && liftResults(time)]);      // the rows of the next deck wait outside
 }
 async function enterPage() {
   if (!gone) return;
   gone = false;
   const start = performance.now(), bar = slideBar(false, 380);
-  await Promise.race([cells[0].back.decode().catch(() => {}), new Promise(done => setTimeout(done, 1500))]);      // the cards wait for their backs, but not for long
+  await Promise.race([searching ? first : cells[0].back.decode().catch(() => {}), new Promise(done => setTimeout(done, searching ? 500 : 1500))]);      // the cards wait for their pictures, but not for long
   if (gone) return;
-  await Promise.all([bar, slideCards(false, searching ? 0 : 560, Math.max(0, 240 - (performance.now() - start)))]);
+  const soon = Math.max(0, (searching ? 60 : 240) - (performance.now() - start));
+  await Promise.all([bar, slideCards(false, searching ? 0 : 560, soon), searching && land(new Map(), soon)]);
   if (!gone) away = false;
 }
 
+/* The search: one name after the other, each with its four cards in a row, falls upwards from below the screen, faster and faster, and hits its place. Names that were in view already only move to their new place */
+let flights = [];
+function groupsInView() {
+  const seen = new Map();
+  for (const g of groups) {
+    if (g.el.hidden) continue;
+    const r = g.el.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) seen.set(g, r);
+  }
+  return seen;
+}
+function stopLanding() {
+  for (const run of flights) run.cancel();
+  flights = [];
+  results.classList.remove('landing', 'empty');
+}
+const RISE = 460, HIT = .7;                    // milliseconds for one name, and the moment in it when it hits its place
+async function land(seen, wait = 0) {
+  if (calm) return;
+  stopLanding();
+  const now = groupsInView(), fresh = [...now.keys()].filter(g => !seen.has(g)), step = Math.min(120, 1100 / fresh.length);
+  const move = (el, frames, options) => { const run = el.animate(frames, { fill: 'backwards', ...options }); flights.push(run); return run; };
+  for (const [g, r] of now) {
+    const x = seen.get(g)?.left - r.left, y = seen.get(g)?.top - r.top;
+    if (x || y) move(g.el, { translate: [`${x}px ${y}px`, '0px 0px'] }, { duration: 300, easing: 'cubic-bezier(.2, .7, .3, 1)' });
+  }
+  if (!fresh.length) return;
+  results.classList.add('landing');
+  fresh.forEach((g, i) => move(g.el, [
+    { translate: `0px ${innerHeight - now.get(g).top + 30}px`, easing: 'cubic-bezier(.45, 0, .9, .6)' },
+    { translate: '0px -14px', offset: HIT, easing: 'cubic-bezier(.2, .6, .5, 1)' },
+    { translate: '0px 5px', offset: HIT + .15, easing: 'ease-in-out' },
+    { translate: '0px 0px' },
+  ], { duration: RISE, delay: wait + i * step }));
+  const all = wait + (fresh.length - 1) * step + RISE, frames = [{ translate: '0px 0px' }];
+  fresh.forEach((g, i) => {                      // the whole page shakes a little under every hit
+    const hit = wait + i * step + RISE * HIT, long = Math.min(48, step * .9);
+    frames.push({ translate: '0px 0px', offset: hit / all }, { translate: '0px -5px', offset: (hit + long / 3) / all }, { translate: '0px 0px', offset: (hit + long) / all });
+  });
+  await move(results, [...frames, { translate: '0px 0px' }], { duration: all }).finished.then(stopLanding, () => {});
+}
+function liftResults(time) {
+  const seen = [...groupsInView()], far = Math.max(0, ...seen.map(([, r]) => r.bottom));       // the same way for all, so that none overtakes another
+  results.classList.add('landing');
+  return Promise.all(seen.map(([g], i) => {
+    const run = g.el.animate({ translate: ['0px 0px', `0px ${-far}px`] }, { duration: time, delay: i * 90 / seen.length, fill: 'forwards', easing: 'cubic-bezier(.5, 0, .9, .6)' });
+    flights.push(run);
+    return run.finished.catch(() => {});
+  }));
+}
+
 /* The new page is cut into drips that run down, each at its own length. They are not a picture, because a picture is not ready in the first moment, and the whole page would flash up */
-function pour() {
+function pour(duration) {
   const w = innerWidth, h = innerHeight, drips = [], frames = [];
   for (let x = -30 * Math.random(); x < w;) {
     const wide = 24 + Math.random() * 46, gap = 16 + Math.random() * 28;
@@ -1387,19 +1468,31 @@ function pour() {
     const points = drips.flatMap(d => [[d.x, edge], ...bow(d.x, edge + d.long * run, d.wide, 1), [d.x + d.wide, edge], ...bow(d.x + d.wide, edge, d.gap, -1)]);
     frames.push(`polygon(${[[0, -200], [0, edge], ...points, [w, edge], [w, -200]].map(([x, y]) => `${(clamp(x, 0, w) / w * 100).toFixed(2)}% ${(y / h * 100).toFixed(2)}%`).join()})`);
   }
-  return document.documentElement.animate({ clipPath: frames }, { duration: 750, fill: 'both', pseudoElement: '::view-transition-new(root)' });
+  return document.documentElement.animate({ clipPath: frames }, { duration, fill: 'both', pseudoElement: '::view-transition-new(root)' });
 }
 
 let visit = 0;
-addEventListener('hashchange', async () => {
-  const turn = ++visit;
-  if (!viewer.open) await leavePage();
+async function travel() {
+  const turn = ++visit, page = document.documentElement;
+  const text = searchInAddress();
+  if (!viewer.open) {
+    const toSearch = text !== null && !searching, out = leavePage(toSearch ? 240 : 320);       // whoever wants to search gets there a little sooner
+    if (toSearch && !calm) {
+      await new Promise(done => setTimeout(done, 40));          // the movement has begun and needs no more help
+      if (turn === visit) readySearch(text);
+    }
+    await out;
+  }
   if (turn !== visit) return;                                   // another deck was chosen in the meantime
+  const time = text !== null && !searching ? 480 : 750;
   const change = async () => {
-    const text = searchInAddress();
+    const early = page.classList.contains('ahead') && field.value;
+    page.classList.remove('ahead');
     if (text !== null) {
       putAway();
-      return openSearch(text);
+      if (searching) stopLanding();
+      openSearch(early || text);
+      return early && writeAddress();
     }
     if (searching) {
       closeSearch();
@@ -1413,13 +1506,15 @@ addEventListener('hashchange', async () => {
     if (source && deck !== before) await swap(cells.find(cell => cell.name === name));   // the view stays open and shows the same card of the new deck
   };
   if (document.startViewTransition && !calm) {
+    page.style.setProperty('--melt', `${time}ms`);
     const melt = document.startViewTransition(change);
-    const drips = melt.ready.then(pour).catch(() => {});        // not in a tab in the background
+    const drips = melt.ready.then(() => pour(time)).catch(() => {});        // not in a tab in the background
     await (melted = melt.finished.catch(() => {}));
     (await drips)?.cancel();
   } else await change();
   if (turn === visit) enterPage();
-});
+}
+addEventListener('hashchange', travel);
 
 cells[0].back.addEventListener('error', () => {
   note.hidden = false;
@@ -1431,7 +1526,10 @@ setPlaying(playing);
 setAllOpen(false);
 chooseDeck(deckInAddress());
 leavePage(0);                                                   // the first page comes in like all others
-if (searchInAddress() !== null) openSearch(searchInAddress());
+if (searchInAddress() !== null) {
+  if (!calm) readySearch(searchInAddress());
+  openSearch(searchInAddress());
+}
 enterPage();
 addEventListener('resize', layout);
 new ResizeObserver(layout).observe(document.body);              // the part above the cards changes height once the font is ready

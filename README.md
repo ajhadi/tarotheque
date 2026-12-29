@@ -43,6 +43,9 @@ Open [index.html](index.html) in a browser to see the decks. It needs no server 
 - The trumps, knights, queens and kings of the Sola Busca have names of their own. When one is enlarged, the page shows the name written on the card, with "Trump 1" or "Queen of Wands" below it.
 - **Pause** stops the rows, **Play** starts them again.
 - On a touch screen, tap to turn the cards and tap again to enlarge one.
+- Beside an enlarged card stand its keywords, history, meaning, the things in its picture and the same card in the other decks. All 78 cards have their texts in all four decks. Swipe, drag or click the enlarged card, or swipe beside it, to see its back. The X or the Esc key closes it.
+- Pointing at one of the small cards of the other decks enlarges it and turns it over once. A click opens it. On a touch screen the first tap enlarges it and the second opens it.
+- The texts are in [info/](info/): `meanings.js` for all decks and one file for each deck. `python tools/check_info.py` tests them. How they are written is in [plans/20261229033849_card-info.md](plans/20261229033849_card-info.md).
 
 Keep `index.html` next to the `assets` folder, because it loads the card images from there. Speed, flip range and the number of random cards are constants at the top of its script.
 
@@ -122,7 +125,8 @@ To add another deck:
 1. Put its cards in its folder under `assets/`.
 2. In `index.html`, add a line for it to `DECKS` at the top of the script: `name`, `folder` and `about`, the small text under its name. Add `older: true` if Justice is 8 and Strength is 11 in that deck. If some originals are lost, name our replacements in `lost`: the page then shows a note when one of them is enlarged. If cards have names of their own, list them in `names`. A deck without `about` is shown as "Coming soon".
 3. Give it a look of its own: a block of styles that starts with `[data-deck="<folder>"]`, and lettering and icons drawn for it. The blocks of the three older decks are the examples to follow. Until then the deck borrows the Rider-Waite-Smith look.
-4. Add the deck to `DECKS` in `tools/originals.py` and run it, so that the deck has its archive picture too.
+4. Add `info/<folder>.js` with a line about the card back and the texts of the cards, and the deck to `DECKS` in `tools/check_info.py`. The page works without the texts too, but the check reports each one that is missing.
+5. Add the deck to `DECKS` in `tools/originals.py` and run it, so that the deck has its archive picture too.
 
 | Style | What defines it | Folder | Status |
 |---|---|---|---|
@@ -364,7 +368,8 @@ Everything in the project that came from somewhere else, or was made from it.
 | Marseille page: title lettering, lines and drops | Made from the Tarot de Marseille cards above | Same as those cards | 28 December 2026 |
 | Visconti-Sforza page: title lettering and gold pattern | Drawn after the Visconti-Sforza cards above | Same as those cards | 28 December 2026 |
 | Sola Busca page: title lettering, landscape, column, tree and clouds | Cut out of the Sola Busca cards above, or drawn after them | Same as those cards | 28 December 2026 |
-| Buttons on all pages | Drawn for this project | Our own | 28 December 2026 |
+| Buttons on all pages, signs beside the cards | Drawn for this project | Our own | 29 December 2026 |
+| Card texts in `info/` | Written for this project. The facts come from the pages listed under each text | Our own words | 29 December 2026 |
 | IM Fell English | Igino Marini | SIL Open Font License 1.1 | 28 December 2026 |
 | Aileron, the lettering beside the cards on the archive pictures | [Dot Colon](https://dotcolon.net/fonts/aileron), built into Pillow | CC0 | 28 December 2026 |
 | Pixelify Sans, only in `backups/` | The Pixelify Sans Project Authors | SIL Open Font License 1.1 | 28 December 2026 |

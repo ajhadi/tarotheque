@@ -40,6 +40,7 @@
 /* Every deck has its own look, made from its own cards. The page starts with Rider-Waite-Smith: the black sky of The Tower,
    the grey of the name labels and the yellow of The Moon. Another deck only changes what it needs, in its own block below */
 :root {
+  --paper: #fff;                              /* the edge of a card */
   --k: 16px;                      /* base unit for every size, recalculated in layout() */
   --top: 0px;                     /* where the rows begin, measured in layout() */
   --ground: #1f161d;
@@ -147,27 +148,94 @@ a.deck:hover, .deck[aria-current] { color: var(--accent); }
 
 .note { width: fit-content; max-width: calc(100% - 3rem); margin: 0 1.5rem 2rem; }
 
-/* ---------- Enlarged card ---------- */
-dialog { margin: auto; padding: 0; border: 0; background: none; color: inherit; max-width: none; max-height: none; overflow: visible; }
-dialog::backdrop { background: color-mix(in srgb, var(--ground) 90%, transparent); }
+/* ---------- Enlarged card: the title above its texts, the card beside them ---------- */
+dialog { margin: 0; padding: 0; border: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: none; color: inherit; overflow: hidden auto; overscroll-behavior: contain; }
+dialog.flying { overflow: hidden; }           /* nothing scrolls while the card is on its way */
+dialog::backdrop { background: color-mix(in srgb, var(--ground) 97%, transparent); }
 dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
-.stage { width: min(86vw, calc((100dvh - 120px) * 7 / 12)); aspect-ratio: 7 / 12; perspective: 1800px; }
-.flyer { position: relative; height: 100%; transform-style: preserve-3d; will-change: transform; }
-.flyer img { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; }
-.flyer .reverse { transform: rotateY(180deg); }
-.name { display: flex; align-items: center; justify-content: space-between; gap: 1em; margin-top: 16px; font-size: clamp(22px, 3.6vmin, 34px); color: var(--accent); }
-.name button { flex: none; width: 44px; height: 44px; padding: 10px; margin-right: -10px; }
+.view {
+  display: grid;
+  grid-template: "card name" auto "card info" minmax(0, 1fr) / auto minmax(0, 33em);
+  justify-content: center;
+  gap: 0 clamp(24px, 3.6vw, 56px);
+  height: 100%;
+  padding: 30px 24px;
+  font-size: clamp(18.5px, 1.3vw, 23px);
+  line-height: 1.42;
+  touch-action: pan-y pinch-zoom;             /* a sideways swipe turns the card, also when it starts beside it */
+}
+.stage { grid-area: card; align-self: center; display: block; width: min(45vw, calc((100dvh - 60px) * 7 / 12)); aspect-ratio: 7 / 12; perspective: 1800px; container-type: inline-size; cursor: grab; }
+.stage:active { cursor: grabbing; }
+/* The card is 1.5 mm thick, measured on a card 70 mm wide. Lying flat, its face is exactly at the depth of the page */
+.flyer { --thick: 2.15cqw; display: block; position: relative; height: 100%; translate: 0 0 calc(var(--thick) / -2); transform-style: preserve-3d; will-change: transform; }
+.flyer img { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(calc(var(--thick) / 2)); backface-visibility: hidden; }
+.flyer .reverse { transform: rotateY(180deg) translateZ(calc(var(--thick) / 2)); }
+.edge {                                       /* one strip of the edge; the script places them around the card */
+  position: absolute; top: 50%; left: 50%; width: calc(var(--thick) + .5px); height: var(--long); margin: calc(var(--long) / -2) 0 0 calc((var(--thick) + .5px) / -2);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 72%, #000), color-mix(in srgb, var(--paper) 90%, #000) 30% 70%, color-mix(in srgb, var(--paper) 72%, #000));
+  backface-visibility: hidden;
+}
+.name { grid-area: name; display: flex; justify-content: space-between; gap: 1em; padding-bottom: .5em; line-height: 1.1; color: var(--accent); }
+.name h2 { margin: 0; font-size: clamp(26px, 2.5vw, 42px); font-weight: 400; }
+.name h2:focus { outline: 0; }
+.name small { display: block; margin-top: .3em; font-size: clamp(16px, 1.1vw, 20px); line-height: 1.25; color: var(--text); }
+.name button { flex: none; width: 44px; height: 44px; margin: -6px -10px 0 0; padding: 10px; }
 .name svg { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 .name button:hover { color: var(--text); }
-/* The small line below a name: the note on a card whose original is lost, or our name for a card that has its own.
-   On narrow screens the note breaks between its two sentences */
-.name div { flex: auto; }
-.name small:not(:empty) { display: block; width: min-content; min-width: 100%; font-size: max(16px, .58em); line-height: 1.25; color: var(--text); }
+.info { grid-area: info; padding-right: 14px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+.info h3 { margin: 1.05em 0 .2em; font-size: 1.15em; font-weight: 400; color: var(--accent); }
+.info > :first-child { margin-top: 0; }
+.info p, .info dl { margin: 0 0 .5em; }
+.info dl { display: grid; grid-template-columns: max-content 1fr; gap: .1em .9em; }
+.info dt { color: var(--accent); }
+.info dd { margin: 0; }
+.info .advice { margin: .6em 0; font-size: 1.25em; line-height: 1.25; }
+.sign { display: inline-block; margin-right: 1.1em; white-space: nowrap; }
+.sign svg { width: 1.1em; height: 1.1em; margin-right: .35em; vertical-align: -.2em; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.info a { color: inherit; }
+.info a:hover { color: var(--accent); }
+/* The same card in the other decks */
+.same { --small: 78px; display: flex; gap: 18px; margin: .6em 0 1.5em; }
+.same a { width: 116px; font-size: max(16px, .8em); line-height: 1.2; text-decoration: none; }
+.same small { display: block; font-size: 1em; }
+.same .grow { display: block; width: var(--small); aspect-ratio: 7 / 12; margin-bottom: 6px; perspective: 600px; transform-origin: 0 25%; }
+.same .turn { display: block; position: relative; height: 100%; transform-style: preserve-3d; rotate: y 0deg; }
+.same img { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; }
+.same .reverse { transform: rotateY(180deg); }
+.same .label { display: block; }
+/* The one that is pointed at grows and turns round once. Its name makes room */
+.same a:focus-visible, .same .near { position: relative; z-index: 1; }
+.same :is(a:focus-visible, .near) .grow { scale: 1.35; }
+.same :is(a:focus-visible, .near) .turn { rotate: y 360deg; }
+.same :is(a:focus-visible, .near) .label { translate: 0 calc(var(--small) * .45); }
+@media (hover: hover) {
+  .same a:hover { position: relative; z-index: 1; }
+  .same a:hover .grow { scale: 1.35; }
+  .same a:hover .turn { rotate: y 360deg; }
+  .same a:hover .label { translate: 0 calc(var(--small) * .45); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .same .grow, .same .label { transition: scale .55s cubic-bezier(.3, .7, .3, 1), translate .3s; }
+  .same .turn { transition: rotate .55s cubic-bezier(.3, .7, .3, 1); }
+}
+
+/* Upright and narrow screens: title, card and texts below each other. The title and the X stay at the top */
+@media (max-width: 899px) and (orientation: portrait), (max-width: 639px) {
+  dialog { scroll-padding-top: 90px; }      /* a link reached with Tab does not hide below the title */
+  .view { grid-template: "name" auto "card" auto "info" auto / minmax(0, 1fr); height: auto; padding: 0 22px 24px; }
+  .name { position: sticky; top: 0; z-index: 2; margin: 0 -22px; padding: 10px 22px 8px; background: var(--ground); }
+  .stage { justify-self: center; width: min(100vw - 72px, calc((100dvh - 190px) * 7 / 12)); margin-top: 6px; }
+  .info { margin-top: 12px; padding: 0; overflow: visible; }
+  .same { gap: 14px; }
+  .same { --small: 70px; }
+  .same a { width: calc((100% - 28px) / 3); max-width: 150px; }
+}
 
 /* ---------- Tarot de Marseille: the page is built like one of its cards ----------
    A paper edge, a black frame, strips for the lettering and one flat field for the picture: the green bank of The Moon.
    The lines between the strips are the cut line above the name of Temperance */
 [data-deck="tarot-de-marseille"] {
+  --paper: #f1e3c0;
   --ground: #f1e3c0;
   --text: #1f1a1c;
   --accent: #a92c27;
@@ -191,9 +259,15 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
   .tool { color: var(--text); }
   .tool:hover { color: var(--accent); }
   .card { background: var(--ground); box-shadow: 0 0 0 1px var(--text); }
-  dialog::backdrop { background: color-mix(in srgb, var(--field) 95%, transparent); }
-  .name { margin-top: 12px; padding: 0 4px 0 16px; border: var(--line) solid var(--text); background: var(--ground); color: var(--text); }
-  .name button { margin: 0; }
+  /* The texts stand on paper: red on the green field could not be read */
+  dialog::backdrop { background: color-mix(in srgb, var(--field) 97%, transparent); }
+  .name { padding: 10px 8px 8px 18px; border: var(--line) solid var(--text); background: var(--ground); color: var(--text); }
+  .name button { margin: -3px 0 0; }
+  .info { padding: 12px 18px; border: var(--line) solid var(--text); border-top: 0; background: var(--ground); }
+  @media (max-width: 899px) and (orientation: portrait), (max-width: 639px) {
+    .name { border-width: 0 0 var(--line); padding-left: 22px; }
+    .info { border-top: var(--line) solid var(--text); }
+  }
   .name button:hover { color: var(--accent); }
 
   @media (max-width: 899px) {
@@ -209,6 +283,7 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
 /* ---------- Visconti-Sforza: the frame and the ground of its painted cards ----------
    A blue frame with a light line, and inside it the gold leaf that lies behind the figures, pressed with woven bands and small suns */
 [data-deck="visconti-sforza"] {
+  --paper: #e8d8b0;
   --ground: #1f3063;
   --text: #efe6cc;
   --accent: #e8c877;
@@ -242,6 +317,7 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
    The marble column of trump XV stands between the decks and the cards, the tree of the Page of Swords below the decks.
    tools/tarot-sola-busca/page_art.py cuts these pictures out of the cards. They have one scale: 80 of their units are 1 k */
 [data-deck="sola-busca"] {
+  --paper: #f3dfb8;
   --ground: #8da5cb;
   --text: #33201a;
   --accent: #6b1a20;
@@ -268,7 +344,7 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
   }
   body::before { content: none; }
   .card { background: #f3dfb8; box-shadow: 0 calc(var(--k) * .3) calc(var(--k) * .6) #33201a80; }
-  dialog::backdrop { background: linear-gradient(#8da5cbf8, #f8ebd2f8 82%); }
+  dialog::backdrop { background: linear-gradient(#8da5cb, #f8ebd2 82%); }
 
   a.deck[aria-current]::before { box-shadow: 0 0 0 2px #f3dfb8, 0 0 0 4px var(--text); }
 
@@ -367,8 +443,11 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
 <p class="note" hidden></p>
 
 <dialog aria-labelledby="name" aria-describedby="origin">
-  <div class="stage"><div class="flyer"><img id="big" alt=""><img class="reverse" alt=""></div></div>
-  <div class="name"><div><span id="name"></span><small id="origin"></small></div><button id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg></button></div>
+  <div class="view">
+    <div class="name"><div><h2 id="name" tabindex="-1" autofocus></h2><small id="origin"></small></div><button id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg></button></div>
+    <button class="stage" type="button" aria-label="Turn the card over" aria-pressed="false"><span class="flyer"><img id="big" alt="" draggable="false"><img class="reverse" alt="" draggable="false"></span></button>
+    <div class="info" role="region" aria-label="About this card" tabindex="0"></div>
+  </div>
 </dialog>
 
 <script>
@@ -377,7 +456,8 @@ const ASSETS = 'assets/';                   // every deck is a folder in here, w
 /* To add a deck: put its cards in the folder, then add "about". Without a look of its own (see the styles) it borrows the first one.
    older: Justice is 8 and Strength 11, as in every deck before 1909.
    lost: cards whose original no longer exists. When one is enlarged, LOST_NOTE stands below its name.
-   names: what is written on the cards themselves, by our name for them. An enlarged card shows it, with its number or our name below. */
+   names: what is written on the cards themselves, by our name for them. An enlarged card shows it, with its number or our name below.
+   The texts beside an enlarged card are in the info folder: meanings.js for all decks, and one file for each deck, named like its folder. */
 const DECKS = [
   { name: 'Rider-Waite-Smith', folder: 'rider-waite-smith', about: '1909, 78 cards' },
   { name: 'Tarot de Marseille', folder: 'tarot-de-marseille', about: '1713, 78 cards', older: true },
@@ -462,6 +542,7 @@ async function loadAll() {
     await loadFront(next);
     await new Promise(requestAnimationFrame);
   }
+  for (const name of ['meanings', deck.folder]) loadInfo(name);  // so that the texts are ready at the first click
 }
 
 /* ===== Which cards are open ===== */
@@ -667,43 +748,234 @@ function place() {
 }
 /* The words for a card: its name, and the small line below it */
 function wordsFor(cell) {
-  const own = deck.names?.[cell.name], number = cells.indexOf(cell);
-  if (own) return [own, number < MAJOR.length ? `Trump ${number}` : cell.name];
-  return [cell.name, deck.lost?.includes(cell.name) ? LOST_NOTE : ''];
+  const own = deck.names?.[cell.name], number = cells.indexOf(cell), trump = number < MAJOR.length;
+  if (own) return [own, trump ? `Trump ${number}` : cell.name];
+  return [cell.name, deck.lost?.includes(cell.name) ? LOST_NOTE : trump ? `Major Arcana, ${number}` : `Minor Arcana, ${cell.name.split(' of ')[1]}`];
 }
-async function show(cell, byPointer) {
-  if (source) return;
+
+/* The texts come from the info folder. They are loaded with a script tag, because fetch does not work when the page is opened with a double click.
+   A file or a text that is missing is simply left out */
+const INFO = {}, infoFiles = {};
+const loadInfo = name => infoFiles[name] ??= new Promise(done => {
+  const script = document.createElement('script');
+  script.src = `info/${name}.js`;
+  script.onload = script.onerror = done;
+  document.head.append(script);
+});
+const about = document.querySelector('.info');
+const add = (parent, tag, text = '', more = {}) => { const el = Object.assign(document.createElement(tag), { textContent: text }, more); parent.append(el); return el; };
+const pairs = list => { const dl = add(about, 'dl'); for (const [term, text] of list) { add(dl, 'dt', term); add(dl, 'dd').append(...[text].flat()); } };
+/* Drawn for this page: the signs of the zodiac, the planets and the elements, on a field of 24 by 24 */
+const SIGNS = {
+  Aries: 'M12 21V10c0-9-9-8-8-2 0 2 2 3 3 2M12 10c0-9 9-8 8-2 0 2-2 3-3 2',
+  Taurus: 'M5 2c1 5 4 7 7 7s6-2 7-7M6 15a6 6 0 1 0 12 0a6 6 0 1 0-12 0',
+  Gemini: 'M4 3c5 3 11 3 16 0M4 21c5-3 11-3 16 0M9 5v14M15 5v14',
+  Cancer: 'M3 9c3-6 13-6 18-2M3 9a3 3 0 1 0 6 0a3 3 0 1 0-6 0M21 15c-3 6-13 6-18 2M15 15a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+  Leo: 'M3 14a3 3 0 1 0 6 0a3 3 0 1 0-6 0M8.5 12.5C7 9 5 7 7 4c3-4 10-2 9 4-1 5-5 9-3 12 1 1 3 1 4-1',
+  Virgo: 'M2 5c2 0 3 1 3 4v9M5 9c0-5 5-5 5 0v9M10 9c0-5 5-5 5 0v8c0 3 2 5 5 5M15 11c2-4 6-3 5 1-1 4-4 7-8 8',
+  Libra: 'M3 20h18M3 15h6c-4-3-3-10 3-10s7 7 3 10h6',
+  Scorpio: 'M2 5c2 0 3 1 3 4v9M5 9c0-5 5-5 5 0v9M10 9c0-5 5-5 5 0v8c0 3 2 4 7 3M19 17l3 3-3 3',
+  Sagittarius: 'M4 20L20 4M11 4h9v9M6 11l7 7',
+  Capricorn: 'M3 5c3 0 4 3 4 7v5M7 11c0-8 7-8 7 0v6c0 3-2 5-4 5M14.0 16a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0',
+  Aquarius: 'M2 10l4-4 4 4 4-4 4 4 4-4M2 18l4-4 4 4 4-4 4 4 4-4',
+  Pisces: 'M5 3c5 5 5 13 0 18M19 3c-5 5-5 13 0 18M4 12h16',
+  Sun: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12h.01',
+  Moon: 'M15 3a9.5 9.5 0 1 0 0 18c-6-3-6-15 0-18z',
+  Mercury: 'M7 1c1 6 9 6 10 0M7.5 10a4.5 4.5 0 1 0 9.0 0a4.5 4.5 0 1 0-9.0 0M12 14.5V23M8.5 19h7',
+  Venus: 'M6.5 8a5.5 5.5 0 1 0 11.0 0a5.5 5.5 0 1 0-11.0 0M12 13.5V22M8 18h8',
+  Mars: 'M4 14a6 6 0 1 0 12 0a6 6 0 1 0-12 0M14.5 9.5L21 3M15 3h6v6',
+  Jupiter: 'M5 7c1-5 9-5 8 1-1 4-4 7-8 9h15M16 4v18',
+  Saturn: 'M9 2v15M5 6h8M9 12c3-5 9-3 8 2-1 4-5 5-3 8 1 1 2 0 3-1',
+  Fire: 'M3 20h18L12 4z',
+  Water: 'M3 4h18L12 20z',
+  Air: 'M3 20h18L12 4zM5 11h14',
+  Earth: 'M3 4h18L12 20zM5 13h14',
+};
+const sign = name => {
+  const el = add(document.createElement('span'), 'span', '', { className: 'sign' });
+  if (SIGNS[name]) el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SIGNS[name]}"/></svg>`;
+  el.append(name);
+  return el;
+};
+/* What a number stands for. From 11 on its digits are added: 18 is read as 1 + 8 = 9 */
+const numberText = n => {
+  const digits = [...String(n)], sum = n > 10 ? digits.reduce((a, d) => a + +d, 0) : n;
+  return `${n}${sum === n ? '' : `, read as ${digits.join(' + ')} = ${sum}`}: ${INFO.meanings.numbers[sum]}`;
+};
+/* The last of the quick facts: the number of a trump, or the number or rank of a card in a suit */
+const placeOf = (name, number) => {
+  const rank = name.split(' of ')[0];
+  if (number < MAJOR.length) return ['Number', numberText(number)];
+  return INFO.meanings.ranks[rank] ? ['Rank', `${rank}: ${INFO.meanings.ranks[rank]}`] : ['Number', numberText((number - MAJOR.length) % 14 + 1)];
+};
+const yearOf = d => d.about.split(',')[0];
+/* Below a small card a very long name, such as Nabuchodenasor, may break in the middle when there is no room */
+const breakable = name => name?.replace(/\p{L}{13,}/gu, word => word.slice(0, word.length >> 1) + '\u00ad' + word.slice(word.length >> 1));
+
+function fillInfo(cell) {
+  const text = INFO.meanings?.cards[cell.name], here = INFO[deck.folder]?.cards[cell.name], number = cells.indexOf(cell);
+  const other = number < MAJOR.length && deck.names;           // the trumps of this deck are figures of their own
+  about.replaceChildren();
+  if (text) {
+    pairs([['Upright', text.upright], ['Reversed', text.reversed], ['Signs', text.signs.map(sign)], placeOf(cell.name, number)]);
+    add(about, 'p', text.advice, { className: 'advice' });
+    if (other) add(about, 'p', `In ${number === 8 || number === 11 ? 'the older' : 'most other'} decks number ${number} is ${cell.name}. The keywords, signs and meaning belong to that card.`);
+  }
+  const suit = INFO.meanings?.suits[cell.name.split(' of ')[1]];
+  const history = [here?.history ?? (other ? '' : text?.history), here?.here, suit].filter(Boolean);
+  if (history.length) add(about, 'h3', 'History');
+  for (const part of history) add(about, 'p', part);
+
+  add(about, 'h3', other ? `${cell.name} in the other decks` : 'The same card in the other decks');
+  const same = add(about, 'div', '', { className: 'same' });
+  for (const d of DECKS.filter(d => d.about && d !== deck).sort((a, b) => yearOf(a).match(/\d+/) - yearOf(b).match(/\d+/))) {
+    const link = add(same, 'a', '', { href: '#' + d.folder });  // changing the address changes the deck, see below
+    const turn = add(add(link, 'span', '', { className: 'grow' }), 'span', '', { className: 'turn' }), label = add(link, 'span', d.name, { className: 'label' });
+    add(turn, 'img', '', { loading: 'lazy', alt: '', draggable: false, src: fileOf(cell.name, d) });
+    add(turn, 'img', '', { loading: 'lazy', alt: '', draggable: false, src: fileOf('card-back', d), className: 'reverse' });
+    add(label, 'small', [breakable(d.names?.[cell.name]), yearOf(d)].filter(Boolean).join(', ') + (d.lost?.includes(cell.name) ? '. Modern replacement' : ''));
+  }
+
+  if (here?.picture) {
+    add(about, 'h3', 'In the picture');
+    if (deck.lost?.includes(cell.name)) add(about, 'p', 'This picture was drawn for this project. This is how it can be read.');
+    else if (deck.older) add(about, 'p', 'We know of no explanation by the makers of this deck, and the signs above were given to the cards only in the late 1800s. This is how the picture can be read today.');
+    pairs(Object.entries(here.picture));
+  }
+  if (!text) return;
+  add(about, 'h3', 'Meaning');
+  add(about, 'p', text.meaning);
+  add(about, 'h3', 'In a reading');
+  pairs(Object.entries(text.reading));
+  add(about, 'h3', 'Reversed');
+  add(about, 'p', text.turned);
+  const sources = add(about, 'p', 'Sources: ');
+  [...new Set([...text.sources, ...(here?.sources ?? [])])].forEach((key, i) => {
+    const [label, href] = INFO.meanings.sources[key];
+    if (i) sources.append(', ');
+    add(sources, 'a', label, { href, target: '_blank', rel: 'noopener' });
+  });
+}
+
+/* The small cards: a finger has no hover, so the first tap makes one larger and the second one opens it */
+let finger = false;
+viewer.addEventListener('pointerdown', e => { finger = e.pointerType === 'touch'; });
+viewer.addEventListener('click', e => {
+  const link = e.target.closest('.same a'), near = about.querySelector('.near');
+  if (near && near !== link) near.classList.remove('near');
+  if (finger && link && link !== near) { e.preventDefault(); link.classList.add('near'); }
+  finger = false;                                               // Enter also sends a click, and opens the card at once
+});
+
+/* Puts a card into the view: at the first look, and again when a card of another deck is chosen */
+async function fill(cell) {
   source = cell;
-  [document.querySelector('#name').textContent, document.querySelector('#origin').textContent] = wordsFor(cell);
+  turnOver(0, false);
+  document.querySelector('#name').textContent = wordsFor(cell)[0];
   big.alt = cell.card.ariaLabel;
   big.src = fileOf(cell.name);
-  flyer.lastElementChild.src = cell.back.src;
+  flyer.querySelector('.reverse').src = cell.back.src;
+  fillInfo(cell);
+  const files = ['meanings', deck.folder], here = deck;
+  if (!files.every(name => INFO[name])) Promise.all(files.map(loadInfo)).then(() => { if (source === cell && deck === here) { fillInfo(cell); tellSide(); } });
   await big.decode().catch(() => {});
+}
+const toTop = () => { viewer.scrollTop = about.scrollTop = 0; };  // has no effect while the view is closed
+
+async function show(cell, byPointer) {
+  if (source) return;
+  await fill(cell);
   viewer.onclose = () => {
-    for (const a of [...flyer.getAnimations(), ...caption.getAnimations()]) a.cancel();
+    for (const a of [...flyer.getAnimations(), ...caption.getAnimations(), ...about.getAnimations()]) a.cancel();
     source.card.style.opacity = '';
+    if (!byPointer && source !== cell) source.card.focus();
     source = null;
-    viewer.classList.remove('closing');
+    viewer.classList.remove('closing', 'flying');
     if (byPointer) document.activeElement.blur();
   };
   viewer.showModal();
+  toTop();
   if (calm) return;
+  viewer.classList.add('flying');
   cell.card.style.opacity = 0;                                  // it has left its place
   const from = cell.angle > 90 ? 0 : 180;                       // face up: a full turn; face down: half a turn
-  flyer.animate([place(), { translate: '0px 0px', scale: 1 }], { duration: 850, easing: 'cubic-bezier(.3, 1.25, .5, 1)' });
-  flyer.animate([{ rotate: `y ${from}deg` }, { rotate: 'y 360deg' }], { duration: 950, easing: 'cubic-bezier(.3, .5, .2, 1)' });
-  caption.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], 950);
+  flyer.animate([place(), {}], { duration: 850, easing: 'cubic-bezier(.3, 1.25, .5, 1)' });
+  flyer.animate([{ rotate: `y ${from}deg` }, { rotate: 'y 360deg' }], { duration: 950, easing: 'cubic-bezier(.3, .5, .2, 1)' }).onfinish = () => viewer.classList.remove('flying');
+  for (const el of [caption, about]) el.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], 950);
   viewer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, pseudoElement: '::backdrop' });
 }
 function putBack() {
   if (calm || viewer.classList.contains('closing')) return viewer.close();
-  viewer.classList.add('closing');
-  caption.animate({ opacity: 0 }, { duration: 120, fill: 'forwards' });
+  toTop();
+  viewer.classList.add('closing', 'flying');
+  for (const el of [caption, about]) el.animate({ opacity: 0 }, { duration: 120, fill: 'forwards' });
   flyer.animate([{}, place()], { duration: 380, easing: 'cubic-bezier(.4, 0, .3, 1)' }).onfinish = () => viewer.close();
 }
 document.querySelector('#close').onclick = putBack;
-viewer.oncancel = e => { e.preventDefault(); putBack(); };      // the Esc key
-viewer.onclick = e => { if (e.target === viewer) putBack(); };
+viewer.oncancel = e => { e.preventDefault(); putBack(); };      // the Esc key, and Back on Android. A click beside the card does not close
+
+/* The edge of the enlarged card: four straight sides, and four strips around each corner. All sizes in hundredths of the card's width */
+const stage = document.querySelector('.stage'), view = document.querySelector('.view');
+{
+  const W = 50, H = 600 / 7, R = 4, STEPS = 4, strip = (x, y, turn, long) => {
+    const el = add(flyer, 'span', '', { className: 'edge' });
+    el.style.setProperty('--long', long.toFixed(3) + 'cqw');
+    el.style.transform = `translate(${x.toFixed(3)}cqw, ${y.toFixed(3)}cqw) rotateZ(${turn}deg) rotateY(90deg)`;
+  };
+  for (const [turn, x, y, long] of [[0, W, 0, H], [90, 0, H, W], [180, -W, 0, H], [270, 0, -H, W]]) strip(x, y, turn, 2 * (long - R));
+  const part = 90 / STEPS, half = part / 2 * Math.PI / 180;
+  for (let turn = part / 2; turn < 360; turn += part) {
+    const c = Math.cos(turn * Math.PI / 180), s = Math.sin(turn * Math.PI / 180);
+    strip(Math.sign(c) * (W - R) + R * Math.cos(half) * c, Math.sign(s) * (H - R) + R * Math.cos(half) * s, turn, 2 * R * Math.sin(half) + .1);
+  }
+}
+
+/* Turning the enlarged card: swipe or drag it sideways, starting on it or beside it, click it, or use the arrow keys */
+let angle = 0, grip = null, swiped = false;   // angle of the card, the finger or mouse that holds it, and whether that was more than a click
+function tellSide() {
+  const back = Math.abs(angle / 180) % 2 === 1;
+  stage.ariaPressed = back;
+  document.querySelector('#origin').textContent = back ? INFO[deck.folder]?.back ?? 'Card back' : wordsFor(source)[1];
+}
+function turnOver(to, smooth = !calm) {
+  const from = flyer.style.rotate || 'y 0deg';
+  angle = to;
+  flyer.style.rotate = `y ${to}deg`;
+  if (smooth) flyer.animate([{ rotate: from }, { rotate: `y ${to}deg` }], { duration: 350, easing: 'cubic-bezier(.3, .6, .3, 1)' });
+  tellSide();
+}
+const resting = () => !viewer.classList.contains('flying');
+/* Beside the card: as high as the card, from the edge of the screen to the texts */
+function besideCard(e) {
+  const card = stage.getBoundingClientRect(), text = about.getBoundingClientRect();
+  return e.target === view && e.clientY > card.top && e.clientY < card.bottom && (text.left < card.right || e.clientX < text.left);
+}
+view.onpointerdown = e => {
+  swiped = false;
+  const on = stage.contains(e.target) ? stage : besideCard(e) ? view : null;
+  if (!on || !resting() || !e.isPrimary || e.button) return;
+  grip = { id: e.pointerId, x: e.clientX, time: e.timeStamp };
+  on.setPointerCapture(e.pointerId);
+};
+view.onmousedown = e => { if (grip && e.target === view) e.preventDefault(); };       // no text is selected on the way
+view.onpointermove = e => {
+  if (e.pointerId !== grip?.id) return;
+  const px = e.clientX - grip.x;
+  if (Math.abs(px) > 6) swiped = true;
+  if (swiped) flyer.style.rotate = `y ${angle + px / stage.offsetWidth * 180}deg`;
+};
+view.onpointerup = view.onpointercancel = e => {
+  if (e.pointerId !== grip?.id) return;
+  const px = e.clientX - grip.x, far = Math.abs(px) > stage.offsetWidth * .3 || Math.abs(px) / (e.timeStamp - grip.time) > .5;
+  grip = null;
+  if (swiped) turnOver(angle + (far && e.type === 'pointerup' ? Math.sign(px) * 180 : 0));
+};
+stage.onclick = e => { if ((!swiped || !e.detail) && resting()) turnOver(angle + 180); swiped = false; };   // detail is 0 for the Enter key
+viewer.onkeydown = e => {
+  if (!resting() || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  turnOver(angle + (e.key === 'ArrowLeft' ? -180 : 180));
+};
 
 /* ===== Decks ===== */
 const note = document.querySelector('.note'), pageTitle = document.title;
@@ -738,7 +1010,16 @@ function chooseDeck(next) {
   deckList.scrollLeft = link.offsetLeft - deckList.offsetLeft - (deckList.clientWidth - link.offsetWidth) / 2;   // phones: keep it in view
 }
 addEventListener('hashchange', () => {
-  const change = () => chooseDeck(deckInAddress());
+  const change = async () => {
+    const name = source?.name, before = deck;
+    chooseDeck(deckInAddress());
+    if (!source || deck === before) return;
+    source.card.style.opacity = '';                             // the view stays open and shows the same card of the new deck
+    await fill(cells.find(cell => cell.name === name));
+    if (!calm) source.card.style.opacity = 0;
+    toTop();
+    document.querySelector('#name').focus();
+  };
   if (document.startViewTransition && !calm) document.startViewTransition(change); else change();
 });
 

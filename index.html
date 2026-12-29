@@ -41,9 +41,13 @@
    the grey of the name labels and the yellow of The Moon. Another deck only changes what it needs, in its own block below */
 :root {
   --paper: #fff;                              /* the edge of a card */
+  --blank: #ddd3c8;                           /* a card without its picture */
   --k: 16px;                      /* base unit for every size, recalculated in layout() */
   --lift: 0 calc(var(--k) * .9) calc(var(--k) * 1.6) #000b;     /* shadow of a card that comes forward */
   --top: 0px;                     /* where the rows begin, measured in layout() */
+  /* Every deck keeps to the same frame, so that nothing jumps when another one is chosen. Its own borders lie over the page and take no room */
+  --bar: max(calc(var(--k) * 6.6), 84px);
+  --side: clamp(250px, 17.8vw, 336px);
   --ground: #1f161d;
   --text: #d3c4bc;
   --accent: #e6d165;
@@ -65,29 +69,30 @@ button { font: inherit; color: inherit; border: 0; padding: 0; background: none;
 
 /* ---------- Page: decks on the left, cards on the right ---------- */
 body {
-  --side: clamp(230px, 17vw, 320px);
   display: grid;
-  grid-template: "title bar" auto "nav main" 1fr / var(--side) minmax(0, 1fr);
+  grid-template: "title bar" var(--bar) "nav main" 1fr / var(--side) minmax(0, 1fr);
 }
 body::before { content: ""; grid-area: 1 / 1 / 3 / 2; border-right: 1px solid color-mix(in srgb, var(--text) 20%, transparent); }
-h1 { grid-area: title; align-self: center; margin: 0; padding: 0 24px; line-height: 0; }
+h1 { grid-area: title; align-self: center; margin: 0; padding: 0 24px 0 32px; line-height: 0; }
 h1 svg { width: 100%; fill: currentColor; }
+h1 .sola { width: auto; height: calc(var(--bar) * .7); }
 nav { grid-area: nav; }
 main, .note { grid-area: main; }
+main { display: flow-root; padding: var(--k) 0 calc(var(--k) * 1.6); }
 header {
   grid-area: bar;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: calc(var(--k) * 1.5);
-  padding: calc(var(--k) * 1.4) calc(var(--k) * 2) calc(var(--k) * 1.2);
+  padding: 0 calc(var(--k) * 2) 0 calc(var(--k) * 3);
 }
 header p { margin: 0; }
 .touch { display: none; }
 @media (hover: none) { .touch { display: inline; } .mouse { display: none; } }
 
 /* ---------- Decks ---------- */
-nav ul { position: sticky; top: 0; margin: 0; padding: 12px 12px 24px; list-style: none; font-size: clamp(17px, 1.3vw, 23px); line-height: 1.2; }
+nav ul { position: sticky; top: 0; margin: 0; padding: 12px 0 24px 20px; list-style: none; font-size: clamp(17px, 1.25vw, 23px); line-height: 1.2; }
 .deck { display: flex; align-items: center; gap: .7em; padding: 8px 12px; color: inherit; text-decoration: none; }
 .deck span { white-space: nowrap; }
 .deck small { display: block; font-size: .82em; color: var(--text); }
@@ -98,25 +103,36 @@ a.deck:hover, .deck[aria-current] { color: var(--accent); }
 
 .tools { flex: none; display: flex; gap: calc(var(--k) * .8); }
 .tool { display: grid; justify-items: center; min-width: 4.4em; color: var(--accent); }
-.tool svg { height: calc(var(--k) * 3.4); min-height: 45px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tool svg { width: calc(var(--k) * 2.7); height: calc(var(--k) * 2.3); min-width: 36px; min-height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tool .rider * { stroke-width: 1.5px; vector-effect: non-scaling-stroke; }   /* the lines stay as strong as the letters below, whatever the size */
+.tool .visconti { stroke-width: 2.8; }
 .shut, .off .awake, .all .back-up { display: none; }
 .off .shut { display: inline; }
 .face-up { display: none; }
 .all .face-up { display: inline; }
 
-/* Phones and tablets: the decks become a strip above the cards that scrolls sideways */
+/* Phones and tablets: the decks lie above the cards */
 @media (max-width: 899px) {
-  body { grid-template: "title tools" auto "hint hint" auto "nav nav" auto "main main" auto / minmax(0, 1fr) auto; }
+  :root { --bar: 84px; }
+  body { grid-template: "title tools" var(--bar) "hint hint" auto "nav nav" auto "main main" auto / minmax(0, 1fr) auto; }
   body::before { content: none; }
-  h1 { padding: 16px 12px 12px 22px; }
+  h1 { padding: 0 12px 0 22px; }
   h1 svg { max-width: 300px; }
+  h1 .visconti { max-width: 240px; }
   header { display: contents; }
-  header p { grid-area: hint; padding: 0 22px; }
-  .tools { grid-area: tools; gap: 4px; padding: 16px 22px 12px 0; font-size: .85em; }
-  .tool { min-width: 3.4em; }
-  @media (max-width: 359px) { h1 { padding: 14px 8px 12px 16px; } .tools { gap: 0; padding-right: 12px; } .tool { min-width: 46px; } }
-  nav ul { position: static; display: flex; gap: 4px; padding: 10px 14px 14px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-  .deck { padding: 6px 8px; }
+  header p { grid-area: hint; padding: 8px 22px 0; }
+  .tools { grid-area: tools; align-self: center; gap: 4px; padding: 0 22px 0 0; font-size: .85em; }
+  .tool { min-width: 3.4em; min-height: 46px; align-content: center; }
+  .tool svg { width: 30px; height: 26px; min-width: 0; min-height: 0; margin-bottom: 2px; }
+  @media (max-width: 359px) { h1 { padding: 0 8px 0 16px; } header p { padding: 8px 16px 0; } .tools { gap: 0; padding-right: 16px; } .tool { min-width: 46px; } }
+  /* all decks at once, because a row that has to be swiped hides the last ones */
+  nav ul { position: static; display: grid; grid-template-columns: auto auto; gap: 2px 4px; padding: 8px 14px 14px; font-size: clamp(14px, 3.95vw, 17px); }
+  .deck { gap: .6em; padding: 5px 8px; }
+  .deck span { white-space: normal; }
+  .deck small { font-size: max(.82em, 13px); }
+  .tally { display: none; }
+  @media (min-width: 640px) { nav ul { grid-template-columns: repeat(4, auto); justify-content: space-between; font-size: 16px; } }
+  @media (max-width: 359px) { nav ul { padding: 8px 12px 14px; font-size: 13.5px; } .deck { gap: .5em; padding: 5px 4px; } }
 }
 
 /* ---------- Card rows ---------- */
@@ -148,6 +164,10 @@ a.deck:hover, .deck[aria-current] { color: var(--accent); }
 .card img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .card .front, .card.up .back { visibility: hidden; }
 .card.up .front { visibility: visible; }
+/* A card whose picture is still on the way: the empty card with a turning ring */
+.card.up.waiting, .hit .waiting { background: linear-gradient(var(--blank), var(--blank)) center / 88% 93% no-repeat var(--paper) !important; }
+.card.up.waiting::before, .hit .waiting::before { content: ""; position: absolute; inset: 0; margin: auto; width: 34%; height: 19.8%; border: max(2px, calc(var(--k) * .2)) solid #0002; border-top-color: #000b; border-radius: 50%; animation: wait .9s linear infinite; }
+@keyframes wait { to { transform: rotate(1turn); } }
 /* The card that is pointed at comes forward. Its longer shadow lies ready and only fades in, because changing a shadow step by step is slow */
 .card::after, .hit button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--lift); opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -248,6 +268,7 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
 [data-deck="tarot-de-marseille"] {
   --lift: calc(var(--k) * .3) calc(var(--k) * .4) 0 #1d1a17b0;
   --paper: #f1e3c0;
+  --blank: #dfcb9b;
   --ground: #f1e3c0;
   --text: #1f1a1c;
   --accent: #a92c27;
@@ -258,34 +279,32 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
   --down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 1000' preserveAspectRatio='none'%3E%3Cpath fill='%231f1a1c' transform='matrix(0 1 -1 0 24 0)' d='M709 1L638 2C626 2 619 3 608 4C599 4 588 5 577 5C567 5 559 5 557 6L530 6C494 6 491 6 480 7C471 8 468 8 463 7C456 6 442 6 433 7C426 8 378 7 355 5C338 4 285 4 267 6C235 9 105 9 91 7C85 6 83 5 79 6C72 7 30 6 12 5C3 4 3 4 1 12C-2 24 -0 24 22 24C49 24 59 24 66 23L77 22C80 23 92 23 104 23L131 24C138 24 144 24 152 24C157 23 160 22 165 23C175 24 272 23 289 21L309 20C313 21 326 20 338 20L371 20C382 21 389 21 458 21C480 20 515 21 536 21C571 22 575 22 579 20L592 19C596 19 601 19 604 18L620 18C630 18 633 18 638 17C642 17 649 17 653 17C659 16 663 16 664 15L668 14C673 16 689 17 697 16C705 16 710 16 716 17C722 17 732 17 740 17C748 17 759 18 765 19C774 20 789 20 825 20C889 21 920 21 925 22L936 22C941 21 945 21 956 22L982 22C999 20 1001 19 1000 10C999 1 998 0 976 2C963 2 960 2 953 1C946 0 943 0 932 1L901 1C885 1 879 1 865 2L839 4L804 4L768 4L744 3C736 3 728 2 725 1C720 0 714 -1 709 1z'/%3E%3C/svg%3E");
   --drops: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 36'%3E%3Cg transform='translate(118 8)'%3E%3Cpath fill='%23c9403a' d='M3 .1C2.4 .9 .6 4 .4 4.5C-.7 7.7 .4 10.4 4.1 14.3C5.2 15.4 5.6 15.6 7 16.5L9.8 18C11.1 18.7 13.8 20 14.4 20C15.1 20 15 18.7 13.8 16.3C13.7 16 13.5 15.2 13.5 14.3C13.5 13.2 13.3 12.8 13.1 12.5C12.7 11.9 12.7 11.7 12.7 11.3C12.9 11 12.7 10.4 12.6 9.7L12 8C12 7.7 11.8 7.3 10.3 5.1C8.5 2.7 7.2 1.2 6.3 .9C5.9 .7 5.4 .3 5 .3C4.1 -.1 3.4 -.1 3 .1z'/%3E%3Cpath fill='%231f1a1c' fill-rule='evenodd' d='M3 .1C2.4 .9 .6 4 .4 4.5C-.7 7.7 .4 10.4 4.1 14.3C5.2 15.4 5.6 15.6 7 16.5L9.8 18C11.1 18.7 13.8 20 14.4 20C15.1 20 15 18.7 13.8 16.3C13.7 16 13.5 15.2 13.5 14.3C13.5 13.2 13.3 12.8 13.1 12.5C12.7 11.9 12.7 11.7 12.7 11.3C12.9 11 12.7 10.4 12.6 9.7L12 8C12 7.7 11.8 7.3 10.3 5.1C8.5 2.7 7.2 1.2 6.3 .9C5.9 .7 5.4 .3 5 .3C4.1 -.1 3.4 -.1 3 .1zM5.6 2.9C7.2 4 8.1 4.7 8.7 5.8L9.6 7.5C10.3 8.4 10.3 8.4 10.7 9.5C11.1 11 12.6 14.8 12.7 15.4C13.1 16 12.9 17.1 12.6 17.2L11.5 16.7C10.9 16.1 10 15.6 9.4 15.4C4.6 12.8 3.5 11.7 2.4 8.2C1.7 5.6 1.7 4.9 2.4 3.8C2.8 3.4 3 3.1 3 2.9C3.2 2.5 3.4 2.5 4.3 2.5z'/%3E%3C/g%3E%3Cg transform='translate(352 7)'%3E%3Cpath fill='%23dba443' d='M4.9 .5C3.3 1 2.5 1.8 1.6 3.1C-.5 6 -.5 10.3 1.2 14C2.9 17.4 4.7 20.2 5.3 20C5.5 20 5.9 19.6 6.2 18.9C6.6 18.1 7.5 16.8 8.1 15.5C9.8 13.1 10.3 11.8 11.1 9.6C11.6 7.7 11.6 7 11.1 3.6C10.9 2.7 10.3 1.8 9.6 1.6L8.5 .8C7.4 -.1 6.8 -.3 4.9 .5z'/%3E%3Cpath fill='%231f1a1c' fill-rule='evenodd' d='M4.9 .5C3.3 1 2.5 1.8 1.6 3.1C-.5 6 -.5 10.3 1.2 14C2.9 17.4 4.7 20.2 5.3 20C5.5 20 5.9 19.6 6.2 18.9C6.6 18.1 7.5 16.8 8.1 15.5C9.8 13.1 10.3 11.8 11.1 9.6C11.6 7.7 11.6 7 11.1 3.6C10.9 2.7 10.3 1.8 9.6 1.6L8.5 .8C7.4 -.1 6.8 -.3 4.9 .5zM7.2 2.7C9.6 4.4 10.1 6.2 9 8.6L8.1 11.1L7 14.6C5.9 18.3 5.3 18.9 4.7 17.2L3.8 15.2C1.6 10.7 1.2 9 2.3 6.6L3.4 4.7L4.2 3.8C4.4 3.2 5.7 2.3 6 2.3z'/%3E%3C/g%3E%3Cg transform='matrix(-1 0 0 1 598 8)'%3E%3Cpath fill='%23a9c4c0' d='M3 .1C2.4 .9 .6 4 .4 4.5C-.7 7.7 .4 10.4 4.1 14.3C5.2 15.4 5.6 15.6 7 16.5L9.8 18C11.1 18.7 13.8 20 14.4 20C15.1 20 15 18.7 13.8 16.3C13.7 16 13.5 15.2 13.5 14.3C13.5 13.2 13.3 12.8 13.1 12.5C12.7 11.9 12.7 11.7 12.7 11.3C12.9 11 12.7 10.4 12.6 9.7L12 8C12 7.7 11.8 7.3 10.3 5.1C8.5 2.7 7.2 1.2 6.3 .9C5.9 .7 5.4 .3 5 .3C4.1 -.1 3.4 -.1 3 .1z'/%3E%3Cpath fill='%231f1a1c' fill-rule='evenodd' d='M3 .1C2.4 .9 .6 4 .4 4.5C-.7 7.7 .4 10.4 4.1 14.3C5.2 15.4 5.6 15.6 7 16.5L9.8 18C11.1 18.7 13.8 20 14.4 20C15.1 20 15 18.7 13.8 16.3C13.7 16 13.5 15.2 13.5 14.3C13.5 13.2 13.3 12.8 13.1 12.5C12.7 11.9 12.7 11.7 12.7 11.3C12.9 11 12.7 10.4 12.6 9.7L12 8C12 7.7 11.8 7.3 10.3 5.1C8.5 2.7 7.2 1.2 6.3 .9C5.9 .7 5.4 .3 5 .3C4.1 -.1 3.4 -.1 3 .1zM5.6 2.9C7.2 4 8.1 4.7 8.7 5.8L9.6 7.5C10.3 8.4 10.3 8.4 10.7 9.5C11.1 11 12.6 14.8 12.7 15.4C13.1 16 12.9 17.1 12.6 17.2L11.5 16.7C10.9 16.1 10 15.6 9.4 15.4C4.6 12.8 3.5 11.7 2.4 8.2C1.7 5.6 1.7 4.9 2.4 3.8C2.8 3.4 3 3.1 3 2.9C3.2 2.5 3.4 2.5 4.3 2.5z'/%3E%3C/g%3E%3C/svg%3E");
   color-scheme: light;
-
-  .rider { display: none; }
-  .marseille { display: inline; }
-  body { margin: calc(var(--k) * .8); border: var(--line) solid var(--text); }
-  body::before, body::after { content: ""; z-index: 1; pointer-events: none; }
-  body::before { justify-self: end; width: calc(var(--line) * 2); margin-right: calc(var(--line) * -1); border: 0; background: var(--down) 0 0 / 100% 100%; }
-  body::after { grid-area: 1 / 1 / 2 / 3; align-self: end; height: calc(var(--line) * 2); margin-bottom: calc(var(--line) * -1); background: var(--across) 0 0 / 100% 100%; }
-  main { display: flow-root; padding-top: var(--k); background: var(--field); }
-  main :focus-visible { outline-color: var(--text); }
-  a.deck::before { outline: 1px solid var(--text); }
-  .tool { color: var(--text); }
-  .tool:hover { color: var(--accent); }
-  .card { background: var(--ground); box-shadow: 0 0 0 1px var(--text); }
-  /* The texts stand on paper: red on the green field could not be read */
-  dialog::backdrop { background: color-mix(in srgb, var(--field) 97%, transparent); }
-  .name { padding: 10px 8px 8px 18px; border: var(--line) solid var(--text); background: var(--ground); color: var(--text); }
-  .name button { margin: -3px 0 0; }
-  .info { padding: 12px 18px; border: var(--line) solid var(--text); border-top: 0; background: var(--ground); }
-  @media (max-width: 899px) and (orientation: portrait), (max-width: 639px) {
-    .name { border-width: 0 0 var(--line); padding-left: 22px; }
-    .info { border-top: var(--line) solid var(--text); }
-  }
-  .name button:hover { color: var(--accent); }
-
-  @media (max-width: 899px) {
-    body::before { grid-area: 4 / 1 / 5 / 3; place-self: start stretch; width: auto; height: calc(var(--line) * 2); margin: calc(var(--line) * -1) 0 0; background: var(--across) 0 0 / 100% 100%; }
-    header p { padding-top: 12px; }
-  }
+}
+[data-deck="tarot-de-marseille"] .rider { display: none; }
+[data-deck="tarot-de-marseille"] .marseille { display: inline; }
+[data-deck="tarot-de-marseille"] { position: relative; }
+[data-deck="tarot-de-marseille"]::after { content: ""; position: absolute; z-index: 2; inset: calc(var(--k) * .8); border: var(--line) solid var(--text); box-shadow: 0 0 0 var(--k) var(--ground); pointer-events: none; }
+[data-deck="tarot-de-marseille"] body::before, [data-deck="tarot-de-marseille"] body::after { content: ""; z-index: 1; pointer-events: none; }
+[data-deck="tarot-de-marseille"] body::before { justify-self: end; width: calc(var(--line) * 2); margin-right: calc(var(--line) * -1); border: 0; background: var(--down) 0 0 / 100% 100%; }
+[data-deck="tarot-de-marseille"] body::after { grid-area: 1 / 1 / 2 / 3; align-self: end; height: calc(var(--line) * 2); margin-bottom: calc(var(--line) * -1); background: var(--across) 0 0 / 100% 100%; }
+[data-deck="tarot-de-marseille"] main { background: var(--field); }
+[data-deck="tarot-de-marseille"] main :focus-visible { outline-color: var(--text); }
+[data-deck="tarot-de-marseille"] a.deck::before { outline: 1px solid var(--text); }
+[data-deck="tarot-de-marseille"] .tool { color: var(--text); }
+[data-deck="tarot-de-marseille"] .tool:hover { color: var(--accent); }
+[data-deck="tarot-de-marseille"] .card { background: var(--ground); box-shadow: 0 0 0 1px var(--text); }
+/* The texts stand on paper: red on the green field could not be read */
+[data-deck="tarot-de-marseille"] dialog::backdrop { background: color-mix(in srgb, var(--field) 97%, transparent); }
+[data-deck="tarot-de-marseille"] .name { padding: 10px 8px 8px 18px; border: var(--line) solid var(--text); background: var(--ground); color: var(--text); }
+[data-deck="tarot-de-marseille"] .name button { margin: -3px 0 0; }
+[data-deck="tarot-de-marseille"] .info { padding: 12px 18px; border: var(--line) solid var(--text); border-top: 0; background: var(--ground); }
+@media (max-width: 899px) and (orientation: portrait), (max-width: 639px) {
+  [data-deck="tarot-de-marseille"] .name { border-width: 0 0 var(--line); padding-left: 22px; }
+  [data-deck="tarot-de-marseille"] .info { border-top: var(--line) solid var(--text); }
+}
+[data-deck="tarot-de-marseille"] .name button:hover { color: var(--accent); }
+@media (max-width: 899px) {
+  [data-deck="tarot-de-marseille"] body::before { grid-area: 4 / 1 / 5 / 3; place-self: start stretch; width: auto; height: calc(var(--line) * 2); margin: calc(var(--line) * -1) 0 0; background: var(--across) 0 0 / 100% 100%; }
 }
 .wheel { transform-origin: 32px 27px; animation: turn 14s linear infinite; }
 .off .wheel { animation-play-state: paused; }
@@ -297,27 +316,25 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
 [data-deck="visconti-sforza"] {
   --lift: 0 calc(var(--k) * .9) calc(var(--k) * 1.5) #1a0f00b8;
   --paper: #e8d8b0;
+  --blank: #cdb070;
   --ground: #1f3063;
   --text: #efe6cc;
   --accent: #e8c877;
   --faint: #a3abc6;
   --drops: none;
   --leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 104' fill='none' stroke-linecap='round'%3E%3Cpath fill='%23ad8036' d='M0 0h100v104H0z'/%3E%3Cpath stroke='%23cfa658' stroke-width='1.1' transform='translate(1 1)' d='M-108.3 96.0l100 -104M-106.1 98.1l100 -104M-93.9 109.9l100 -104M-91.7 112.0l100 -104M-8.3 96.0l100 -104M-6.1 98.1l100 -104M6.1 109.9l100 -104M8.3 112.0l100 -104M91.7 96.0l100 -104M93.9 98.1l100 -104M106.1 109.9l100 -104M108.3 112.0l100 -104'/%3E%3Cpath stroke='%237f5820' stroke-width='1.1' d='M-108.3 96.0l100 -104M-106.1 98.1l100 -104M-93.9 109.9l100 -104M-91.7 112.0l100 -104M-8.3 96.0l100 -104M-6.1 98.1l100 -104M6.1 109.9l100 -104M8.3 112.0l100 -104M91.7 96.0l100 -104M93.9 98.1l100 -104M106.1 109.9l100 -104M108.3 112.0l100 -104'/%3E%3Cpath stroke='%23cfa658' stroke-width='4.4' stroke-dasharray='0 10.306' transform='translate(1 1)' d='M-100 104l100 -104M0 104l100 -104M100 104l100 -104'/%3E%3Cpath stroke='%237f5820' stroke-width='4.4' stroke-dasharray='0 10.306' d='M-100 104l100 -104M0 104l100 -104M100 104l100 -104'/%3E%3Cpath stroke='%23ad8036' stroke-width='23.0' d='M-100 0l100 104M0 0l100 104M100 0l100 104'/%3E%3Cpath stroke='%23cfa658' stroke-width='1.1' transform='translate(1 1)' d='M-91.7 -8.0l100 104M-93.9 -5.9l100 104M-106.1 5.9l100 104M-108.3 8.0l100 104M8.3 -8.0l100 104M6.1 -5.9l100 104M-6.1 5.9l100 104M-8.3 8.0l100 104M108.3 -8.0l100 104M106.1 -5.9l100 104M93.9 5.9l100 104M91.7 8.0l100 104'/%3E%3Cpath stroke='%237f5820' stroke-width='1.1' d='M-91.7 -8.0l100 104M-93.9 -5.9l100 104M-106.1 5.9l100 104M-108.3 8.0l100 104M8.3 -8.0l100 104M6.1 -5.9l100 104M-6.1 5.9l100 104M-8.3 8.0l100 104M108.3 -8.0l100 104M106.1 -5.9l100 104M93.9 5.9l100 104M91.7 8.0l100 104'/%3E%3Cpath stroke='%23cfa658' stroke-width='4.4' stroke-dasharray='0 10.306' transform='translate(1 1)' d='M-100 0l100 104M0 0l100 104M100 0l100 104'/%3E%3Cpath stroke='%237f5820' stroke-width='4.4' stroke-dasharray='0 10.306' d='M-100 0l100 104M0 0l100 104M100 0l100 104'/%3E%3Cpath stroke='%23cfa658' stroke-width='1.5' transform='translate(1 1)' d='M53.0 0.0q3.6 3.0 7.0 0.0t6.0 0.0M52.1 2.1q0.4 4.7 4.9 4.9t4.2 4.2M50.0 3.0q-3.0 3.6 0.0 7.0t0.0 6.0M47.9 2.1q-4.7 0.4 -4.9 4.9t-4.2 4.2M47.0 0.0q-3.6 -3.0 -7.0 0.0t-6.0 0.0M47.9 -2.1q-0.4 -4.7 -4.9 -4.9t-4.2 -4.2M50.0 -3.0q3.0 -3.6 -0.0 -7.0t-0.0 -6.0M52.1 -2.1q4.7 -0.4 4.9 -4.9t4.2 -4.2M53.0 104.0q3.6 3.0 7.0 0.0t6.0 0.0M52.1 106.1q0.4 4.7 4.9 4.9t4.2 4.2M50.0 107.0q-3.0 3.6 0.0 7.0t0.0 6.0M47.9 106.1q-4.7 0.4 -4.9 4.9t-4.2 4.2M47.0 104.0q-3.6 -3.0 -7.0 0.0t-6.0 0.0M47.9 101.9q-0.4 -4.7 -4.9 -4.9t-4.2 -4.2M50.0 101.0q3.0 -3.6 -0.0 -7.0t-0.0 -6.0M52.1 101.9q4.7 -0.4 4.9 -4.9t4.2 -4.2M3.0 52.0q3.6 3.0 7.0 0.0t6.0 0.0M2.1 54.1q0.4 4.7 4.9 4.9t4.2 4.2M0.0 55.0q-3.0 3.6 0.0 7.0t0.0 6.0M-2.1 54.1q-4.7 0.4 -4.9 4.9t-4.2 4.2M-3.0 52.0q-3.6 -3.0 -7.0 0.0t-6.0 0.0M-2.1 49.9q-0.4 -4.7 -4.9 -4.9t-4.2 -4.2M-0.0 49.0q3.0 -3.6 -0.0 -7.0t-0.0 -6.0M2.1 49.9q4.7 -0.4 4.9 -4.9t4.2 -4.2M103.0 52.0q3.6 3.0 7.0 0.0t6.0 0.0M102.1 54.1q0.4 4.7 4.9 4.9t4.2 4.2M100.0 55.0q-3.0 3.6 0.0 7.0t0.0 6.0M97.9 54.1q-4.7 0.4 -4.9 4.9t-4.2 4.2M97.0 52.0q-3.6 -3.0 -7.0 0.0t-6.0 0.0M97.9 49.9q-0.4 -4.7 -4.9 -4.9t-4.2 -4.2M100.0 49.0q3.0 -3.6 -0.0 -7.0t-0.0 -6.0M102.1 49.9q4.7 -0.4 4.9 -4.9t4.2 -4.2'/%3E%3Cpath stroke='%237f5820' stroke-width='1.5' d='M53.0 0.0q3.6 3.0 7.0 0.0t6.0 0.0M52.1 2.1q0.4 4.7 4.9 4.9t4.2 4.2M50.0 3.0q-3.0 3.6 0.0 7.0t0.0 6.0M47.9 2.1q-4.7 0.4 -4.9 4.9t-4.2 4.2M47.0 0.0q-3.6 -3.0 -7.0 0.0t-6.0 0.0M47.9 -2.1q-0.4 -4.7 -4.9 -4.9t-4.2 -4.2M50.0 -3.0q3.0 -3.6 -0.0 -7.0t-0.0 -6.0M52.1 -2.1q4.7 -0.4 4.9 -4.9t4.2 -4.2M53.0 104.0q3.6 3.0 7.0 0.0t6.0 0.0M52.1 106.1q0.4 4.7 4.9 4.9t4.2 4.2M50.0 107.0q-3.0 3.6 0.0 7.0t0.0 6.0M47.9 106.1q-4.7 0.4 -4.9 4.9t-4.2 4.2M47.0 104.0q-3.6 -3.0 -7.0 0.0t-6.0 0.0M47.9 101.9q-0.4 -4.7 -4.9 -4.9t-4.2 -4.2M50.0 101.0q3.0 -3.6 -0.0 -7.0t-0.0 -6.0M52.1 101.9q4.7 -0.4 4.9 -4.9t4.2 -4.2M3.0 52.0q3.6 3.0 7.0 0.0t6.0 0.0M2.1 54.1q0.4 4.7 4.9 4.9t4.2 4.2M0.0 55.0q-3.0 3.6 0.0 7.0t0.0 6.0M-2.1 54.1q-4.7 0.4 -4.9 4.9t-4.2 4.2M-3.0 52.0q-3.6 -3.0 -7.0 0.0t-6.0 0.0M-2.1 49.9q-0.4 -4.7 -4.9 -4.9t-4.2 -4.2M-0.0 49.0q3.0 -3.6 -0.0 -7.0t-0.0 -6.0M2.1 49.9q4.7 -0.4 4.9 -4.9t4.2 -4.2M103.0 52.0q3.6 3.0 7.0 0.0t6.0 0.0M102.1 54.1q0.4 4.7 4.9 4.9t4.2 4.2M100.0 55.0q-3.0 3.6 0.0 7.0t0.0 6.0M97.9 54.1q-4.7 0.4 -4.9 4.9t-4.2 4.2M97.0 52.0q-3.6 -3.0 -7.0 0.0t-6.0 0.0M97.9 49.9q-0.4 -4.7 -4.9 -4.9t-4.2 -4.2M100.0 49.0q3.0 -3.6 -0.0 -7.0t-0.0 -6.0M102.1 49.9q4.7 -0.4 4.9 -4.9t4.2 -4.2'/%3E%3C/svg%3E");
-
-  .rider { display: none; }
-  .visconti { display: inline; }
-  body::before { content: none; }
-  h1 svg { color: var(--accent); }
-  main {
-    display: flow-root;
-    margin: 0 var(--k) var(--k) 0;
-    padding-top: calc(var(--k) * .5);
-    border: calc(var(--k) * .22) solid var(--text);
-    background: radial-gradient(ellipse at 50% 40%, transparent 30%, #2a1c1299), var(--leaf) 50% 0 / calc(var(--k) * 4.5) auto;
-  }
-  main :focus-visible { outline-color: var(--ground); }
-
-  @media (max-width: 899px) { main { margin: 0 8px 8px; } }
+}
+[data-deck="visconti-sforza"] .rider { display: none; }
+[data-deck="visconti-sforza"] .visconti { display: inline; }
+[data-deck="visconti-sforza"] body::before { content: none; }
+[data-deck="visconti-sforza"] h1 svg { color: var(--accent); }
+[data-deck="visconti-sforza"] main {
+  background: radial-gradient(ellipse at 50% 40%, transparent 30%, #2a1c1299), var(--leaf) 50% 0 / calc(var(--k) * 4.5) auto;
+}
+[data-deck="visconti-sforza"] body::after { content: ""; grid-area: main; z-index: 1; margin: 0 var(--k) var(--k) 0; border: calc(var(--k) * .22) solid var(--text); box-shadow: 0 0 0 var(--k) var(--ground); clip-path: inset(0 calc(var(--k) * -1) calc(var(--k) * -1) 0); pointer-events: none; }
+[data-deck="visconti-sforza"] main :focus-visible { outline-color: var(--ground); }
+@media (max-width: 899px) {
+  [data-deck="visconti-sforza"] body::after { margin: 0 8px 8px; clip-path: inset(0 -8px -8px); }
 }
 .glass { transform-origin: 30px 30px; transition: transform .7s; }
 .off .glass { transform: rotate(90deg); }
@@ -332,6 +349,7 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
 [data-deck="sola-busca"] {
   --lift: 0 calc(var(--k) * .9) calc(var(--k) * 1.4) #33201aa0;
   --paper: #f3dfb8;
+  --blank: #e2c895;
   --ground: #8da5cb;
   --text: #33201a;
   --accent: #6b1a20;
@@ -345,49 +363,43 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
   --foot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 295.556 184.444'%3E%3Cg transform='matrix(1 0 0 -1 0 184.444)'%3E%3Cpath fill='%23ffe6c2' d='M120 7c-34 1-70 1-81 2-36 0-37 25-1 50 15 11 15 11 15 42 0 26 0 31-4 39-11 22-3 33 24 33 127 0 164-2 171-12 7-9 7-9-1-19-11-14-12-88-1-104 4-6 6-11 5-12-16-25 1-22-127-19z'/%3E%3Cpath fill='%23d8b698' d='M110 7c-38 1-71 2-72 3-3 3 4 4 41 5 41 1 57 4 57 11 0 4 3 4 9-3 6-6 13-7 53-5 24 1 29 1 34 3 7 3 10-1 6-9-6-9 4-8-128-5zm-4 35c-1 0-2 3-2 5 0 4 1 4 27 8 6 1 10 3 9 4-2 6-4 8-15 9-13 0-22 5-25 14l-6 10c-4 4-4 14-3 44 0 8 0 8 13 8 12 0 12 0 11-24-1-13-2-25-3-28-3-12 39-22 48-11 3 4 18 5 22 1 2-3 17-3 40-1 14 2 14 2 14-12 0-14-2-16-14-17-39-2-47-4-50-8-3-4-4-4-9-2-3 1-10 2-16 2-26-3-40-4-41-2zM234 142c2 11 2 11-12 12-8 0-39 0-69 2l-70 2c-20 0-31 3-33 9-2 7-2 7 37 4 19-1 39-2 44-1 12 3 56 1 60-2 2-2 3-2 4 0 1 4 7 4 7-1 0-2 1-3 2-1 1 3 14 4 17 1 1-1 5-1 10-1 15 2 22-11 13-23-10-14-12-14-10-1z'/%3E%3Cpath fill='%23ac886f' d='M15 18c-4 8-4 8 1 18 5 10 8 9 8-3 0-7 5-17 9-17 1 0 3-2 3-4 0-8-17-4-21 6zM31 44c-7 4-7 4 7 15 15 11 15 11 15 42 0 26 0 31-4 39-5 10-6 13-2 13 1 0 2-1 2-3 0-5 12-10 19-8 21 8 34 0 28-19-3-8-2-24 2-27 1 0 4-4 5-8 4-10 11-14 25-15 17-2 29-18 16-21l-37-5-26-4c-14-4-41-3-50 1zm200 2c-2 2-8 3-23 3-18 0-21 1-21 3 0 3 3 4 11 4 16 0 31 3 33 6 3 5 4 3 5-9 1-11 0-13-5-7zM192 162c-4 1-7 3-7 5-1 7 51 6 56-1 3-6-16-8-26-3-3 2-5 1-6 0-1-3-6-3-17-1zM72 167c-3 0-6 2-7 3-1 4 78 5 80 1 4-6-45-9-73-4z'/%3E%3Cpath fill='%2333201a' d='M124 1c0 1-17 1-37 2-54 2-60 3-69 11-12 12-6 25 18 44 15 11 15 11 15 5-1-8 8-11 10-3 1 6 7 8 12 5l13-4c5-1 11-3 14-5 4-2 5-2 8 0 2 2 4 2 7 0 2-3 3-3 2 0 0 2 3 3 10 4 12 0 13 4 2 4-4 0-7 1-6 2 1 2 95 2 102 0 10-3 9 61-1 65-4 1-6 3-5 4 1 3-25 5-56 4-63-1-56-1-56-7 0-3-2-5-3-5-2 0-3 1-2 4 2 7-27 7-30-1-2-4-2-4-2 0-1 4-3 6-6 6-3 0-4-3-4-26 0-18-1-27-3-33-3-7-4-5-2 24 1 30 1 31-5 39-6 8-6 10-4 19 2 6 2 12 2 12-6 9 126 10 171 1 2 0 7 0 11-1 9 0 26-14 26-21 0-3-4-9-7-13-7-8-7-8-7-44 0-23 0-37-2-40-2-4-2-6 6-13 7-8 8-9 7-19-1-19-3-20-71-20h-58zm4 16c3 1 7 0 9-1 2-3 3-3 3 0 0 2-2 5-3 6-2 2-4 6-3 9 0 5 0 5 2 1 12-17 9-17 60-16 46 1 46 1 45 8-3 14-7 18-20 18l-67 2c-2 1-15 0-29-2l-61-3c-33 0-35 0-37-5-4-8 6-17 20-19 13-1 73 0 81 2zM67 48c0 1 1 4 3 5 3 3 3 3 2-1-1-2 0-3 6-3 12 0 12 3 2 9-10 5-10 5-15-1-4-6-6-6-16-6-13 1-21-1-16-4 5-3 34-2 34 1zM184 62c-7 1-13-2-7-4 2-1 5-1 7 1 3 2 3 2 0 3zm25-2c2 2 1 2-7 2-7 0-9 0-6-2 1-1 4-2 6-2l7 2zm33 90c0 11-7 14-35 13-79-3-128-2-135 1-15 6-23 3-23-8 0-11 0-11 100-11 93 0 93 0 93 5z'/%3E%3C/g%3E%3C/svg%3E");
   --sky: linear-gradient(#8da5cb, #f8ebd2 82%);
   color-scheme: light;
-
-  .rider { display: none; }
-  .sola { display: inline; }
-  &::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    will-change: transform;                   /* painted once, not on every step of a scroll */
-    background: var(--land) repeat-x 0 100% / calc(var(--k) * 20) auto, var(--clouds) no-repeat 100% calc(var(--top) + var(--k) * 13.6) / calc(var(--k) * 95) auto, var(--sky);
-  }
-  body::before { content: none; }
-  .card { background: #f3dfb8; box-shadow: 0 calc(var(--k) * .3) calc(var(--k) * .6) #33201a80; }
-  dialog::backdrop { background: linear-gradient(#8da5cb, #f8ebd2 82%); }
-
-  a.deck[aria-current]::before { box-shadow: 0 0 0 2px #f3dfb8, 0 0 0 4px var(--text); }
-
-  @media (min-width: 900px) {
-    /* the tree fills what the list of four decks leaves free above the horizon */
-    &::before {
-      --tall: calc(100vh - var(--k) * 13 - 92px - clamp(204px, 15.6vw, 276px));
-      background: var(--land) repeat-x 0 100% / calc(var(--k) * 20) auto,
+}
+[data-deck="sola-busca"] .rider { display: none; }
+[data-deck="sola-busca"] .sola { display: inline; }
+[data-deck="sola-busca"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  will-change: transform;
+  /* painted once, not on every step of a scroll */
+  background: var(--land) repeat-x 0 100% / calc(var(--k) * 20) auto, var(--clouds) no-repeat 100% calc(var(--top) + var(--k) * 13.6) / calc(var(--k) * 95) auto, var(--sky);
+}
+[data-deck="sola-busca"] body::before { content: none; }
+[data-deck="sola-busca"] .card { background: #f3dfb8; box-shadow: 0 calc(var(--k) * .3) calc(var(--k) * .6) #33201a80; }
+[data-deck="sola-busca"] dialog::backdrop { background: linear-gradient(#8da5cb, #f8ebd2 82%); }
+[data-deck="sola-busca"] a.deck[aria-current]::before { box-shadow: 0 0 0 2px #f3dfb8, 0 0 0 4px var(--text); }
+@media (min-width: 900px) {
+  /* the tree fills what the list of four decks leaves free above the horizon */
+  [data-deck="sola-busca"]::before {
+    --tall: calc(100vh - var(--k) * 13 - 92px - clamp(204px, 15.6vw, 276px));
+    background: var(--land) repeat-x 0 100% / calc(var(--k) * 20) auto,
         var(--tree) no-repeat left calc(var(--k) * 2) bottom calc(var(--k) * 4.5) / auto clamp(0px, var(--tall), calc(var(--k) * 24)),
         var(--clouds) no-repeat 100% calc(var(--top) + var(--k) * 13.6) / calc(var(--k) * 95) auto, var(--sky);
-    }
-    body { --side: clamp(250px, 17.8vw, 336px); }
-    h1 { padding: calc(var(--k) * 1.2) calc(var(--k) * 2 + 16px) calc(var(--k) * .4) 24px; }
-    header { padding-left: calc(var(--k) * 3.2); }
-    body::before {
-      content: "";
-      position: sticky;
-      top: 0;
-      z-index: 1;
-      place-self: start end;
-      width: calc(var(--k) * 3.7);
-      height: 100vh;
-      margin-right: calc(var(--k) * -1.85);
-      border: 0;
-      pointer-events: none;
-      background: var(--capital) no-repeat 0 0 / 100% auto, var(--foot) no-repeat 0 100% / 100% auto, var(--shaft) repeat-y 50% calc(var(--k) * 2.2) / calc(var(--k) * 2.584) auto;
-    }
   }
-  @media (max-width: 899px) { h1 svg { max-width: 190px; } }
+  [data-deck="sola-busca"] body::before {
+    content: "";
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    place-self: start end;
+    width: calc(var(--k) * 3.7);
+    height: 100vh;
+    margin-right: calc(var(--k) * -1.85);
+    border: 0;
+    pointer-events: none;
+    background: var(--capital) no-repeat 0 0 / 100% auto, var(--foot) no-repeat 0 100% / 100% auto, var(--shaft) repeat-y 50% calc(var(--k) * 2.2) / calc(var(--k) * 2.584) auto;
+  }
 }
 .flame { transform-origin: 30px 29px; animation: flicker 1.3s ease-in-out infinite alternate; }
 @keyframes flicker { 30% { transform: scale(.95, 1.07) skewX(-3deg); } 65% { transform: scale(1.04, .94) skewX(2deg); } to { transform: scale(.98, 1.03) skewX(4deg); } }
@@ -395,35 +407,30 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
 /* ---------- Search: all decks on one page ----------
    It belongs to no deck, so it has the colours of the logo, which are the ones at the top of these styles */
 .finder, #leave, #results { display: none; }
-[data-deck="search"] {
-  --bar: 96px;
-  :is(nav, main, .note, header > p, .tools) { display: none; }
-  body { grid-template: "title" var(--bar) "found" auto / minmax(0, 1fr); min-height: 100vh; align-content: start; }
-  body::before { content: none; }
-  /* The title and the bar lie over the whole page, so that they stay at the top while it scrolls */
-  h1 { grid-area: 1 / 1 / 3 / 2; place-self: start; position: sticky; top: 0; z-index: 3; display: grid; align-items: center; width: var(--side); height: var(--bar); }
-  header { grid-area: 1 / 1 / 3 / 2; align-self: start; position: sticky; top: 0; z-index: 2; display: flex; height: var(--bar); padding: 0 32px 0 calc(var(--side) + 12px); background: var(--ground); }
-  .finder { display: flex; align-items: center; flex: 1; min-width: 0; gap: 20px; }
-  #field { flex: 0 1 460px; min-width: 0; height: 48px; padding: 0 14px; border: 0; border-bottom: 2px solid var(--accent); border-radius: 0; background: color-mix(in srgb, var(--text) 10%, var(--ground)); color: var(--text); font: inherit; font-size: max(20px, 1em); appearance: none; }
-  #field::placeholder { color: var(--text); opacity: .75; }
-  #field:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
-  .finder p { grid-area: auto; margin: 0; padding: 0; white-space: nowrap; }
-  .told { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  #leave { flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 4px; color: var(--accent); }
-  #leave svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
-  #leave:hover { color: var(--text); }
-
-  #results { grid-area: found; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 34px 44px; align-content: start; padding: 12px 32px 48px; }
-  @media (max-width: 899px) {
-    --bar: 84px;
-    body { grid-template: "title" auto "bar" var(--bar) "found" auto / minmax(0, 1fr); }
-    h1 { grid-area: title; position: static; display: block; width: auto; height: auto; padding: 16px 22px 4px; }
-    header { grid-area: 2 / 1 / 4 / 2; gap: 14px; padding: 0 22px; }
-    .finder { display: grid; gap: 2px; }
-    #field { height: 46px; width: 100%; }
-    .count { font-size: 16px; line-height: 1.2; }
-    #results { gap: 26px 32px; padding: 10px 22px 40px; }
-  }
+[data-deck="search"] :is(nav, main, .note, header > p, .tools) { display: none; }
+[data-deck="search"] body { grid-template: "title" var(--bar) "found" auto / minmax(0, 1fr); min-height: 100vh; align-content: start; }
+[data-deck="search"] body::before { content: none; }
+/* The title and the bar lie over the whole page, so that they stay at the top while it scrolls */
+[data-deck="search"] h1 { grid-area: 1 / 1 / 3 / 2; place-self: start; position: sticky; top: 0; z-index: 3; display: grid; align-items: center; width: var(--side); height: var(--bar); }
+[data-deck="search"] header { grid-area: 1 / 1 / 3 / 2; align-self: start; position: sticky; top: 0; z-index: 2; display: flex; height: var(--bar); padding: 0 32px 0 calc(var(--side) + var(--k) * 3); background: var(--ground); }
+[data-deck="search"] .finder { display: flex; align-items: center; flex: 1; min-width: 0; gap: 20px; }
+[data-deck="search"] #field { flex: 0 1 460px; min-width: 0; height: 48px; padding: 0 14px; border: 0; border-bottom: 2px solid var(--accent); border-radius: 0; background: color-mix(in srgb, var(--text) 10%, var(--ground)); color: var(--text); font: inherit; font-size: max(20px, 1em); appearance: none; }
+[data-deck="search"] #field::placeholder { color: var(--text); opacity: .75; }
+[data-deck="search"] #field:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+[data-deck="search"] .finder p { grid-area: auto; margin: 0; padding: 0; white-space: nowrap; }
+[data-deck="search"] .told { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-deck="search"] #leave { flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 4px; color: var(--accent); }
+[data-deck="search"] #leave svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+[data-deck="search"] #leave:hover { color: var(--text); }
+[data-deck="search"] #results { grid-area: found; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 34px 44px; align-content: start; padding: 12px 32px 48px; }
+@media (max-width: 899px) {
+  [data-deck="search"] body { grid-template: "title" var(--bar) "bar" var(--bar) "found" auto / minmax(0, 1fr); }
+  [data-deck="search"] h1 { grid-area: title; position: static; display: block; place-self: center start; width: auto; height: auto; padding: 0 22px; }
+  [data-deck="search"] header { grid-area: 2 / 1 / 4 / 2; gap: 14px; padding: 0 22px; }
+  [data-deck="search"] .finder { display: grid; gap: 2px; }
+  [data-deck="search"] #field { height: 46px; width: 100%; }
+  [data-deck="search"] .count { font-size: 16px; line-height: 1.2; }
+  [data-deck="search"] #results { gap: 26px 32px; padding: 10px 22px 40px; }
 }
 #nothing { grid-column: 1 / -1; margin: 1em 0; overflow-wrap: anywhere; }
 #nothing:empty { display: none; }
@@ -453,12 +460,30 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
   .hit:hover span { translate: 0 var(--room); }
 }
 /* The edge of an enlarged card has the colour of its own deck */
-.of-tarot-de-marseille { --paper: #f1e3c0; }
-.of-visconti-sforza { --paper: #e8d8b0; }
-.of-sola-busca { --paper: #f3dfb8; }
+.of-tarot-de-marseille { --paper: #f1e3c0; --blank: #dfcb9b; }
+.of-visconti-sforza { --paper: #e8d8b0; --blank: #cdb070; }
+.of-sola-busca { --paper: #f3dfb8; --blank: #e2c895; }
 
 /* Changing decks: one look fades into the other */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
+/* Another deck runs down over the page like wet paint. The drips are cut out in pour() */
+  ::view-transition { pointer-events: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: stay .9s; mix-blend-mode: normal; }
+  ::view-transition-new(root) { clip-path: inset(0 0 100%); }
+  @keyframes stay { to { opacity: 1; } }
+
+/* ---------- Older phones, such as an iPhone 7 or 8 ---------- */
+@supports not (overflow: clip) { main { overflow: hidden; } }
+@supports not (width: 1cqw) {
+  .flyer { --thick: 0px; }
+  .edge { display: none; }
+  .four { --room: 14px; }
+}
+@supports not (color: color-mix(in srgb, red, blue)) {
+  body::before { border-right: 1px solid var(--faint); }
+  dialog::backdrop { background: var(--ground); }
+  [data-deck="tarot-de-marseille"] dialog::backdrop { background: var(--field); }
+  [data-deck="search"] #field { background: #352b33; }
+}
 </style>
 </head>
 <body>
@@ -578,7 +603,14 @@ const SUITS = ['Wands', 'Cups', 'Swords', 'Pentacles'];
 const CARDS = [...MAJOR, ...SUITS.flatMap(s => RANKS.map(r => `${r} of ${s}`))];
 const cardAt = (i, from) => CARDS[from.older && (i === 8 || i === 11) ? 19 - i : i];
 let deck = DECKS[0];
-const fileOf = (name, from = deck) => `${ASSETS}${from.folder}/${name.toLowerCase().replaceAll(' ', '-')}.svg`;
+let small = 'avif';                          // the pictures of all small cards. Only the enlarged card is an SVG
+const fileOf = (name, from = deck, type = small) => `${ASSETS}${from.folder}/${name.toLowerCase().replaceAll(' ', '-')}.${type}`;
+/* Older browsers, such as the one of an iPhone 7, cannot show AVIF. They get WebP, also for the cards that are on the page already */
+const ready = Object.assign(new Image(), { src: 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAABAAAAAQAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAL21kYXQSAAoIGAR9ogIaDQgyGRrHh4XhzDDDAoRAAJA2IJvX7HJLQUbNqSA=' }).decode().catch(() => {
+  small = 'webp';
+  for (const img of document.querySelectorAll('img[src$=".avif"]')) img.src = img.src.replace(/avif$/, small);
+  for (const el of document.querySelectorAll('[style*=".avif"]')) el.setAttribute('style', el.getAttribute('style').replace(/\.avif/g, '.webp'));
+});
 
 /* ===== Card rows ===== */
 const main = document.querySelector('main'), viewer = document.querySelector('dialog'), toggle = document.querySelector('#toggle'), reveal = document.querySelector('#reveal');
@@ -624,20 +656,25 @@ function layout() {
 const rowTop = r => top0 + r * ROW * k - scroll;
 const inView = cell => cell.x > 0 && cell.x + pitch < width && rowTop(cell.row.r) > -k && rowTop(cell.row.r) + 13 * k < height;
 
-/* Fronts load one by one, visible rows first; a card under the cursor jumps the queue */
+/* Fronts load four at a time, visible rows first; a card under the cursor jumps the queue */
 function loadFront(cell) {
   if (!cell.front.src) cell.front.src = fileOf(cell.name);
   return cell.front.decode().catch(() => {});
 }
+let melted = Promise.resolve();               // pictures wait until the page has changed, so that it stays smooth
+const fourAtOnce = work => Promise.all([1, 2, 3, 4].map(work));
 async function loadAll() {
+  await ready;
   const queue = new Set(cells);
-  while (queue.size) {
+  await fourAtOnce(async () => { while (queue.size) {
     while (searching) await new Promise(done => setTimeout(done, 300));
+    await melted;
     const next = [...queue].find(inView) ?? queue.values().next().value;
+    if (!next) return;
     queue.delete(next);
     await loadFront(next);
     await new Promise(requestAnimationFrame);
-  }
+  } });
   for (const name of ['meanings', deck.folder]) loadInfo(name);  // so that the texts are ready at the first click
 }
 
@@ -689,7 +726,7 @@ function shuffleOpen(dt) {
 /* Turns slowly on a heavy spring, as if by an unseen hand */
 function flip(cell, dt) {
   if ((cell.wait -= dt) > 0) return;
-  if (cell.open && !(cell.front.src && cell.front.complete)) return;       // never turn over a card whose picture is still loading
+  cell.card.classList.toggle('waiting', cell.open && !(cell.front.src && cell.front.complete));      // its picture is still on the way
   const goal = cell.open ? 180 : 0;
   if (cell.angle === goal && !cell.spin) { if (!cell.open) turning.delete(cell); return; }
   for (let left = dt; left > 0; left -= .02) {                 // small steps keep the spring stable on slow frames
@@ -714,7 +751,7 @@ function frame(now) {
   scroll = scrollY;
   height = innerHeight;
   clock += step;
-  const near = viewer.open ? null : nearSpot();
+  const near = viewer.open || away ? null : nearSpot();
   bringForward(near?.row && !drag ? cellAt(near.row, spot.x) : null);
 
   for (const row of rows) {
@@ -759,6 +796,16 @@ function setPlaying(on) {
 toggle.onclick = () => setPlaying(!playing);
 
 let wave = false;                             // all cards turn in a wave from left to right
+/* New cards come in face down, so nobody has to wait for their pictures */
+function faceDown() {
+  setAllOpen(false);
+  turning.clear();
+  for (const cell of cells) {
+    Object.assign(cell, { open: false, random: 0, angle: 0, spin: 0, wait: 0 });
+    cell.card.classList.remove('up', 'moving', 'waiting');
+    cell.card.style.transform = '';
+  }
+}
 function setAllOpen(on) {
   allOpen = on;
   document.body.classList.toggle('all', on);
@@ -985,12 +1032,20 @@ async function fill(cell) {
   turnOver(0, false);
   document.querySelector('#name').textContent = wordsFor(cell)[0];
   big.alt = cell.card.ariaLabel;
-  big.src = fileOf(cell.name, deck);
+  big.src = fileOf(cell.name, deck);                            // the small picture is there at once and moves smoothly
   flyer.querySelector('.reverse').src = fileOf('card-back', deck);
   fillInfo(cell);
   const files = ['meanings', deck.folder];
   if (!files.every(name => INFO[name])) Promise.all(files.map(loadInfo)).then(() => { if (source === cell && cell.deck === deck) { fillInfo(cell); tellSide(); } });
   await big.decode().catch(() => {});
+  sharpen(cell);
+}
+/* When the enlarged card has landed, its SVG takes the place of the small picture */
+async function sharpen(cell) {
+  const sides = [[big, cell.name], [flyer.querySelector('.reverse'), 'card-back']].map(([img, name]) => [img, Object.assign(new Image(), { src: fileOf(name, cell.deck, 'svg') })]);
+  const good = await Promise.all(sides.map(([, svg]) => svg.decode().then(() => true, () => false)));
+  while (source === cell && (!viewer.open || viewer.classList.contains('flying'))) await new Promise(requestAnimationFrame);
+  if (source === cell) sides.forEach(([img, svg], i) => { if (good[i]) img.src = svg.src; });
 }
 /* The same card of another deck takes its place. The view stays open */
 async function swap(cell) {
@@ -1029,6 +1084,8 @@ function putBack() {
   if (calm || viewer.classList.contains('closing')) return viewer.close();
   toTop();
   viewer.classList.add('closing', 'flying');
+  big.src = fileOf(source.name, source.deck);
+  flyer.querySelector('.reverse').src = fileOf('card-back', source.deck);
   for (const el of [caption, about]) el.animate({ opacity: 0 }, { duration: 120, fill: 'forwards' });
   flyer.animate([{}, place()], { duration: 380, easing: 'cubic-bezier(.4, 0, .3, 1)' }).onfinish = () => viewer.close();
 }
@@ -1182,21 +1239,28 @@ const searchInAddress = () => {
 const wanted = new Map();
 let loading = false;
 const watcher = new IntersectionObserver(seen => {
-  for (const { target, isIntersecting } of seen) isIntersecting ? wanted.set(target, true) : wanted.delete(target);
+  for (const { target, isIntersecting } of seen) {
+    target.classList.toggle('waiting', isIntersecting);
+    if (isIntersecting) wanted.set(target, true); else wanted.delete(target);
+  }
   loadWanted();
 }, { rootMargin: '500px 0px' });
 async function loadWanted() {
   if (loading) return;
   loading = true;
-  while (searching && wanted.size) {
+  await ready;
+  await fourAtOnce(async () => { while (searching && wanted.size) {
+    await melted;
+    if (!wanted.size) return;
     const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
     const card = [...wanted.keys()].find(onScreen) ?? wanted.keys().next().value, hit = groups.flatMap(g => g.hits).find(hit => hit.card === card);
     wanted.delete(card);
     watcher.unobserve(card);
     const img = Object.assign(new Image(), { alt: '', draggable: false, src: fileOf(hit.name, hit.deck) });
     if (await img.decode().then(() => true, () => false)) { card.append(img); card.style.backgroundImage = ''; }
+    card.classList.remove('waiting');
     await new Promise(requestAnimationFrame);
-  }
+  } });
   loading = false;
 }
 
@@ -1246,7 +1310,7 @@ results.onclick = e => {
 const note = document.querySelector('.note'), pageTitle = document.title;
 const deckList = document.querySelector('nav ul');
 deckList.innerHTML = DECKS.map(d => {
-  const label = `<span>${d.name}<small>${d.about ?? 'Coming soon'}</small></span>`;
+  const label = `<span>${d.name}<small>${d.about?.replace(/, .*/, '<span class="tally">$&</span>') ?? 'Coming soon'}</small></span>`;
   return `<li>${d.about ? `<a class="deck" href="#${d.folder}" style="--back: url('${fileOf('card-back', d)}')">${label}</a>` : `<div class="deck">${label}</div>`}</li>`;
 }).join('');
 
@@ -1272,9 +1336,48 @@ function chooseDeck(next) {
   deckList.querySelector('[aria-current]')?.removeAttribute('aria-current');
   link.setAttribute('aria-current', 'page');
   layout();
-  deckList.scrollLeft = link.offsetLeft - deckList.offsetLeft - (deckList.clientWidth - link.offsetWidth) / 2;   // phones: keep it in view
 }
-addEventListener('hashchange', () => {
+/* The cards leave to the side their row moves to. After the page has changed, the new ones come in from the other side and move on */
+let gone = false, away = false, moved = Promise.resolve();         // away: until the cards have arrived, none of them turns
+function slideCards(leave, time = leave ? 320 : 620) {
+  if (calm || leave === gone) return moved;
+  gone = leave;
+  if (leave) away = true;
+  const far = side => side * (side > 0 ? width + 2 * pitch : PER_ROW * pitch);      // on a phone, a row reaches far beyond the right edge
+  return moved = Promise.all(rows.map((row, i) => {
+    const from = row.slide?.playState === 'running' ? getComputedStyle(row.strip).translate : '0px';
+    row.slide?.cancel();
+    row.slide = row.strip.animate({ translate: leave ? [from, `${far(row.dir)}px`] : [`${far(-row.dir)}px`, '0px'] },
+      { duration: time, delay: time ? i * 30 : 0, fill: 'both', easing: leave ? 'cubic-bezier(.5, 0, .9, .6)' : 'cubic-bezier(.12, .7, .3, 1)' });
+    return row.slide.finished.catch(() => {});                  // stopped by the next one
+  })).then(() => { if (!gone) away = false; });
+}
+/* The new cards wait for their backs, but not for long */
+const enterCards = () => Promise.race([cells[0].back.decode().catch(() => {}), new Promise(done => setTimeout(done, 1500))]).then(() => { if (!searching) return slideCards(false); });
+
+/* The new page is cut into drips that run down, each at its own length. They are not a picture, because a picture is not ready in the first moment, and the whole page would flash up */
+function pour() {
+  const w = innerWidth, h = innerHeight, drips = [], frames = [];
+  for (let x = -30 * Math.random(); x < w;) {
+    const wide = 24 + Math.random() * 46, gap = 16 + Math.random() * 28;
+    drips.push({ x, wide, gap, long: .06 + Math.random() ** 2 * .55 });
+    x += wide + gap;
+  }
+  const bow = (x, y, wide, down) => [1, .75, .5, .25, 0].map(a => [x + wide / 2 * (1 - Math.cos(Math.PI * (1 - a))), y + down * wide / 2 * Math.sin(Math.PI * a)]);
+  for (let i = 0; i <= 12; i++) {
+    const t = i / 12, edge = (h + 200) * t * t * (3 - 2 * t) - 100, run = h * Math.sin(Math.PI * t);
+    const points = drips.flatMap(d => [[d.x, edge], ...bow(d.x, edge + d.long * run, d.wide, 1), [d.x + d.wide, edge], ...bow(d.x + d.wide, edge, d.gap, -1)]);
+    frames.push(`polygon(${[[0, -200], [0, edge], ...points, [w, edge], [w, -200]].map(([x, y]) => `${(clamp(x, 0, w) / w * 100).toFixed(2)}% ${(y / h * 100).toFixed(2)}%`).join()})`);
+  }
+  return document.documentElement.animate({ clipPath: frames }, { duration: 900, fill: 'both', pseudoElement: '::view-transition-new(root)' });
+}
+
+let visit = 0;
+addEventListener('hashchange', async () => {
+  const turn = ++visit;
+  if (searching) slideCards(true, 0);                           // the rows are not on the page now
+  else if (!viewer.open) await slideCards(true);
+  if (turn !== visit) return;                                   // another deck was chosen in the meantime
   const change = async () => {
     const text = searchInAddress();
     if (text !== null) {
@@ -1283,14 +1386,22 @@ addEventListener('hashchange', () => {
     }
     if (searching) {
       closeSearch();
+      faceDown();
       chooseDeck(deckInAddress());
       return scrollTo(0, scrolled);
     }
     const name = source?.name, before = deck;
+    if (!viewer.open) faceDown();
     chooseDeck(deckInAddress());
     if (source && deck !== before) await swap(cells.find(cell => cell.name === name));   // the view stays open and shows the same card of the new deck
   };
-  if (document.startViewTransition && !calm) document.startViewTransition(change); else change();
+  if (document.startViewTransition && !calm) {
+    const melt = document.startViewTransition(change);
+    const drips = melt.ready.then(pour).catch(() => {});        // not in a tab in the background
+    await (melted = melt.finished.catch(() => {}));
+    (await drips)?.cancel();
+  } else await change();
+  if (turn === visit) enterCards();
 });
 
 cells[0].back.addEventListener('error', () => {
@@ -1302,7 +1413,8 @@ cells[0].back.addEventListener('error', () => {
 setPlaying(playing);
 setAllOpen(false);
 chooseDeck(deckInAddress());
-if (searchInAddress() !== null) openSearch(searchInAddress());
+slideCards(true, 0);                                            // the first cards come in like all others
+if (searchInAddress() !== null) openSearch(searchInAddress()); else enterCards();
 addEventListener('resize', layout);
 new ResizeObserver(layout).observe(document.body);              // the part above the cards changes height once the font is ready
 requestAnimationFrame(frame);

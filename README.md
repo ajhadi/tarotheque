@@ -32,7 +32,7 @@ Open [index.html](index.html) in a browser to see the decks. It needs no server 
 | Visconti-Sforza | Gold and blue: the blue frame of its figure cards, around the pressed gold leaf that lies behind the figures | `index.html#visconti-sforza` | [Plan](plans/20261228123521_visconti-sforza-page.md) |
 | Sola Busca | The open air behind its figures: blue sky, ochre ground, and the marble column of trump XV | `index.html#sola-busca` | [Plan](plans/20261228203853_sola-busca-page.md) |
 
-- The list on the left switches between decks. On phones and tablets it is a strip above the cards. Decks without cards yet are marked "Coming soon".
+- The list on the left switches between decks. On phones and tablets all decks stand above the cards. When another deck is chosen, the cards slide out to the side their row moves to, the new page runs down over the old one like wet paint, and the new cards slide in, face down. Visitors who prefer less motion get the new deck at once. A card whose picture is still on its way shows a turning ring. Every deck keeps to the same frame, so nothing else moves: a new look may change colours and drawings, but not where the title, the list and the cards lie. Decks without cards yet are marked "Coming soon".
 - The 78 cards lie face down in 6 rows of 13. The rows drift slowly in alternating directions and loop.
 - Hovering flips 5 cards: the one under the cursor and its neighbours above, below, left and right. The one under the cursor also comes forward: it grows a little and its shadow gets longer. The cards on the search page do the same.
 - A few random cards also flip open and closed on their own, taking turns.
@@ -89,6 +89,10 @@ GitHub Pages treats upper and lower case as different, so keep file names in low
 | Sola Busca (1491) | [assets/sola-busca/](assets/sola-busca/) | 78 cards + card back |
 
 ### Archive of the original cards
+
+Every card also lies there as a small picture with the same name, `<card-name>.avif` and `<card-name>.webp`. The rows, the search and all other small cards of the page show these, because hundreds of SVG files at once make it slow. Browsers that cannot show AVIF, such as the one of an iPhone 7, get the WebP. Only the enlarged card is the SVG.
+
+**After changing or adding an SVG, make its small pictures again:** `python tools/small_cards.py <folder> <card-name>`. Without names it does all cards, in about 75 seconds. It needs Google Chrome and Pillow. The tests and the reasons for the formats are in [plans/20261229150732_small-pictures.md](plans/20261229150732_small-pictures.md).
 
 Each deck folder also holds `originals.jpg`: the original cards that the SVG files were made from, all in one picture.
 
@@ -197,7 +201,7 @@ In older decks, such as Tarot de Marseille, Justice is 8 and Strength is 11. The
 | Size (Visconti-Sforza) | 302 KB on average, 661 KB at most, 24.5 MB in total (about 8.5 MB gzipped) |
 | Size (Sola Busca) | 303 KB on average, 429 KB at most, 24.5 MB in total (about 9.8 MB gzipped) |
 
-`python tools/check_cards.py <folder>` tests a deck against these rules. It also finds missing and extra files.
+`python tools/check_cards.py <folder>` tests a deck against these rules. It also finds missing and extra files, and cards without their small pictures.
 
 ## Using the cards
 

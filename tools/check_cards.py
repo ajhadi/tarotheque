@@ -3,6 +3,7 @@
 python tools/check_cards.py sola-busca
 """
 import gzip
+import struct
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -52,12 +53,23 @@ def problems(card, data):
     return sorted(set(found))
 
 
+def small_size(path):
+    """Width and height of an AVIF or WebP picture, from its first bytes."""
+    data = path.read_bytes() if path.exists() else b""
+    if b"ispe" in data:
+        return struct.unpack(">II", data[data.index(b"ispe") + 8:][:8])
+    if data[12:16] == b"VP8X":
+        return tuple(1 + int.from_bytes(data[at:at + 3], "little") for at in (24, 27))
+
+
 def check(folder):
     """The problems of a whole deck, and a line about its size."""
     files = {path.stem: path.read_bytes() for path in sorted(folder.glob("*.svg"))}
     found = [f"missing: {card}" for card in CARDS if card not in files]
     found += [f"not a card: {card}" for card in files if card not in CARDS]
     found += [f"{card}: {text}" for card, data in files.items() for text in problems(card, data)]
+    found += [f"{card}.{kind}: missing or not 280 x 480, run tools/small_cards.py" for card in files for kind in ("avif", "webp")
+              if small_size(folder / f"{card}.{kind}") != (280, 480)]
     sizes = [len(data) for data in files.values()] or [0]
     if sum(sizes) > MAX_DECK:
         found.append(f"deck: {sum(sizes) / 1e6:.1f} MB")

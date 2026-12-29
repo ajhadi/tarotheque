@@ -45,7 +45,8 @@ Open [index.html](index.html) in a browser to see the decks. It needs no server 
 - On a touch screen, tap to turn the cards and tap again to enlarge one.
 - Beside an enlarged card stand its keywords, history, meaning, the things in its picture and the same card in the other decks. All 78 cards have their texts in all four decks. Swipe, drag or click the enlarged card, or swipe beside it, to see its back. The X or the Esc key closes it.
 - Pointing at one of the small cards of the other decks enlarges it and turns it over once. A click opens it. On a touch screen the first tap enlarges it and the second opens it.
-- The texts are in [info/](info/): `meanings.js` for all decks and one file for each deck. `python tools/check_info.py` tests them. How they are written is in [plans/20261229033849_card-info.md](plans/20261229033849_card-info.md).
+- **Search** opens a page for all decks. It finds cards by name, by another name such as Coins or Pope, and by keyword such as love, and always sorts them by name. The four decks stand side by side under each name. The address keeps the search, for example `index.html#search=love`. How it works is in [plans/20261229140136_search.md](plans/20261229140136_search.md).
+- The texts are in [info/](info/): `meanings.js` for all decks and one file for each deck. The other names and extra words for the search stand under `alias` in `meanings.js`. `python tools/check_info.py` tests them all. How they are written is in [plans/20261229033849_card-info.md](plans/20261229033849_card-info.md).
 
 Keep `index.html` next to the `assets` folder, because it loads the card images from there. Speed, flip range and the number of random cards are constants at the top of its script.
 
@@ -124,7 +125,7 @@ To add another deck:
 
 1. Put its cards in its folder under `assets/`.
 2. In `index.html`, add a line for it to `DECKS` at the top of the script: `name`, `folder` and `about`, the small text under its name. Add `older: true` if Justice is 8 and Strength is 11 in that deck. If some originals are lost, name our replacements in `lost`: the page then shows a note when one of them is enlarged. If cards have names of their own, list them in `names`. A deck without `about` is shown as "Coming soon".
-3. Give it a look of its own: a block of styles that starts with `[data-deck="<folder>"]`, and lettering and icons drawn for it. The blocks of the three older decks are the examples to follow. Until then the deck borrows the Rider-Waite-Smith look.
+3. Give it a look of its own: a block of styles that starts with `[data-deck="<folder>"]`, and lettering and icons drawn for it. The blocks of the three older decks are the examples to follow. Until then the deck borrows the Rider-Waite-Smith look. For the search page, add `.of-<folder>` with the colour of its card edges.
 4. Add `info/<folder>.js` with a line about the card back and the texts of the cards, and the deck to `DECKS` in `tools/check_info.py`. The page works without the texts too, but the check reports each one that is missing.
 5. Add the deck to `DECKS` in `tools/originals.py` and run it, so that the deck has its archive picture too.
 

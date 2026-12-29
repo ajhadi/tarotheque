@@ -111,7 +111,9 @@ a.deck:hover, .deck[aria-current] { color: var(--accent); }
   h1 svg { max-width: 300px; }
   header { display: contents; }
   header p { grid-area: hint; padding: 0 22px; }
-  .tools { grid-area: tools; gap: 6px; padding: 16px 22px 12px 0; font-size: .85em; }
+  .tools { grid-area: tools; gap: 4px; padding: 16px 22px 12px 0; font-size: .85em; }
+  .tool { min-width: 3.4em; }
+  @media (max-width: 359px) { h1 { padding: 14px 8px 12px 16px; } .tools { gap: 0; padding-right: 12px; } .tool { min-width: 46px; } }
   nav ul { position: static; display: flex; gap: 4px; padding: 10px 14px 14px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   .deck { padding: 6px 8px; }
 }
@@ -378,6 +380,56 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
 .flame { transform-origin: 30px 29px; animation: flicker 1.3s ease-in-out infinite alternate; }
 @keyframes flicker { 30% { transform: scale(.95, 1.07) skewX(-3deg); } 65% { transform: scale(1.04, .94) skewX(2deg); } to { transform: scale(.98, 1.03) skewX(4deg); } }
 
+/* ---------- Search: all decks on one page ----------
+   It belongs to no deck, so it has the colours of the logo, which are the ones at the top of these styles */
+.finder, #leave, #results { display: none; }
+[data-deck="search"] {
+  --bar: 96px;
+  :is(nav, main, .note, header > p, .tools) { display: none; }
+  body { grid-template: "title" var(--bar) "found" auto / minmax(0, 1fr); min-height: 100vh; align-content: start; }
+  body::before { content: none; }
+  /* The title and the bar lie over the whole page, so that they stay at the top while it scrolls */
+  h1 { grid-area: 1 / 1 / 3 / 2; place-self: start; position: sticky; top: 0; z-index: 3; display: grid; align-items: center; width: var(--side); height: var(--bar); }
+  header { grid-area: 1 / 1 / 3 / 2; align-self: start; position: sticky; top: 0; z-index: 2; display: flex; height: var(--bar); padding: 0 32px 0 calc(var(--side) + 12px); background: var(--ground); }
+  .finder { display: flex; align-items: center; flex: 1; min-width: 0; gap: 20px; }
+  #field { flex: 0 1 460px; min-width: 0; height: 48px; padding: 0 14px; border: 0; border-bottom: 2px solid var(--accent); border-radius: 0; background: color-mix(in srgb, var(--text) 10%, var(--ground)); color: var(--text); font: inherit; font-size: max(20px, 1em); appearance: none; }
+  #field::placeholder { color: var(--text); opacity: .75; }
+  #field:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+  .finder p { grid-area: auto; margin: 0; padding: 0; white-space: nowrap; }
+  .told { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #leave { flex: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 4px; color: var(--accent); }
+  #leave svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+  #leave:hover { color: var(--text); }
+
+  #results { grid-area: found; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 34px 44px; align-content: start; padding: 12px 32px 48px; }
+  @media (max-width: 899px) {
+    --bar: 84px;
+    body { grid-template: "title" auto "bar" var(--bar) "found" auto / minmax(0, 1fr); }
+    h1 { grid-area: title; position: static; display: block; width: auto; height: auto; padding: 16px 22px 4px; }
+    header { grid-area: 2 / 1 / 4 / 2; gap: 14px; padding: 0 22px; }
+    .finder { display: grid; gap: 2px; }
+    #field { height: 46px; width: 100%; }
+    .count { font-size: 16px; line-height: 1.2; }
+    #results { gap: 26px 32px; padding: 10px 22px 40px; }
+  }
+}
+#nothing { grid-column: 1 / -1; margin: 1em 0; overflow-wrap: anywhere; }
+#nothing:empty { display: none; }
+#results h2 { margin: 0 0 .45em; font-size: clamp(20px, 1.5vw, 26px); font-weight: 400; line-height: 1.2; color: var(--accent); }
+#results h2 small { font-size: .85em; color: var(--text); }
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hit { font-size: 16px; line-height: 1.15; overflow-wrap: anywhere; cursor: pointer; }
+.hit button { display: block; position: relative; width: 100%; margin-bottom: 7px; aspect-ratio: 7 / 12; border-radius: 4% / 2.333%; background: center / 100% 100%; }
+.hit img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hit small { display: block; font-size: 1em; }
+@media (max-width: 359px) { .hit { font-size: 14px; } }
+.hit:hover { color: var(--accent); }
+.hit:hover button { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* The edge of an enlarged card has the colour of its own deck */
+.of-tarot-de-marseille { --paper: #f1e3c0; }
+.of-visconti-sforza { --paper: #e8d8b0; }
+.of-sola-busca { --paper: #f3dfb8; }
+
 /* Changing decks: one look fades into the other */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
 </style>
@@ -435,10 +487,23 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
     </svg>
     <span></span>
   </button>
+  <button class="tool" id="find" type="button">
+    <svg viewBox="0 0 60 60" class="rider" aria-hidden="true"><circle cx="25" cy="25" r="17"/><path d="M38 38l15 15M15 25a10 10 0 0 1 10-10"/></svg>
+    <svg viewBox="0 0 60 60" class="marseille" aria-hidden="true"><path stroke-width="10" d="M38 38l14 14"/><path stroke="#dba443" stroke-width="5" d="M39 39l13 13"/><circle cx="25" cy="25" r="18" stroke-width="3" fill="#eebb92"/><circle cx="25" cy="25" r="12" fill="#f1e3c0"/></svg>
+    <svg viewBox="0 0 60 60" class="visconti" aria-hidden="true"><circle cx="25" cy="25" r="18"/><circle cx="25" cy="25" r="12.500"/><path stroke-width="4.500" d="M39 39l14 14"/></svg>
+    <svg viewBox="0 0 60 60" class="sola" aria-hidden="true"><path stroke-width="8" d="M38 38l14 14"/><path stroke="#d8452f" stroke-width="4" d="M39 39l13 13"/><circle cx="25" cy="25" r="17" fill="#f3dfb8"/><path stroke-width="1.6" d="M15 27l10-12M19 33l15-18M27 34l8-10"/></svg>
+    <span>Search</span>
+  </button>
   </div>
+  <form class="finder" role="search">
+    <input id="field" type="search" aria-label="Search cards" placeholder="Name or meaning" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <p class="count" aria-hidden="true"></p><p class="told" role="status"></p>
+  </form>
+  <button id="leave" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg>Close</button>
 </header>
 
 <main></main>
+<section id="results" aria-label="Cards found"><p id="nothing"></p></section>
 
 <p class="note" hidden></p>
 
@@ -494,6 +559,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mod = (a, n) => ((a % n) + n) % n;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const ROW = 15;                               // height of a row plus its gap, in units of k
+let searching = false;                        // the search page is shown instead of the rows
 let k, pitch, width, top0, left0;              // top0 and left0: where the card area starts on the page
 
 const rows = Array.from({ length: Math.ceil(CARDS.length / PER_ROW) }, (_, r) => {
@@ -509,6 +575,7 @@ const rows = Array.from({ length: Math.ceil(CARDS.length / PER_ROW) }, (_, r) =>
   const row = { r, belt, strip: belt.lastChild, dir, pos: 0, speed: 1, glide: 0 };
   row.cells = [...belt.querySelectorAll('.cell')].map((el, j) => ({
     el, row, j, card: el.firstElementChild, front: el.querySelector('.front'), back: el.querySelector('.back'), name: CARDS[r * PER_ROW + j],
+    get deck() { return deck; }, get number() { return cells.indexOf(this); },
     x: 0, slot: null, angle: 0, spin: 0, wait: 0, side: 1, open: false, random: 0, shown: 0,
   }));
   return row;
@@ -516,10 +583,11 @@ const rows = Array.from({ length: Math.ceil(CARDS.length / PER_ROW) }, (_, r) =>
 const cells = rows.flatMap(row => row.cells);
 
 function layout() {
-  width = main.clientWidth;
+  width = searching ? innerWidth * (innerWidth < 900 ? 1 : .83) : main.clientWidth;   // the search has no rows, but keeps the size of the letters
   k = Math.max(11, Math.ceil(width / ((PER_ROW - 1) * 8)));   // 12 cards visible, the 13th is passing off screen
   pitch = k * 8;
   document.documentElement.style.setProperty('--k', k + 'px');
+  if (searching) return;
   const first = rows[0].belt.getBoundingClientRect();
   top0 = first.top + scrollY;
   left0 = first.left;
@@ -537,6 +605,7 @@ function loadFront(cell) {
 async function loadAll() {
   const queue = new Set(cells);
   while (queue.size) {
+    while (searching) await new Promise(done => setTimeout(done, 300));
     const next = [...queue].find(inView) ?? queue.values().next().value;
     queue.delete(next);
     await loadFront(next);
@@ -605,6 +674,7 @@ function flip(cell, dt) {
 let playing = !calm, clock = 0, last = performance.now();
 
 function frame(now) {
+  if (searching) { last = now; return requestAnimationFrame(frame); }
   const dt = clamp((now - last) / 1000, 0, .25), live = playing && !viewer.open, step = live ? dt / SECONDS_PER_CARD : 0;
   last = now;
   scroll = scrollY;
@@ -748,7 +818,7 @@ function place() {
 }
 /* The words for a card: its name, and the small line below it */
 function wordsFor(cell) {
-  const own = deck.names?.[cell.name], number = cells.indexOf(cell), trump = number < MAJOR.length;
+  const { deck, number } = cell, own = deck.names?.[cell.name], trump = number < MAJOR.length;
   if (own) return [own, trump ? `Trump ${number}` : cell.name];
   return [cell.name, deck.lost?.includes(cell.name) ? LOST_NOTE : trump ? `Major Arcana, ${number}` : `Minor Arcana, ${cell.name.split(' of ')[1]}`];
 }
@@ -813,7 +883,7 @@ const yearOf = d => d.about.split(',')[0];
 const breakable = name => name?.replace(/\p{L}{13,}/gu, word => word.slice(0, word.length >> 1) + '\u00ad' + word.slice(word.length >> 1));
 
 function fillInfo(cell) {
-  const text = INFO.meanings?.cards[cell.name], here = INFO[deck.folder]?.cards[cell.name], number = cells.indexOf(cell);
+  const { deck, number } = cell, text = INFO.meanings?.cards[cell.name], here = INFO[deck.folder]?.cards[cell.name];
   const other = number < MAJOR.length && deck.names;           // the trumps of this deck are figures of their own
   about.replaceChildren();
   if (text) {
@@ -864,31 +934,46 @@ viewer.addEventListener('click', e => {
   const link = e.target.closest('.same a'), near = about.querySelector('.near');
   if (near && near !== link) near.classList.remove('near');
   if (finger && link && link !== near) { e.preventDefault(); link.classList.add('near'); }
+  else if (searching && link && !e.ctrlKey && !e.metaKey && !e.shiftKey) {       // the search stays behind the view
+    e.preventDefault();
+    if (resting()) swap(groups.find(g => g.name === source.name).hits.find(hit => link.hash === '#' + hit.deck.folder));
+  }
   finger = false;                                               // Enter also sends a click, and opens the card at once
 });
 
 /* Puts a card into the view: at the first look, and again when a card of another deck is chosen */
 async function fill(cell) {
+  const { deck } = cell;
   source = cell;
+  flyer.className = `flyer of-${deck.folder}`;
   turnOver(0, false);
   document.querySelector('#name').textContent = wordsFor(cell)[0];
   big.alt = cell.card.ariaLabel;
-  big.src = fileOf(cell.name);
-  flyer.querySelector('.reverse').src = cell.back.src;
+  big.src = fileOf(cell.name, deck);
+  flyer.querySelector('.reverse').src = fileOf('card-back', deck);
   fillInfo(cell);
-  const files = ['meanings', deck.folder], here = deck;
-  if (!files.every(name => INFO[name])) Promise.all(files.map(loadInfo)).then(() => { if (source === cell && deck === here) { fillInfo(cell); tellSide(); } });
+  const files = ['meanings', deck.folder];
+  if (!files.every(name => INFO[name])) Promise.all(files.map(loadInfo)).then(() => { if (source === cell && cell.deck === deck) { fillInfo(cell); tellSide(); } });
   await big.decode().catch(() => {});
+}
+/* The same card of another deck takes its place. The view stays open */
+async function swap(cell) {
+  source.card.style.opacity = '';
+  await fill(cell);
+  if (!calm) source.card.style.opacity = 0;
+  toTop();
+  document.querySelector('#name').focus();
 }
 const toTop = () => { viewer.scrollTop = about.scrollTop = 0; };  // has no effect while the view is closed
 
 async function show(cell, byPointer) {
   if (source) return;
   await fill(cell);
+  if (source !== cell) return;                                  // the page has changed meanwhile
   viewer.onclose = () => {
     for (const a of [...flyer.getAnimations(), ...caption.getAnimations(), ...about.getAnimations()]) a.cancel();
     source.card.style.opacity = '';
-    if (!byPointer && source !== cell) source.card.focus();
+    if (!byPointer && source !== cell) source.card.focus({ preventScroll: searching });
     source = null;
     viewer.classList.remove('closing', 'flying');
     if (byPointer) document.activeElement.blur();
@@ -911,6 +996,7 @@ function putBack() {
   for (const el of [caption, about]) el.animate({ opacity: 0 }, { duration: 120, fill: 'forwards' });
   flyer.animate([{}, place()], { duration: 380, easing: 'cubic-bezier(.4, 0, .3, 1)' }).onfinish = () => viewer.close();
 }
+const putAway = () => { if (viewer.open) viewer.close(); else source = null; };   // at once, because the page behind it changes
 document.querySelector('#close').onclick = putBack;
 viewer.oncancel = e => { e.preventDefault(); putBack(); };      // the Esc key, and Back on Android. A click beside the card does not close
 
@@ -935,7 +1021,7 @@ let angle = 0, grip = null, swiped = false;   // angle of the card, the finger o
 function tellSide() {
   const back = Math.abs(angle / 180) % 2 === 1;
   stage.ariaPressed = back;
-  document.querySelector('#origin').textContent = back ? INFO[deck.folder]?.back ?? 'Card back' : wordsFor(source)[1];
+  document.querySelector('#origin').textContent = back ? INFO[source.deck.folder]?.back ?? 'Card back' : wordsFor(source)[1];
 }
 function turnOver(to, smooth = !calm) {
   const from = flyer.style.rotate || 'y 0deg';
@@ -977,6 +1063,149 @@ viewer.onkeydown = e => {
   turnOver(angle + (e.key === 'ArrowLeft' ? -180 : 180));
 };
 
+/* ===== Search: the cards of all decks on one page, at index.html#search or index.html#search=love ===== */
+const field = document.querySelector('#field'), results = document.querySelector('#results'), nothing = document.querySelector('#nothing');
+const [countLine, toldLine] = document.querySelectorAll('.count, .told');
+const LITTLE = new Set('a all an and as at be by for from in is it no not of off on one or out the to too up with you your'.split(' '));   // these count only in names
+const DIGITS = { Ace: '1', Two: '2', Three: '3', Four: '4', Five: '5', Six: '6', Seven: '7', Eight: '8', Nine: '9', Ten: '10' };
+const wordsIn = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+let groups = null;                            // one for each name, with its card in every deck
+let scrolled = 0, writing = 0, telling = 0;   // where the deck page was, and two timers
+
+function buildSearch() {
+  const names = [...CARDS].sort((a, b) => a.localeCompare(b, 'en')), decks = DECKS.filter(d => d.about);
+  groups = names.map(name => {
+    const el = add(results, 'article'), why = add(add(el, 'h2', name), 'small'), four = add(el, 'div', '', { className: 'four' });
+    const hits = decks.map(deck => {
+      const own = deck.names?.[name], box = add(four, 'div', '', { className: 'hit' });
+      const card = add(box, 'button', '', { type: 'button', ariaLabel: [name, deck.name, own].filter(Boolean).join(', ') });
+      card.style.backgroundImage = `url('${fileOf('card-back', deck)}')`;       // until its picture is there
+      add(add(box, 'span', deck.name), 'small', breakable(own) ?? '');
+      const hit = { el: card, card, box, name, deck, angle: 180, number: CARDS.findIndex((_, i) => cardAt(i, deck) === name) };
+      watcher.observe(card);
+      return hit;
+    });
+    return { el, why, name, hits, own: new Set(wordsIn(name)), phrases: [] };
+  });
+}
+/* The other words that find a card. Names on the cards are known at once, the rest comes from info/meanings.js */
+function learnWords() {
+  const { cards, alias } = INFO.meanings ?? {};
+  for (const g of groups) {
+    const [rank, suit] = g.name.split(' of '), list = text => text?.split(', ') ?? [];
+    g.phrases = [DIGITS[rank], ...DECKS.map(d => d.names?.[g.name]), ...suit ? [...list(alias?.[suit]), ...list(alias?.[rank])] : [],
+      ...list(cards?.[g.name].alias), ...list(cards?.[g.name].upright), ...list(cards?.[g.name].reversed)].filter(Boolean).map(text => ({ text, words: wordsIn(text) }));
+  }
+}
+/* Every word has to be the beginning of a word of the card. Gives what was found besides the name, or null */
+function match(group, query) {
+  const has = (words, word) => [...words].some(w => w.startsWith(word)), why = [];
+  const rest = query.filter(word => !has(group.own, word)), little = rest.filter(word => LITTLE.has(word));
+  for (const word of rest) {
+    if (LITTLE.has(word)) continue;
+    const fits = group.phrases.filter(p => has(p.words.filter(w => !LITTLE.has(w)), word));
+    if (!fits.length) return null;
+    why.push(fits.find(p => query.every(w => has(p.words, w))) ?? fits[0]);      // best the phrase that holds everything
+  }
+  if (!little.every(word => why.some(p => p.words.includes(word)))) return null;
+  return [...new Set(why.map(p => p.text))].filter(text => !/^\d+$/.test(text)).join(', ');
+}
+function search() {
+  const text = field.value.trim(), query = wordsIn(text);
+  let names = 0;
+  for (const g of groups) {
+    const why = !text ? '' : query.length ? match(g, query) : null;
+    g.el.hidden = why === null;
+    g.why.textContent = why ? `: ${why}` : '';
+    names += why !== null;
+  }
+  const cards = names * groups[0].hits.length, line = names ? `${cards} cards, ${names} name${names > 1 ? 's' : ''}` : 'No card found';
+  nothing.textContent = names ? '' : `No card found for: ${text.slice(0, 60)}. Try a name, such as The Moon, or a feeling, such as love.`;
+  countLine.textContent = line;
+  clearTimeout(telling);
+  telling = setTimeout(() => { toldLine.textContent = line; }, 700);             // read out only after a pause in typing
+}
+field.oninput = () => {
+  search();
+  scrollTo(0, 0);
+  clearTimeout(writing);
+  writing = setTimeout(writeAddress, 300);
+};
+function writeAddress() {
+  clearTimeout(writing);
+  const text = field.value.trim();
+  if (searching) history.replaceState(history.state, '', '#search' + (text && '=' + encodeURIComponent(text)));
+}
+const searchInAddress = () => {
+  const [, text] = location.hash.match(/^#search(?:=(.*))?$/) ?? [null, null];
+  if (text === null) return null;
+  try { return decodeURIComponent(text ?? '').slice(0, 60); } catch { return ''; }
+};
+
+/* The pictures load one by one, only near the screen, so that scrolling stays smooth */
+const wanted = new Map();
+let loading = false;
+const watcher = new IntersectionObserver(seen => {
+  for (const { target, isIntersecting } of seen) isIntersecting ? wanted.set(target, true) : wanted.delete(target);
+  loadWanted();
+}, { rootMargin: '500px 0px' });
+async function loadWanted() {
+  if (loading) return;
+  loading = true;
+  while (searching && wanted.size) {
+    const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+    const card = [...wanted.keys()].find(onScreen) ?? wanted.keys().next().value, hit = groups.flatMap(g => g.hits).find(hit => hit.card === card);
+    wanted.delete(card);
+    watcher.unobserve(card);
+    const img = Object.assign(new Image(), { alt: '', draggable: false, src: fileOf(hit.name, hit.deck) });
+    if (await img.decode().then(() => true, () => false)) { card.append(img); card.style.backgroundImage = ''; }
+    await new Promise(requestAnimationFrame);
+  }
+  loading = false;
+}
+
+function openSearch(text) {
+  if (!searching) { scrolled = scrollY; spot = null; }
+  searching = true;
+  if (!groups) buildSearch();
+  learnWords();
+  if (!INFO.meanings) loadInfo('meanings').then(() => { learnWords(); search(); });
+  document.documentElement.dataset.deck = 'search';
+  document.title = 'Search, Tarotheque';
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--ground');
+  field.value = text;
+  layout();
+  search();
+  scrollTo(0, 0);
+  loadWanted();
+}
+function closeSearch() {
+  putAway();
+  clearTimeout(writing);
+  searching = false;
+}
+/* Without a fade: on an iPhone the keyboard opens only if the field gets the cursor within the tap itself */
+document.querySelector('#find').onclick = () => {
+  history.pushState({ fromDeck: true }, '', '#search');
+  openSearch('');
+  field.focus();
+};
+const leaveSearch = () => { if (history.state?.fromDeck) history.back(); else location.hash = deck.folder; };
+document.querySelector('#leave').onclick = leaveSearch;
+document.querySelector('.finder').onsubmit = e => { e.preventDefault(); writeAddress(); field.blur(); };   // puts the keyboard of a phone away
+addEventListener('keydown', e => {
+  if (!searching || viewer.open || e.key !== 'Escape') return;
+  e.preventDefault();
+  if (!field.value) return leaveSearch();
+  field.value = '';
+  field.oninput();
+  field.focus();
+});
+results.onclick = e => {
+  const box = e.target.closest('.hit');
+  if (box) show(groups.flatMap(g => g.hits).find(hit => hit.box === box), !!e.detail);
+};
+
 /* ===== Decks ===== */
 const note = document.querySelector('.note'), pageTitle = document.title;
 const deckList = document.querySelector('nav ul');
@@ -1011,14 +1240,19 @@ function chooseDeck(next) {
 }
 addEventListener('hashchange', () => {
   const change = async () => {
+    const text = searchInAddress();
+    if (text !== null) {
+      putAway();
+      return openSearch(text);
+    }
+    if (searching) {
+      closeSearch();
+      chooseDeck(deckInAddress());
+      return scrollTo(0, scrolled);
+    }
     const name = source?.name, before = deck;
     chooseDeck(deckInAddress());
-    if (!source || deck === before) return;
-    source.card.style.opacity = '';                             // the view stays open and shows the same card of the new deck
-    await fill(cells.find(cell => cell.name === name));
-    if (!calm) source.card.style.opacity = 0;
-    toTop();
-    document.querySelector('#name').focus();
+    if (source && deck !== before) await swap(cells.find(cell => cell.name === name));   // the view stays open and shows the same card of the new deck
   };
   if (document.startViewTransition && !calm) document.startViewTransition(change); else change();
 });
@@ -1032,6 +1266,7 @@ cells[0].back.addEventListener('error', () => {
 setPlaying(playing);
 setAllOpen(false);
 chooseDeck(deckInAddress());
+if (searchInAddress() !== null) openSearch(searchInAddress());
 addEventListener('resize', layout);
 new ResizeObserver(layout).observe(document.body);              // the part above the cards changes height once the font is ready
 requestAnimationFrame(frame);

@@ -5,6 +5,7 @@ INFO.meanings = {
     "The Fool": {
       "upright": "New start, trust, freedom",
       "reversed": "Carelessness, foolish risk, holding back",
+      "alias": "Le Fol, Le Mat, Matto, Jester, beginning, adventure, leap, travel",
       "signs": [
         "Air"
       ],
@@ -28,6 +29,7 @@ INFO.meanings = {
     "The Magician": {
       "upright": "Skill, willpower, making it happen",
       "reversed": "Trickery, unused talent, empty words",
+      "alias": "Le Bateleur, Bagatella, Juggler, talent, magic, action",
       "signs": [
         "Mercury"
       ],
@@ -51,6 +53,7 @@ INFO.meanings = {
     "The High Priestess": {
       "upright": "Intuition, secrets, quiet knowledge",
       "reversed": "Hidden motives, surface knowledge, ignoring your gut",
+      "alias": "La Papesse, Papessa, Popess, mystery, inner voice, silence",
       "signs": [
         "Moon"
       ],
@@ -74,6 +77,7 @@ INFO.meanings = {
     "The Empress": {
       "upright": "Abundance, care, creativity",
       "reversed": "Neglecting yourself, smothering, creative block",
+      "alias": "L'Imperatrice, Imperatrix, mother, nature, growth, beauty",
       "signs": [
         "Venus"
       ],
@@ -97,6 +101,7 @@ INFO.meanings = {
     "The Emperor": {
       "upright": "Order, authority, stability",
       "reversed": "Control, stubbornness, lack of discipline",
+      "alias": "L'Empereur, Imperator, father, power, leadership, rules",
       "signs": [
         "Aries",
         "Fire"
@@ -121,6 +126,7 @@ INFO.meanings = {
     "The Hierophant": {
       "upright": "Tradition, teaching, shared values",
       "reversed": "Own path, empty rules, doubting authority",
+      "alias": "Le Pape, Papa, Pope, religion, school, mentor",
       "signs": [
         "Taurus",
         "Earth"
@@ -145,6 +151,7 @@ INFO.meanings = {
     "The Lovers": {
       "upright": "Love, choice, being in harmony",
       "reversed": "Disagreement, avoiding a choice, mixed values",
+      "alias": "L'Amoureux, Amore, relationship, partner, attraction, decision",
       "signs": [
         "Gemini",
         "Air"
@@ -169,6 +176,7 @@ INFO.meanings = {
     "The Chariot": {
       "upright": "Willpower, progress, victory",
       "reversed": "Losing direction, haste, being stuck",
+      "alias": "Le Chariot, Caro Triumphale, control, focus, drive, journey",
       "signs": [
         "Cancer",
         "Water"
@@ -193,6 +201,7 @@ INFO.meanings = {
     "Strength": {
       "upright": "Courage, patience, gentle power",
       "reversed": "Self-doubt, temper, giving up",
+      "alias": "La Force, Forteza, Fortitude, lion, kindness, self-control",
       "signs": [
         "Leo",
         "Fire"
@@ -217,6 +226,7 @@ INFO.meanings = {
     "The Hermit": {
       "upright": "Solitude, looking inward, guidance",
       "reversed": "Isolation, hiding away, good advice refused",
+      "alias": "L'Ermite, Gobbo, Hunchback, Time, Old Man, wisdom, alone, study",
       "signs": [
         "Virgo",
         "Earth"
@@ -241,6 +251,7 @@ INFO.meanings = {
     "Wheel of Fortune": {
       "upright": "Change, luck, turning point",
       "reversed": "Bad timing, resisting change, repeated pattern",
+      "alias": "La Roue de Fortune, Rotta, fate, destiny, chance",
       "signs": [
         "Jupiter"
       ],
@@ -264,6 +275,7 @@ INFO.meanings = {
     "Justice": {
       "upright": "Fairness, truth, cause and effect",
       "reversed": "Unfairness, bias, avoiding responsibility",
+      "alias": "La Justice, Justicia, law, decision, balance, honesty",
       "signs": [
         "Libra",
         "Air"
@@ -288,6 +300,7 @@ INFO.meanings = {
     "The Hanged Man": {
       "upright": "Pause, new view, letting go",
       "reversed": "Stalling, useless sacrifice, impatience",
+      "alias": "Le Pendu, Impichato, Traitor, waiting, surrender, sacrifice",
       "signs": [
         "Water"
       ],
@@ -311,6 +324,7 @@ INFO.meanings = {
     "Death": {
       "upright": "Ending, change, making room",
       "reversed": "Clinging, fear of change, a slow ending",
+      "alias": "La Mort, Morte, thirteen, goodbye, transformation, grief",
       "signs": [
         "Scorpio",
         "Water"
@@ -335,6 +349,7 @@ INFO.meanings = {
     "Temperance": {
       "upright": "Balance, patience, blending",
       "reversed": "Excess, imbalance, impatience",
+      "alias": "La Temperance, Temperentia, moderation, harmony, middle way, calm",
       "signs": [
         "Sagittarius",
         "Fire"
@@ -359,6 +374,7 @@ INFO.meanings = {
     "The Devil": {
       "upright": "Temptation, attachment, desire",
       "reversed": "Breaking free, seeing the trap, facing a habit",
+      "alias": "Le Diable, Diavolo, addiction, money, lust, jealousy",
       "signs": [
         "Capricorn",
         "Earth"
@@ -383,6 +399,7 @@ INFO.meanings = {
     "The Tower": {
       "upright": "Sudden change, truth, collapse",
       "reversed": "Delayed crisis, fear of change, slow rebuilding",
+      "alias": "La Maison Dieu, Sagitta, Arrow, Lightning, shock, crisis, disaster",
       "signs": [
         "Mars"
       ],
@@ -406,6 +423,7 @@ INFO.meanings = {
     "The Star": {
       "upright": "Hope, healing, inspiration",
       "reversed": "Discouragement, doubt, lost faith",
+      "alias": "L'Etoile, Stella, trust, faith, wish, calm",
       "signs": [
         "Aquarius",
         "Air"
@@ -430,6 +448,7 @@ INFO.meanings = {
     "The Moon": {
       "upright": "Uncertainty, dreams, illusion",
       "reversed": "Clearing confusion, facing fear, truth coming out",
+      "alias": "La Lune, Luna, night, confusion, fear, secret",
       "signs": [
         "Pisces",
         "Water"
@@ -454,6 +473,7 @@ INFO.meanings = {
     "The Sun": {
       "upright": "Joy, success, clarity",
       "reversed": "Clouded joy, too much optimism, delayed success",
+      "alias": "Le Soleil, Sole, happiness, warmth, energy, child",
       "signs": [
         "Sun"
       ],
@@ -477,6 +497,7 @@ INFO.meanings = {
     "Judgement": {
       "upright": "Awakening, renewal, a calling",
       "reversed": "Self-criticism, ignoring the call, old guilt",
+      "alias": "Le Jugement, Angelo, Angel, Judgment, forgiveness, second chance, decision",
       "signs": [
         "Fire"
       ],
@@ -500,6 +521,7 @@ INFO.meanings = {
     "The World": {
       "upright": "Completion, success, wholeness",
       "reversed": "Loose ends, delay, almost there",
+      "alias": "Le Monde, Mondo, end, travel, journey, achievement",
       "signs": [
         "Saturn"
       ],
@@ -523,6 +545,7 @@ INFO.meanings = {
     "Ace of Wands": {
       "upright": "A spark, energy, a new plan",
       "reversed": "Delay, low energy, a false start",
+      "alias": "beginning, idea, inspiration, project",
       "signs": [
         "Fire"
       ],
@@ -546,6 +569,7 @@ INFO.meanings = {
     "Two of Wands": {
       "upright": "Planning, a wide view, a choice",
       "reversed": "Fear of change, doubt, a surprise",
+      "alias": "decision, future, travel",
       "signs": [
         "Mars",
         "Aries",
@@ -571,6 +595,7 @@ INFO.meanings = {
     "Three of Wands": {
       "upright": "Progress, looking ahead, trade",
       "reversed": "Delay, too little courage, disappointment",
+      "alias": "expansion, waiting, travel, ships",
       "signs": [
         "Sun",
         "Aries",
@@ -596,6 +621,7 @@ INFO.meanings = {
     "Four of Wands": {
       "upright": "Celebration, home, harmony",
       "reversed": "Tension at home, a feast put off, small joys",
+      "alias": "party, wedding, family, house",
       "signs": [
         "Venus",
         "Aries",
@@ -621,6 +647,7 @@ INFO.meanings = {
     "Five of Wands": {
       "upright": "Competition, argument, many opinions",
       "reversed": "Avoiding a fight, hidden tension, peace after a quarrel",
+      "alias": "conflict, rivalry, quarrel",
       "signs": [
         "Saturn",
         "Leo",
@@ -646,6 +673,7 @@ INFO.meanings = {
     "Six of Wands": {
       "upright": "Success, praise, good news",
       "reversed": "Late success, pride, no thanks",
+      "alias": "victory, winning, promotion",
       "signs": [
         "Jupiter",
         "Leo",
@@ -671,6 +699,7 @@ INFO.meanings = {
     "Seven of Wands": {
       "upright": "Standing your ground, courage, defence",
       "reversed": "Too much pressure, giving in, doubt",
+      "alias": "defending, resistance, challenge",
       "signs": [
         "Mars",
         "Leo",
@@ -696,6 +725,7 @@ INFO.meanings = {
     "Eight of Wands": {
       "upright": "Speed, news, movement",
       "reversed": "Delay, haste, crossed messages",
+      "alias": "travel, message, fast",
       "signs": [
         "Mercury",
         "Sagittarius",
@@ -721,6 +751,7 @@ INFO.meanings = {
     "Nine of Wands": {
       "upright": "Endurance, caution, the last stretch",
       "reversed": "Exhaustion, distrust, holding on too long",
+      "alias": "tired, wounded, resilience, protection",
       "signs": [
         "Moon",
         "Sagittarius",
@@ -746,6 +777,7 @@ INFO.meanings = {
     "Ten of Wands": {
       "upright": "Burden, duty, too much at once",
       "reversed": "Letting go, sharing the load, exhaustion",
+      "alias": "stress, responsibility, hard work, pressure",
       "signs": [
         "Saturn",
         "Sagittarius",
@@ -773,6 +805,7 @@ INFO.meanings = {
     "Page of Wands": {
       "upright": "Curiosity, a message, a new passion",
       "reversed": "Restlessness, unwelcome news, no direction",
+      "alias": "enthusiasm, discovery, young person",
       "signs": [
         "Fire"
       ],
@@ -796,6 +829,7 @@ INFO.meanings = {
     "Knight of Wands": {
       "upright": "Action, adventure, passion",
       "reversed": "Haste, recklessness, a sudden break",
+      "alias": "travel, journey, impulse, energy",
       "signs": [
         "Fire"
       ],
@@ -819,6 +853,7 @@ INFO.meanings = {
     "Queen of Wands": {
       "upright": "Confidence, warmth, independence",
       "reversed": "Jealousy, self-doubt, a hot temper",
+      "alias": "charisma, courage, humour",
       "signs": [
         "Fire"
       ],
@@ -842,6 +877,7 @@ INFO.meanings = {
     "King of Wands": {
       "upright": "Leadership, vision, courage",
       "reversed": "Impatience, pressure on others, harsh rules",
+      "alias": "boss, business, experience",
       "signs": [
         "Fire"
       ],
@@ -865,6 +901,7 @@ INFO.meanings = {
     "Ace of Cups": {
       "upright": "New feelings, love, an open heart",
       "reversed": "Closed feelings, emptiness, love held back",
+      "alias": "beginning, friendship, joy",
       "signs": [
         "Water"
       ],
@@ -889,6 +926,7 @@ INFO.meanings = {
     "Two of Cups": {
       "upright": "Love, partnership, mutual respect",
       "reversed": "Imbalance, a quarrel, growing apart",
+      "alias": "relationship, couple, friendship, attraction",
       "signs": [
         "Venus",
         "Cancer",
@@ -915,6 +953,7 @@ INFO.meanings = {
     "Three of Cups": {
       "upright": "Friendship, celebration, joy together",
       "reversed": "Gossip, too much of a good thing, feeling left out",
+      "alias": "friends, party, reunion",
       "signs": [
         "Mercury",
         "Cancer",
@@ -941,6 +980,7 @@ INFO.meanings = {
     "Four of Cups": {
       "upright": "Boredom, doubt, turning inward",
       "reversed": "New interest, waking up, saying yes again",
+      "alias": "apathy, tired, offer",
       "signs": [
         "Moon",
         "Cancer",
@@ -967,6 +1007,7 @@ INFO.meanings = {
     "Five of Cups": {
       "upright": "Loss, regret, sadness",
       "reversed": "Acceptance, moving on, a return",
+      "alias": "grief, disappointment, mourning",
       "signs": [
         "Mars",
         "Scorpio",
@@ -994,6 +1035,7 @@ INFO.meanings = {
     "Six of Cups": {
       "upright": "Memories, childhood, kindness",
       "reversed": "Living in the past, growing up, leaving home",
+      "alias": "nostalgia, past, children, old friends",
       "signs": [
         "Sun",
         "Scorpio",
@@ -1021,6 +1063,7 @@ INFO.meanings = {
     "Seven of Cups": {
       "upright": "Dreams, many choices, illusion",
       "reversed": "A clear choice, will, waking up",
+      "alias": "fantasy, wishes, decision, confusion",
       "signs": [
         "Venus",
         "Scorpio",
@@ -1047,6 +1090,7 @@ INFO.meanings = {
     "Eight of Cups": {
       "upright": "Leaving, a search, letting go",
       "reversed": "Fear of leaving, coming back, drifting",
+      "alias": "goodbye, journey, walking away",
       "signs": [
         "Saturn",
         "Pisces",
@@ -1073,6 +1117,7 @@ INFO.meanings = {
     "Nine of Cups": {
       "upright": "Satisfaction, comfort, a wish come true",
       "reversed": "Greed, showing off, a wish that disappoints",
+      "alias": "Wish card, happiness, pleasure",
       "signs": [
         "Jupiter",
         "Pisces",
@@ -1100,6 +1145,7 @@ INFO.meanings = {
     "Ten of Cups": {
       "upright": "Happiness at home, harmony, lasting love",
       "reversed": "Tension in the family, a false picture, distance",
+      "alias": "marriage, children, happy ending",
       "signs": [
         "Mars",
         "Pisces",
@@ -1126,6 +1172,7 @@ INFO.meanings = {
     "Page of Cups": {
       "upright": "A sweet message, imagination, a tender heart",
       "reversed": "Hurt feelings, childishness, a creative block",
+      "alias": "creativity, surprise, young person",
       "signs": [
         "Water"
       ],
@@ -1150,6 +1197,7 @@ INFO.meanings = {
     "Knight of Cups": {
       "upright": "Romance, an invitation, an ideal",
       "reversed": "Moods, empty promises, disappointment",
+      "alias": "charm, proposal, dream, offer",
       "signs": [
         "Water"
       ],
@@ -1174,6 +1222,7 @@ INFO.meanings = {
     "Queen of Cups": {
       "upright": "Compassion, intuition, care",
       "reversed": "Losing yourself in others, moods, worry",
+      "alias": "empathy, love, listening",
       "signs": [
         "Water"
       ],
@@ -1198,6 +1247,7 @@ INFO.meanings = {
     "King of Cups": {
       "upright": "Calm, kindness, emotional balance",
       "reversed": "Coldness, moods, using the feelings of others",
+      "alias": "wisdom, love, adviser",
       "signs": [
         "Water"
       ],
@@ -1222,6 +1272,7 @@ INFO.meanings = {
     "Ace of Swords": {
       "upright": "Clarity, truth, a breakthrough",
       "reversed": "Confusion, harsh words, a wrong idea",
+      "alias": "idea, decision, honesty, beginning",
       "signs": [
         "Air"
       ],
@@ -1246,6 +1297,7 @@ INFO.meanings = {
     "Two of Swords": {
       "upright": "A hard choice, a truce, balance",
       "reversed": "A decision at last, too much information, pressure",
+      "alias": "indecision, avoidance, stalemate",
       "signs": [
         "Moon",
         "Libra",
@@ -1272,6 +1324,7 @@ INFO.meanings = {
     "Three of Swords": {
       "upright": "Heartbreak, sorrow, a painful truth",
       "reversed": "Healing, forgiving, letting pain go",
+      "alias": "grief, breakup, separation, sadness, betrayal",
       "signs": [
         "Saturn",
         "Libra",
@@ -1300,6 +1353,7 @@ INFO.meanings = {
     "Four of Swords": {
       "upright": "Rest, silence, recovery",
       "reversed": "Restlessness, exhaustion, back to life",
+      "alias": "sleep, break, retreat, peace",
       "signs": [
         "Jupiter",
         "Libra",
@@ -1326,6 +1380,7 @@ INFO.meanings = {
     "Five of Swords": {
       "upright": "Conflict, a hollow victory, harsh words",
       "reversed": "Making peace, regret, an old grudge",
+      "alias": "defeat, quarrel, argument, betrayal",
       "signs": [
         "Venus",
         "Aquarius",
@@ -1352,6 +1407,7 @@ INFO.meanings = {
     "Six of Swords": {
       "upright": "Moving on, a crossing, calmer water",
       "reversed": "Stuck, old baggage, unfinished business",
+      "alias": "journey, travel, transition, leaving",
       "signs": [
         "Mercury",
         "Aquarius",
@@ -1378,6 +1434,7 @@ INFO.meanings = {
     "Seven of Swords": {
       "upright": "Strategy, secrecy, going your own way",
       "reversed": "The truth comes out, good advice, a clear conscience",
+      "alias": "theft, lie, betrayal, trick",
       "signs": [
         "Moon",
         "Aquarius",
@@ -1404,6 +1461,7 @@ INFO.meanings = {
     "Eight of Swords": {
       "upright": "Feeling trapped, fear, no way out",
       "reversed": "New freedom, a new view, relief",
+      "alias": "prison, limits, helpless, blocked",
       "signs": [
         "Jupiter",
         "Gemini",
@@ -1430,6 +1488,7 @@ INFO.meanings = {
     "Nine of Swords": {
       "upright": "Worry, sleepless nights, guilt",
       "reversed": "Hope, talking about it, morning comes",
+      "alias": "anxiety, nightmare, stress, fear",
       "signs": [
         "Mars",
         "Gemini",
@@ -1456,6 +1515,7 @@ INFO.meanings = {
     "Ten of Swords": {
       "upright": "An ending, defeat, the lowest point",
       "reversed": "Getting up again, the worst is over, relief",
+      "alias": "betrayal, failure, crisis, pain",
       "signs": [
         "Sun",
         "Gemini",
@@ -1484,6 +1544,7 @@ INFO.meanings = {
     "Page of Swords": {
       "upright": "Curiosity, a quick mind, watchfulness",
       "reversed": "Gossip, all talk, careless words",
+      "alias": "news, student, honesty, young person",
       "signs": [
         "Air"
       ],
@@ -1508,6 +1569,7 @@ INFO.meanings = {
     "Knight of Swords": {
       "upright": "Drive, courage, quick thinking",
       "reversed": "Rashness, aggression, no plan",
+      "alias": "ambition, haste, fight",
       "signs": [
         "Air"
       ],
@@ -1532,6 +1594,7 @@ INFO.meanings = {
     "Queen of Swords": {
       "upright": "Honesty, clear limits, experience",
       "reversed": "Bitterness, coldness, sharp criticism",
+      "alias": "independence, truth, intelligence",
       "signs": [
         "Air"
       ],
@@ -1556,6 +1619,7 @@ INFO.meanings = {
     "King of Swords": {
       "upright": "Reason, fairness, authority",
       "reversed": "Harsh judgement, abuse of power, manipulation",
+      "alias": "law, judge, logic, truth",
       "signs": [
         "Air"
       ],
@@ -1581,6 +1645,7 @@ INFO.meanings = {
     "Ace of Pentacles": {
       "upright": "A real chance, a good start, security",
       "reversed": "A missed chance, bad planning, greed",
+      "alias": "beginning, money, job, opportunity",
       "signs": [
         "Earth"
       ],
@@ -1604,6 +1669,7 @@ INFO.meanings = {
     "Two of Pentacles": {
       "upright": "Balance, juggling, staying flexible",
       "reversed": "Too much at once, disorder, loss of balance",
+      "alias": "time, budget, change, busy",
       "signs": [
         "Jupiter",
         "Capricorn",
@@ -1630,6 +1696,7 @@ INFO.meanings = {
     "Three of Pentacles": {
       "upright": "Teamwork, skill, good work",
       "reversed": "Poor teamwork, careless work, no plan",
+      "alias": "project, craft, learning, job",
       "signs": [
         "Mars",
         "Capricorn",
@@ -1655,6 +1722,7 @@ INFO.meanings = {
     "Four of Pentacles": {
       "upright": "Security, saving, holding on",
       "reversed": "Letting go, sharing, or even more greed",
+      "alias": "money, control, safety, possessions",
       "signs": [
         "Sun",
         "Capricorn",
@@ -1680,6 +1748,7 @@ INFO.meanings = {
     "Five of Pentacles": {
       "upright": "Need, worry about money, feeling left out",
       "reversed": "Recovery, help, a way back in",
+      "alias": "poverty, loss, winter, hardship",
       "signs": [
         "Mercury",
         "Taurus",
@@ -1705,6 +1774,7 @@ INFO.meanings = {
     "Six of Pentacles": {
       "upright": "Generosity, giving and receiving, fairness",
       "reversed": "Strings attached, debt, one-sided giving",
+      "alias": "charity, gift, help, money, loan",
       "signs": [
         "Moon",
         "Taurus",
@@ -1730,6 +1800,7 @@ INFO.meanings = {
     "Seven of Pentacles": {
       "upright": "Patience, a pause, slow growth",
       "reversed": "Impatience, work without result, doubt",
+      "alias": "waiting, harvest, investment, garden",
       "signs": [
         "Saturn",
         "Taurus",
@@ -1755,6 +1826,7 @@ INFO.meanings = {
     "Eight of Pentacles": {
       "upright": "Diligence, practice, love of detail",
       "reversed": "Boredom, sloppy work, perfectionism",
+      "alias": "job, craft, training, work",
       "signs": [
         "Sun",
         "Virgo",
@@ -1782,6 +1854,7 @@ INFO.meanings = {
     "Nine of Pentacles": {
       "upright": "Independence, comfort, a reward well earned",
       "reversed": "Showing off, dependence, too much work",
+      "alias": "luxury, garden, freedom, money",
       "signs": [
         "Venus",
         "Virgo",
@@ -1808,6 +1881,7 @@ INFO.meanings = {
     "Ten of Pentacles": {
       "upright": "Family, lasting wealth, roots",
       "reversed": "Family quarrels, short-term thinking, loss",
+      "alias": "inheritance, home, money, tradition",
       "signs": [
         "Mercury",
         "Virgo",
@@ -1833,6 +1907,7 @@ INFO.meanings = {
     "Page of Pentacles": {
       "upright": "A student, a new skill, a real plan",
       "reversed": "Laziness, daydreams, a missed lesson",
+      "alias": "study, learning, job, young person",
       "signs": [
         "Earth"
       ],
@@ -1856,6 +1931,7 @@ INFO.meanings = {
     "Knight of Pentacles": {
       "upright": "Reliability, patience, steady work",
       "reversed": "Standing still, boredom, stubbornness",
+      "alias": "duty, routine, work, loyal",
       "signs": [
         "Earth"
       ],
@@ -1879,6 +1955,7 @@ INFO.meanings = {
     "Queen of Pentacles": {
       "upright": "Care, practical help, comfort",
       "reversed": "Neglecting yourself, worry, smothering care",
+      "alias": "home, mother, warmth, money",
       "signs": [
         "Earth"
       ],
@@ -1902,6 +1979,7 @@ INFO.meanings = {
     "King of Pentacles": {
       "upright": "Success, stability, generosity",
       "reversed": "Greed, stubbornness, only money counts",
+      "alias": "business, wealth, boss, property",
       "signs": [
         "Earth"
       ],
@@ -2113,5 +2191,15 @@ INFO.meanings = {
     "Knight": "someone on the move",
     "Queen": "someone who masters the suit from within",
     "King": "someone who masters the suit and leads others"
+  },
+  "alias": {
+    "Wands": "Batons, Staves, Clubs",
+    "Cups": "Coupes, Chalices",
+    "Swords": "Epees",
+    "Pentacles": "Coins, Deniers, Discs",
+    "Page": "Valet, Jack, Knave",
+    "Knight": "Chevalier, Cavalier",
+    "Queen": "Reine",
+    "King": "Roi"
   }
 };

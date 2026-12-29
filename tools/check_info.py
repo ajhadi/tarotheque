@@ -38,6 +38,16 @@ def texts(value):
                 yield from texts(item)
 
 
+def repeated(alias, name, *keywords):
+    """Aliases that are empty, stand there twice, or find nothing that the name and the keywords do not find already."""
+    seen = {name.lower(), *(word.strip().lower() for text in keywords for word in text.split(","))}
+    for word in alias.split(","):
+        word = word.strip().lower()
+        if not word or word in seen:
+            yield f"'{word}' is empty or repeated"
+        seen.add(word)
+
+
 def check(folder):
     """All problems, and for each file the names of the cards that have a text."""
     bad, have = [], {}
@@ -62,11 +72,16 @@ def check(folder):
     if set(shared.get("ranks", {})) != RANKS:
         bad.append(f"meanings.js: ranks needs {', '.join(sorted(RANKS))}")
 
+    if set(shared.get("alias", {})) != SUITS | RANKS:
+        bad.append("meanings.js: alias needs the four suits and the four ranks")
+    for name, words in shared.get("alias", {}).items():
+        bad += [f"meanings.js: alias of {name}: {word}" for word in repeated(words, name)]
+
     if set(shared.get("numbers", {})) != {str(n) for n in range(11)}:
         bad.append("meanings.js: numbers needs 0 to 10")
 
     for name, data in files.items():
-        need = {"upright", "reversed", "signs", "advice", "history", "meaning", "reading", "turned"} if name == "meanings" else set()
+        need = {"upright", "reversed", "alias", "signs", "advice", "history", "meaning", "reading", "turned"} if name == "meanings" else set()
         known = need | {"sources"} if need else {"here", "history", "picture", "sources"}
         if name != "meanings" and not data.get("back"):
             bad.append(f"{name}.js: the line about the back is missing")
@@ -92,6 +107,10 @@ def check(folder):
             for part in ("upright", "reversed"):
                 if part in info and not 3 <= len(info[part].split(",")) <= 5:
                     bad.append(f"{where}: {part} needs 3 to 5 keywords")
+            if "alias" in info:
+                bad += [f"{where}: alias {word}" for word in repeated(info["alias"], card, info.get("upright", ""), info.get("reversed", ""))]
+                if not 3 <= len(info["alias"].split(",")) <= 9:
+                    bad.append(f"{where}: alias needs 3 to 9 words")
             if "reading" in info and set(info["reading"]) != READING:
                 bad.append(f"{where}: reading needs {', '.join(sorted(READING))}")
             for part, text in (info.get("reading", {}) | info.get("picture", {})).items():

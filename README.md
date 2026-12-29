@@ -34,7 +34,7 @@ Open [index.html](index.html) in a browser to see the decks. It needs no server 
 
 - The list on the left switches between decks. On phones and tablets it is a strip above the cards. Decks without cards yet are marked "Coming soon".
 - The 78 cards lie face down in 6 rows of 13. The rows drift slowly in alternating directions and loop.
-- Hovering flips 5 cards: the one under the cursor and its neighbours above, below, left and right.
+- Hovering flips 5 cards: the one under the cursor and its neighbours above, below, left and right. The one under the cursor also comes forward: it grows a little and its shadow gets longer. The cards on the search page do the same.
 - A few random cards also flip open and closed on their own, taking turns.
 - Any row can be slid left or right by hand: drag it with the mouse, swipe it, or scroll sideways on a trackpad.
 - **Open all** turns every card face up and keeps it that way, until **Close all**. The page always starts with the cards face down.

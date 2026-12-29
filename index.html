@@ -42,6 +42,7 @@
 :root {
   --paper: #fff;                              /* the edge of a card */
   --k: 16px;                      /* base unit for every size, recalculated in layout() */
+  --lift: 0 calc(var(--k) * .9) calc(var(--k) * 1.6) #000b;     /* shadow of a card that comes forward */
   --top: 0px;                     /* where the rows begin, measured in layout() */
   --ground: #1f161d;
   --text: #d3c4bc;
@@ -147,6 +148,14 @@ a.deck:hover, .deck[aria-current] { color: var(--accent); }
 .card img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .card .front, .card.up .back { visibility: hidden; }
 .card.up .front { visibility: visible; }
+/* The card that is pointed at comes forward. Its longer shadow lies ready and only fades in, because changing a shadow step by step is slow */
+.card::after, .hit button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--lift); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .card, .card::after, .hit button, .hit button::after, .hit span { transition: .3s cubic-bezier(.2, .7, .3, 1); transition-property: scale, translate, opacity; }
+  .cell.fore { z-index: 1; }
+  .fore .card { scale: 1.1; }
+  .fore .card::after { opacity: 1; }
+}
 
 .note { width: fit-content; max-width: calc(100% - 3rem); margin: 0 1.5rem 2rem; }
 
@@ -237,6 +246,7 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
    A paper edge, a black frame, strips for the lettering and one flat field for the picture: the green bank of The Moon.
    The lines between the strips are the cut line above the name of Temperance */
 [data-deck="tarot-de-marseille"] {
+  --lift: calc(var(--k) * .3) calc(var(--k) * .4) 0 #1d1a17b0;
   --paper: #f1e3c0;
   --ground: #f1e3c0;
   --text: #1f1a1c;
@@ -285,6 +295,7 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
 /* ---------- Visconti-Sforza: the frame and the ground of its painted cards ----------
    A blue frame with a light line, and inside it the gold leaf that lies behind the figures, pressed with woven bands and small suns */
 [data-deck="visconti-sforza"] {
+  --lift: 0 calc(var(--k) * .9) calc(var(--k) * 1.5) #1a0f00b8;
   --paper: #e8d8b0;
   --ground: #1f3063;
   --text: #efe6cc;
@@ -319,6 +330,7 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
    The marble column of trump XV stands between the decks and the cards, the tree of the Page of Swords below the decks.
    tools/tarot-sola-busca/page_art.py cuts these pictures out of the cards. They have one scale: 80 of their units are 1 k */
 [data-deck="sola-busca"] {
+  --lift: 0 calc(var(--k) * .9) calc(var(--k) * 1.4) #33201aa0;
   --paper: #f3dfb8;
   --ground: #8da5cb;
   --text: #33201a;
@@ -424,7 +436,22 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
 .hit small { display: block; font-size: 1em; }
 @media (max-width: 359px) { .hit { font-size: 14px; } }
 .hit:hover { color: var(--accent); }
-.hit:hover button { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hit:hover button, .hit button:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; }
+.hit span { display: block; }
+.four { container-type: inline-size; --room: calc((100cqw - 36px) * .032 + 5px); }   /* how far a card grows down over the name of its deck */
+.hit button { transform-origin: 50% 25%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hit:has(:focus-visible) { position: relative; z-index: 1; }
+  .hit button:focus-visible { scale: 1.1; }
+  .hit button:focus-visible::after { opacity: 1; }
+  .hit:has(:focus-visible) span { translate: 0 var(--room); }          /* so that the card does not cover the name of its deck */
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .hit:hover { position: relative; z-index: 1; }
+  .hit:hover button { scale: 1.1; }
+  .hit:hover button::after { opacity: 1; }
+  .hit:hover span { translate: 0 var(--room); }
+}
 /* The edge of an enlarged card has the colour of its own deck */
 .of-tarot-de-marseille { --paper: #f1e3c0; }
 .of-visconti-sforza { --paper: #e8d8b0; }
@@ -620,6 +647,13 @@ let spot = null;                              // the point of attention: cursor,
 const turning = new Set();                    // cards that are open or still turning
 const cellAt = (row, x) => row.cells[mod(Math.floor(x / pitch - row.dir * row.pos), PER_ROW)];
 
+let fore = null;                              // the card at that point, which comes forward
+function bringForward(cell) {
+  if (cell === fore) return;
+  fore?.el.classList.remove('fore');
+  cell?.el.classList.add('fore');
+  fore = cell;
+}
 /* The card at that point and its neighbours, with their distance */
 function nearSpot() {
   const near = new Map();
@@ -667,7 +701,7 @@ function flip(cell, dt) {
   cell.card.classList.toggle('moving', cell.angle !== goal);
   const up = cell.angle > 90, tilt = cell.side * (up ? cell.angle - 180 : cell.angle);
   cell.card.classList.toggle('up', up);
-  cell.card.style.transform = tilt && `perspective(${k * 45}px) rotateY(${tilt.toFixed(1)}deg) scale(${(1 + .1 * Math.sin(cell.angle * Math.PI / 180)).toFixed(3)})`;
+  cell.card.style.transform = tilt ? `perspective(${k * 45}px) rotateY(${tilt.toFixed(1)}deg) scale(${(1 + .1 * Math.sin(cell.angle * Math.PI / 180)).toFixed(3)})` : '';
 }
 
 /* ===== Motion: one clock drives every row, so the columns line up again every half card ===== */
@@ -681,6 +715,7 @@ function frame(now) {
   height = innerHeight;
   clock += step;
   const near = viewer.open ? null : nearSpot();
+  bringForward(near?.row && !drag ? cellAt(near.row, spot.x) : null);
 
   for (const row of rows) {
     row.speed += ((near?.row === row ? 0 : 1) - row.speed) * (1 - Math.exp(-dt * 9));
@@ -814,7 +849,8 @@ let source = null;                            // the card that is enlarged
 /* Where the card lies in its row, seen from the enlarged position */
 function place() {
   const a = source.el.getBoundingClientRect(), b = flyer.parentElement.getBoundingClientRect();
-  return { translate: `${a.x + a.width / 2 - b.x - b.width / 2}px ${a.y + a.height / 2 - b.y - b.height / 2}px`, scale: a.width / b.width };
+  const grown = source.el === source.card ? 1 : parseFloat(getComputedStyle(source.card).scale) || 1;    // a card that has come forward
+  return { translate: `${a.x + a.width / 2 - b.x - b.width / 2}px ${a.y + a.height / 2 - b.y - b.height / 2}px`, scale: a.width * grown / b.width };
 }
 /* The words for a card: its name, and the small line below it */
 function wordsFor(cell) {

@@ -467,7 +467,7 @@ dialog.closing::backdrop { opacity: 0; transition: opacity .35s; }
 /* Changing decks: one look fades into the other */
 /* Another deck runs down over the page like wet paint. The drips are cut out in pour() */
   ::view-transition { pointer-events: none; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation: stay .9s; mix-blend-mode: normal; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: stay .75s; mix-blend-mode: normal; }
   ::view-transition-new(root) { clip-path: inset(0 0 100%); }
   @keyframes stay { to { opacity: 1; } }
 
@@ -1081,7 +1081,7 @@ async function show(cell, byPointer) {
   viewer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, pseudoElement: '::backdrop' });
 }
 function putBack() {
-  if (calm || viewer.classList.contains('closing')) return viewer.close();
+  if (!source || calm || viewer.classList.contains('closing')) return viewer.close();
   toTop();
   viewer.classList.add('closing', 'flying');
   big.src = fileOf(source.name, source.deck);
@@ -1337,23 +1337,41 @@ function chooseDeck(next) {
   link.setAttribute('aria-current', 'page');
   layout();
 }
-/* The cards leave to the side their row moves to. After the page has changed, the new ones come in from the other side and move on */
-let gone = false, away = false, moved = Promise.resolve();         // away: until the cards have arrived, none of them turns
-function slideCards(leave, time = leave ? 320 : 620) {
-  if (calm || leave === gone) return moved;
-  gone = leave;
-  if (leave) away = true;
-  const far = side => side * (side > 0 ? width + 2 * pitch : PER_ROW * pitch);      // on a phone, a row reaches far beyond the right edge
-  return moved = Promise.all(rows.map((row, i) => {
-    const from = row.slide?.playState === 'running' ? getComputedStyle(row.strip).translate : '0px';
-    row.slide?.cancel();
-    row.slide = row.strip.animate({ translate: leave ? [from, `${far(row.dir)}px`] : [`${far(-row.dir)}px`, '0px'] },
-      { duration: time, delay: time ? i * 30 : 0, fill: 'both', easing: leave ? 'cubic-bezier(.5, 0, .9, .6)' : 'cubic-bezier(.12, .7, .3, 1)' });
-    return row.slide.finished.catch(() => {});                  // stopped by the next one
-  })).then(() => { if (!gone) away = false; });
+/* Before the page changes, all that lies on the background leaves: the cards to the side their row moves to, the list of decks to the left,
+   the title and the tools upwards. On phones the list lies below the title and goes up with it. Afterwards they come back one after the other */
+const slides = new Map();                     // element: its movement
+function shift(el, leave, out, duration, delay) {
+  const from = slides.get(el)?.playState === 'running' ? getComputedStyle(el).translate : '0px 0px';
+  slides.get(el)?.cancel();
+  const run = el.animate({ translate: leave ? [from, out] : [out, '0px 0px'] }, { duration, delay, fill: 'both', easing: leave ? 'cubic-bezier(.5, 0, .9, .6)' : 'cubic-bezier(.12, .7, .3, 1)' });
+  slides.set(el, run);
+  return run.finished.then(() => { if (!leave) run.cancel(); }, () => {});      // it lies in its place now, or the next movement has stopped it
 }
-/* The new cards wait for their backs, but not for long */
-const enterCards = () => Promise.race([cells[0].back.decode().catch(() => {}), new Promise(done => setTimeout(done, 1500))]).then(() => { if (!searching) return slideCards(false); });
+const topParts = document.querySelectorAll('h1, header > p, .tools, .finder');
+function slideBar(leave, time) {
+  const phone = innerWidth < 900, up = phone ? `0px ${-(deckList.offsetTop + deckList.offsetHeight || 170)}px` : '0px calc(var(--bar) * -1)';
+  return Promise.all([...[...topParts].map(el => shift(el, leave, up, time, 0)), shift(deckList, leave, phone ? up : 'calc(var(--side) * -1) 0px', time, leave || !time ? 0 : 120)]);
+}
+function slideCards(leave, time, delay) {
+  const far = side => side * (side > 0 ? width + 2 * pitch : PER_ROW * pitch);      // on a phone, a row reaches far beyond the right edge
+  return Promise.all(rows.map((row, i) => shift(row.strip, leave, `${far(leave ? row.dir : -row.dir)}px 0px`, time, time ? delay + i * 30 : 0)));
+}
+
+let gone = false, away = false, left = Promise.resolve();          // away: until the cards have arrived, none of them turns
+function leavePage(time = 320) {
+  if (calm || gone) return left;
+  gone = away = true;
+  return left = Promise.all([slideBar(true, time), slideCards(true, searching ? 0 : time, 0)]);     // in the search there are no rows to see
+}
+async function enterPage() {
+  if (!gone) return;
+  gone = false;
+  const start = performance.now(), bar = slideBar(false, 380);
+  await Promise.race([cells[0].back.decode().catch(() => {}), new Promise(done => setTimeout(done, 1500))]);      // the cards wait for their backs, but not for long
+  if (gone) return;
+  await Promise.all([bar, slideCards(false, searching ? 0 : 560, Math.max(0, 240 - (performance.now() - start)))]);
+  if (!gone) away = false;
+}
 
 /* The new page is cut into drips that run down, each at its own length. They are not a picture, because a picture is not ready in the first moment, and the whole page would flash up */
 function pour() {
@@ -1369,14 +1387,13 @@ function pour() {
     const points = drips.flatMap(d => [[d.x, edge], ...bow(d.x, edge + d.long * run, d.wide, 1), [d.x + d.wide, edge], ...bow(d.x + d.wide, edge, d.gap, -1)]);
     frames.push(`polygon(${[[0, -200], [0, edge], ...points, [w, edge], [w, -200]].map(([x, y]) => `${(clamp(x, 0, w) / w * 100).toFixed(2)}% ${(y / h * 100).toFixed(2)}%`).join()})`);
   }
-  return document.documentElement.animate({ clipPath: frames }, { duration: 900, fill: 'both', pseudoElement: '::view-transition-new(root)' });
+  return document.documentElement.animate({ clipPath: frames }, { duration: 750, fill: 'both', pseudoElement: '::view-transition-new(root)' });
 }
 
 let visit = 0;
 addEventListener('hashchange', async () => {
   const turn = ++visit;
-  if (searching) slideCards(true, 0);                           // the rows are not on the page now
-  else if (!viewer.open) await slideCards(true);
+  if (!viewer.open) await leavePage();
   if (turn !== visit) return;                                   // another deck was chosen in the meantime
   const change = async () => {
     const text = searchInAddress();
@@ -1401,7 +1418,7 @@ addEventListener('hashchange', async () => {
     await (melted = melt.finished.catch(() => {}));
     (await drips)?.cancel();
   } else await change();
-  if (turn === visit) enterCards();
+  if (turn === visit) enterPage();
 });
 
 cells[0].back.addEventListener('error', () => {
@@ -1413,8 +1430,9 @@ cells[0].back.addEventListener('error', () => {
 setPlaying(playing);
 setAllOpen(false);
 chooseDeck(deckInAddress());
-slideCards(true, 0);                                            // the first cards come in like all others
-if (searchInAddress() !== null) openSearch(searchInAddress()); else enterCards();
+leavePage(0);                                                   // the first page comes in like all others
+if (searchInAddress() !== null) openSearch(searchInAddress());
+enterPage();
 addEventListener('resize', layout);
 new ResizeObserver(layout).observe(document.body);              // the part above the cards changes height once the font is ready
 requestAnimationFrame(frame);
